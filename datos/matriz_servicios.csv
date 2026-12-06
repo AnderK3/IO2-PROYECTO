@@ -1,0 +1,6 @@
+servicio,Biblioteca Central,Clínica,Comedor,Gimnasio,Oficina de Bienestar
+Biblioteca Central,0,1305.4,689.2,599.7,901.5
+Clínica,1305.4,0,616.2,804.7,566.5
+Comedor,689.2,616.2,0,188.5,212.3
+Gimnasio,599.7,804.7,188.5,0,400.8
+Oficina de Bienestar,901.5,566.5,212.3,400.8,0

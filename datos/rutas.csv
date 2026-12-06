@@ -1,0 +1,26 @@
+puerta,destino,distancia_m,cruces,n_arcos,camino
+Puerta 1,Biblioteca Central,878.8,3,10,Puerta 1 > I1 > I70 > I2 > I3 > I42 > I73 > I43 > I86 > I47 > Biblioteca Central
+Puerta 1,Clínica,1027.5,2,17,Puerta 1 > I1 > I70 > I2 > I5 > I8 > I9 > I14 > I15 > I69 > I67 > I41 > I40 > I39 > I37 > I36 > I35 > Clínica
+Puerta 1,Comedor,417.5,1,8,Puerta 1 > I1 > I70 > I2 > I5 > I8 > I7 > I71 > Comedor
+Puerta 1,Gimnasio,302.9,1,5,Puerta 1 > I1 > I70 > I2 > I3 > Gimnasio
+Puerta 1,Oficina de Bienestar,623.6,1,13,Puerta 1 > I1 > I70 > I2 > I5 > I8 > I9 > I14 > I15 > I69 > I67 > I24 > I72 > Oficina de Bienestar
+Puerta 2,Biblioteca Central,1069.9,3,17,Puerta 2 > I88 > I27 > I22 > I23 > I17 > I16 > I13 > I14 > I71 > I7 > I6 > I42 > I73 > I43 > I86 > I47 > Biblioteca Central
+Puerta 2,Clínica,513.9,2,7,Puerta 2 > I88 > I27 > I74 > I28 > I29 > I34 > Clínica
+Puerta 2,Comedor,389.1,1,10,Puerta 2 > I88 > I27 > I22 > I23 > I17 > I16 > I69 > I15 > I68 > Comedor
+Puerta 2,Gimnasio,569.1,1,12,Puerta 2 > I88 > I27 > I22 > I23 > I17 > I16 > I13 > I9 > I8 > I5 > I4 > Gimnasio
+Puerta 2,Oficina de Bienestar,266.5,1,6,Puerta 2 > I88 > I27 > I22 > I25 > I72 > Oficina de Bienestar
+Puerta 3,Biblioteca Central,1221.9,3,22,Puerta 3 > I89 > I29 > I30 > I33 > I32 > I25 > I72 > I24 > I67 > I69 > I15 > I68 > Comedor > I71 > I7 > I6 > I42 > I73 > I43 > I86 > I47 > Biblioteca Central
+Puerta 3,Clínica,293.6,1,4,Puerta 3 > I89 > I29 > I34 > Clínica
+Puerta 3,Comedor,532.7,1,13,Puerta 3 > I89 > I29 > I30 > I33 > I32 > I25 > I72 > I24 > I67 > I69 > I15 > I68 > Comedor
+Puerta 3,Gimnasio,721.2,1,18,Puerta 3 > I89 > I29 > I30 > I33 > I32 > I25 > I72 > I24 > I67 > I69 > I15 > I68 > Comedor > I71 > I7 > I6 > I4 > Gimnasio
+Puerta 3,Oficina de Bienestar,378.0,1,8,Puerta 3 > I89 > I29 > I30 > I33 > I32 > I25 > I72 > Oficina de Bienestar
+Puerta 7,Biblioteca Central,366.2,2,8,Puerta 7 > I84 > I60 > I85 > I53 > I79 > I54 > I55 > Biblioteca Central
+Puerta 7,Clínica,1552.3,4,27,Puerta 7 > I84 > I60 > I85 > I51 > I50 > I49 > I87 > I48 > I86 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I41 > I40 > I39 > I37 > I36 > I35 > Clínica
+Puerta 7,Comedor,936.1,3,16,Puerta 7 > I84 > I60 > I85 > I51 > I50 > I49 > I87 > I48 > I86 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor
+Puerta 7,Gimnasio,846.6,3,14,Puerta 7 > I84 > I60 > I85 > I51 > I50 > I49 > I87 > I48 > I86 > I43 > I73 > I42 > I3 > Gimnasio
+Puerta 7,Oficina de Bienestar,1148.4,3,23,Puerta 7 > I84 > I60 > I85 > I51 > I50 > I49 > I87 > I48 > I86 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I24 > I72 > Oficina de Bienestar
+Puerta 8,Biblioteca Central,672.4,2,10,Puerta 8 > I66 > I82 > I65 > I63 > I58 > I57 > I56 > I76 > I55 > Biblioteca Central
+Puerta 8,Clínica,1901.3,5,26,Puerta 8 > I66 > I82 > I65 > I81 > I64 > I45 > I44 > I75 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I41 > I40 > I39 > I37 > I36 > I35 > Clínica
+Puerta 8,Comedor,1285.1,4,15,Puerta 8 > I66 > I82 > I65 > I81 > I64 > I45 > I44 > I75 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor
+Puerta 8,Gimnasio,1195.6,4,13,Puerta 8 > I66 > I82 > I65 > I81 > I64 > I45 > I44 > I75 > I43 > I73 > I42 > I3 > Gimnasio
+Puerta 8,Oficina de Bienestar,1497.4,4,22,Puerta 8 > I66 > I82 > I65 > I81 > I64 > I45 > I44 > I75 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I24 > I72 > Oficina de Bienestar

@@ -1,0 +1,11 @@
+servicio_1,servicio_2,distancia_m,arcos,cruces,camino
+Biblioteca Central,Clínica,1305.4,20,C17 / C2 / C6,Biblioteca Central > I47 > I86 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I41 > I40 > I39 > I37 > I36 > I35 > Clínica
+Biblioteca Central,Comedor,689.2,9,C17 / C2,Biblioteca Central > I47 > I86 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor
+Biblioteca Central,Gimnasio,599.7,7,C17 / C2,Biblioteca Central > I47 > I86 > I43 > I73 > I42 > I3 > Gimnasio
+Biblioteca Central,Oficina de Bienestar,901.5,16,C17 / C2,Biblioteca Central > I47 > I86 > I43 > I73 > I42 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I24 > I72 > Oficina de Bienestar
+Clínica,Comedor,616.2,11,C6,Clínica > I35 > I36 > I37 > I39 > I40 > I41 > I67 > I69 > I15 > I68 > Comedor
+Clínica,Gimnasio,804.7,16,C6,Clínica > I35 > I36 > I37 > I39 > I40 > I41 > I67 > I69 > I15 > I68 > Comedor > I71 > I7 > I6 > I4 > Gimnasio
+Clínica,Oficina de Bienestar,566.5,10,C6,Clínica > I35 > I36 > I37 > I39 > I40 > I41 > I67 > I24 > I72 > Oficina de Bienestar
+Comedor,Gimnasio,188.5,5,,Comedor > I71 > I7 > I6 > I4 > Gimnasio
+Comedor,Oficina de Bienestar,212.3,7,,Comedor > I68 > I15 > I69 > I67 > I24 > I72 > Oficina de Bienestar
+Gimnasio,Oficina de Bienestar,400.8,12,,Gimnasio > I4 > I6 > I7 > I71 > Comedor > I68 > I15 > I69 > I67 > I24 > I72 > Oficina de Bienestar

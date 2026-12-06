@@ -1,0 +1,4140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ex="http://earth.google.com/kml/ext">
+<Document id="16fnR54MQnudc_C2rUT-NmySigrOKfvd5">
+	<ex:extension>base64;Co4BCoEBCn8KAggBEnkKdwokCiAKAwjQDxoHCNLtZRD_ASEAAAAAAADwPykAAAAAAAAAABgAEg8KCAitgO8HEP8BEKAfGAAaGgoHCP___wcQQBIICK2A7wcQ_wEYoB8gACgAIgkIARIFCP___wcqFwgBEggI____BxD_ARkAAAAAAADwPyAAEgQIARAAGgIIAA</ex:extension>
+	<name>Coordenadas</name>
+	<gx:CascadingStyle kml:id="__managed_style_0D955BED18437EA607E9_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0D955BED18437EA607E9_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2f2fd3</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_1776939B31437EA607E4_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_09DF930DD2437EA607D0_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_077689C691437EA607E7_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.8</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_077689C691437EA607E7_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.5</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=66bb6a&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0C4B9E72E6437EA607E4_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_1776939B31437EA607E4">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_1776939B31437EA607E4_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_1776939B31437EA607E4_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0C4B9E72E6437EA607E4">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0C4B9E72E6437EA607E4_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0C4B9E72E6437EA607E4_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_09DF930DD2437EA607D0">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_09DF930DD2437EA607D0_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_09DF930DD2437EA607D0_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_05E15F01F4437EA607E8_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.5</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=d32f2f&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_05E15F01F4437EA607E8">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_05E15F01F4437EA607E8_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_05E15F01F4437EA607E8_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_1776939B31437EA607E4_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_077689C691437EA607E7">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_077689C691437EA607E7_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_077689C691437EA607E7_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<StyleMap id="__managed_style_0D955BED18437EA607E9">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0D955BED18437EA607E9_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0D955BED18437EA607E9_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<gx:CascadingStyle kml:id="__managed_style_09DF930DD2437EA607D0_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0B47E2FE27437EA607E1_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.8</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=d32f2f&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0C4B9E72E6437EA607E4_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.2</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=1976d2&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_05E15F01F4437EA607E8_highlight">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.8</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=d32f2f&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>4.8</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<gx:CascadingStyle kml:id="__managed_style_0B47E2FE27437EA607E1_normal">
+		<ex:extension>base64;EgIYAQ</ex:extension>
+		<Style>
+			<IconStyle>
+				<scale>1.5</scale>
+				<Icon>
+					<href>https://earth.google.com/earth/document/icon?color=d32f2f&amp;id=2000&amp;scale=4</href>
+				</Icon>
+				<hotSpot x="64" y="128" xunits="pixels" yunits="insetPixels"/>
+			</IconStyle>
+			<LabelStyle>
+			</LabelStyle>
+			<LineStyle>
+				<color>ff2dc0fb</color>
+				<width>3.2</width>
+			</LineStyle>
+			<PolyStyle>
+				<color>40ffffff</color>
+			</PolyStyle>
+			<BalloonStyle>
+			</BalloonStyle>
+		</Style>
+	</gx:CascadingStyle>
+	<StyleMap id="__managed_style_0B47E2FE27437EA607E1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#__managed_style_0B47E2FE27437EA607E1_normal</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#__managed_style_0B47E2FE27437EA607E1_highlight</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Placemark id="0F43A94BB443272A6AC9">
+		<name>PUERTA 1</name>
+		<LookAt>
+			<longitude>-77.08577861531619</longitude>
+			<latitude>-12.06105266905951</latitude>
+			<altitude>64.75125413962807</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>354.2607755487188</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0B47E2FE27437EA607E1</styleUrl>
+		<Point>
+			<coordinates>-77.08568598641847,-12.06103897610788,65.00294550811003</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="063A57142143272C7F58">
+		<name>PUERTA 2</name>
+		<LookAt>
+			<longitude>-77.08003420127896</longitude>
+			<latitude>-12.05903915279303</latitude>
+			<altitude>71.77934687834586</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>261.1843111053531</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_05E15F01F4437EA607E8</styleUrl>
+		<Point>
+			<coordinates>-77.07963080292848,-12.0589824630285,71.96366260506646</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0B4BDBD29E4327320527">
+		<name>Puerta 8</name>
+		<LookAt>
+			<longitude>-77.08786179255699</longitude>
+			<latitude>-12.05197212219585</latitude>
+			<altitude>58.84160287203181</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>239.2682453011366</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_05E15F01F4437EA607E8</styleUrl>
+		<Point>
+			<coordinates>-77.08759904428372,-12.05192135909256,59.57062098594837</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0E501BB4DF4327337AE3">
+		<name>Puerta 7</name>
+		<LookAt>
+			<longitude>-77.08523318132087</longitude>
+			<latitude>-12.05362630182393</latitude>
+			<altitude>63.83077730351557</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>323.7537007658102</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_05E15F01F4437EA607E8</styleUrl>
+		<Point>
+			<coordinates>-77.08457277596274,-12.05380207613368,65.00596484028483</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0773A5554443273886AC">
+		<name>I53</name>
+		<LookAt>
+			<longitude>-77.08521827210555</longitude>
+			<latitude>-12.05469996659971</latitude>
+			<altitude>63.35248014464585</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>188.8169273907442</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08532023711399,-12.05483537667081,63.33555861280155</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D5D648AC443273904F6">
+		<name>I61</name>
+		<LookAt>
+			<longitude>-77.08515832394345</longitude>
+			<latitude>-12.05389964296472</latitude>
+			<altitude>63.29031132992679</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>177.7051574720827</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08520295826376,-12.0538170853996,63.62812022459771</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0989D60F3143273996D8">
+		<name>I59</name>
+		<LookAt>
+			<longitude>-77.08535786759487</longitude>
+			<latitude>-12.05441934778151</latitude>
+			<altitude>62.96652092892627</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>215.6754424264364</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08525306003733,-12.05422658986783,63.38389890132504</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F2C12518B432739A6BE">
+		<name>I60</name>
+		<LookAt>
+			<longitude>-77.08535786759487</longitude>
+			<latitude>-12.05441934778151</latitude>
+			<altitude>62.96652092892627</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>215.6754424264364</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08479665971937,-12.0540830825606,63.92871116567677</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0C6EF6528143273A2F5B">
+		<name>I51</name>
+		<LookAt>
+			<longitude>-77.08497690744767</longitude>
+			<latitude>-12.05477770595058</latitude>
+			<altitude>63.6712546098443</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>214.9707043403032</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08487820404434,-12.05504017153209,63.48697100271559</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="015382DC6F43273B00B4">
+		<name>I54</name>
+		<LookAt>
+			<longitude>-77.08591535322478</longitude>
+			<latitude>-12.0551740599574</latitude>
+			<altitude>62.52331222087734</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>314.4770520428574</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08597079409846,-12.05496373040156,62.82057492574267</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="08FC2DDCFC43273B4774">
+		<name>I57</name>
+		<LookAt>
+			<longitude>-77.08657333903373</longitude>
+			<latitude>-12.05464399772826</latitude>
+			<altitude>61.28389450174343</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>315.7164509910217</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08677096584375,-12.05495809999828,61.39696407331838</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0429918AE943273B709E">
+		<name>I52</name>
+		<LookAt>
+			<longitude>-77.0859569980688</longitude>
+			<latitude>-12.05500901538717</latitude>
+			<altitude>62.95921797774187</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>314.0411045764995</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08543568191831,-12.05501358460118,62.92075372456959</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0ECDA7D6A143273C5D1E">
+		<name>I66</name>
+		<LookAt>
+			<longitude>-77.08775369505068</longitude>
+			<latitude>-12.0528166664343</latitude>
+			<altitude>59.43750877771925</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>247.8896632901888</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08768586593429,-12.05283804069155,59.61174897961543</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0AF94BE2CA43273C91AF">
+		<name>I65</name>
+		<LookAt>
+			<longitude>-77.08784791364879</longitude>
+			<latitude>-12.05333789642538</latitude>
+			<altitude>59.18232681807083</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>248.1448486591398</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08774173615009,-12.05338821881698,59.26407217108974</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="020B6B796843273CB411">
+		<name>I64</name>
+		<LookAt>
+			<longitude>-77.08785545083818</longitude>
+			<latitude>-12.05374182109933</latitude>
+			<altitude>59.69140480216843</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>247.6357526892025</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08778935702037,-12.05385781969572,59.75390249010319</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="06BD1D80F143273CCCD3">
+		<name>I63</name>
+		<LookAt>
+			<longitude>-77.08699827603371</longitude>
+			<latitude>-12.05366694797641</latitude>
+			<altitude>60.80659288895227</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>246.5205856736066</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08650780151774,-12.05352047029408,61.85083194060822</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D15B9F53343273CFC06">
+		<name>I58</name>
+		<LookAt>
+			<longitude>-77.08700875640774</longitude>
+			<latitude>-12.05378554829697</latitude>
+			<altitude>60.9847601180216</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>246.3424194673281</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08656502410187,-12.05404511350979,61.27300568282293</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="08A7A57DCE43273D3B89">
+		<name>I56</name>
+		<LookAt>
+			<longitude>-77.08678012342381</longitude>
+			<latitude>-12.05582818554122</latitude>
+			<altitude>61.25207045820063</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>113.396682998864</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08685825578455,-12.05582168259481,61.16786756100819</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0E6542C52143273D511C">
+		<name>I55</name>
+		<LookAt>
+			<longitude>-77.08641261258856</longitude>
+			<latitude>-12.05590266694715</latitude>
+			<altitude>61.73663702189093</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>286.0413824923307</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.0860560969323,-12.05594263421508,61.97349606221071</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="025892974243273F0DA6">
+		<name>I50</name>
+		<LookAt>
+			<longitude>-77.08526758871554</longitude>
+			<latitude>-12.05502068836632</latitude>
+			<altitude>62.97875310645381</altitude>
+			<heading>8.701751820101604</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>468.4922461437236</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08502715323607,-12.0552541299739,63.47675740113425</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01D7CEB02C43273F3AD3">
+		<name>I49</name>
+		<LookAt>
+			<longitude>-77.08526758871554</longitude>
+			<latitude>-12.05502068836632</latitude>
+			<altitude>62.97875310645381</altitude>
+			<heading>8.701751820101604</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>468.4922461437236</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08482688576622,-12.0553842535441,63.43959975683291</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="026C0159E443273F6841">
+		<name>I48</name>
+		<LookAt>
+			<longitude>-77.08526758871554</longitude>
+			<latitude>-12.05502068836632</latitude>
+			<altitude>62.97875310645381</altitude>
+			<heading>8.701751820101604</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>468.4922461437236</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.0848089761496,-12.05577688352413,63.42330619024197</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D46F661744327400FD0">
+		<name>I42</name>
+		<LookAt>
+			<longitude>-77.08495660100769</longitude>
+			<latitude>-12.05885489165092</latitude>
+			<altitude>63.9715644928235</altitude>
+			<heading>8.701585323035019</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>252.6491137859193</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.0844428158229,-12.05896339912239,65.40323978893323</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0DFBBB71CA432740C3F0">
+		<name>I7</name>
+		<LookAt>
+			<longitude>-77.0833763573787</longitude>
+			<latitude>-12.05931791097992</latitude>
+			<altitude>67.87421003108393</altitude>
+			<heading>8.701222920230192</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>370.9854531155361</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08335996616184,-12.05963882537166,67.76360104800587</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0781D6189D4327410824">
+		<name>I14</name>
+		<LookAt>
+			<longitude>-77.0833763573787</longitude>
+			<latitude>-12.05931791097992</latitude>
+			<altitude>67.87421003108393</altitude>
+			<heading>8.701222920230192</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>370.9854531155361</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08297111255321,-12.05967041839074,67.81085980246256</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="02100010744327412608">
+		<name>I41</name>
+		<LookAt>
+			<longitude>-77.08259492062052</longitude>
+			<latitude>-12.05935014910589</latitude>
+			<altitude>68.69786358466297</altitude>
+			<heading>8.701059658336725</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>370.161790767088</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.081950295943,-12.05909184153104,69.40120951530723</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="046F2D6A7D4327414E89">
+		<name>I25</name>
+		<LookAt>
+			<longitude>-77.08172700251883</longitude>
+			<latitude>-12.05867639498534</latitude>
+			<altitude>70.56887349496223</altitude>
+			<heading>8.700878330275554</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>368.2908254139693</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08105187820937,-12.05893514967484,69.77256840095804</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0478AE37ED4327416440">
+		<name>I21</name>
+		<LookAt>
+			<longitude>-77.08167647510663</longitude>
+			<latitude>-12.05907945621948</latitude>
+			<altitude>69.96637747517441</altitude>
+			<heading>8.700867778839315</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>368.8933039317271</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08070648337043,-12.05940285074275,69.7717388101124</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01BFE5A2FA432741B3D0">
+		<name>I23</name>
+		<LookAt>
+			<longitude>-77.08167647510663</longitude>
+			<latitude>-12.05907945621948</latitude>
+			<altitude>69.96637747517441</altitude>
+			<heading>8.700867778839273</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>368.8933039317271</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08152273443855,-12.05944863037301,69.53990253268785</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="00AACD2208432741D8C1">
+		<name>I24</name>
+		<LookAt>
+			<longitude>-77.08167647510663</longitude>
+			<latitude>-12.05907945621948</latitude>
+			<altitude>69.96637747517441</altitude>
+			<heading>8.700867778839273</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>368.8933039317271</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08160015927369,-12.05907578258227,69.7725634369568</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0C5C335C1F43274229C8">
+		<name>I20</name>
+		<LookAt>
+			<longitude>-77.08118343458305</longitude>
+			<latitude>-12.0598100647909</latitude>
+			<altitude>69.81162458687432</altitude>
+			<heading>8.701145794036874</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>447.4155571003212</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.0805424065157,-12.06023586904833,69.9211860213987</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="07A479B6144327424BE8">
+		<name>I26</name>
+		<LookAt>
+			<longitude>-77.07992083764113</longitude>
+			<latitude>-12.05984624819309</latitude>
+			<altitude>71.31794192424449</altitude>
+			<heading>8.700955343277283</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>161.8520387627905</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.07970977769634,-12.05986860718066,71.80676274591688</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="06651236C64327427560">
+		<name>I27</name>
+		<LookAt>
+			<longitude>-77.08052212215915</longitude>
+			<latitude>-12.05911375673538</latitude>
+			<altitude>70.53919045811126</altitude>
+			<heading>8.700901072485189</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>601.0063230017114</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.07988837072524,-12.05904715670622,71.77554571668465</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0222E8BDA8432742B749">
+		<name>I28</name>
+		<LookAt>
+			<longitude>-77.08042259791945</longitude>
+			<latitude>-12.05883065355988</latitude>
+			<altitude>69.89294133679472</altitude>
+			<heading>8.700970724498774</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>217.6640572739053</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.07997515054278,-12.05860615008621,71.31789376819836</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="02D9F8BB7C4327439C89">
+		<name>Puerta 3</name>
+		<LookAt>
+			<longitude>-77.08094869732474</longitude>
+			<latitude>-12.05733528927334</latitude>
+			<altitude>69.39146449478812</altitude>
+			<heading>9.059160438394825</heading>
+			<tilt>17.06248750354957</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>344.83157186678</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_05E15F01F4437EA607E8</styleUrl>
+		<Point>
+			<coordinates>-77.08015341684471,-12.05714970884476,71.56183991406456</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="06CEA64F504327440134">
+		<name>I30</name>
+		<LookAt>
+			<longitude>-77.08094869732474</longitude>
+			<latitude>-12.05733528927334</latitude>
+			<altitude>69.39146449478812</altitude>
+			<heading>9.059160438394825</heading>
+			<tilt>17.06248750354957</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>344.83157186678</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08074750453336,-12.05729913056371,69.92712087177559</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0BC5B239BE4327441C16">
+		<name>I31</name>
+		<LookAt>
+			<longitude>-77.08094869732474</longitude>
+			<latitude>-12.05733528927334</latitude>
+			<altitude>69.39146449478812</altitude>
+			<heading>9.059160438394825</heading>
+			<tilt>17.06248750354957</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>344.83157186678</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08064390432365,-12.05772665175808,70.59233463088586</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="06791C5F1C43274455EC">
+		<name>I32</name>
+		<LookAt>
+			<longitude>-77.08094869732474</longitude>
+			<latitude>-12.05733528927334</latitude>
+			<altitude>69.39146449478812</altitude>
+			<heading>9.059160438394825</heading>
+			<tilt>17.06248750354957</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>344.83157186678</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08130071141996,-12.05789616300049,69.3089288413682</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F219634FB43274477BC">
+		<name>I33</name>
+		<LookAt>
+			<longitude>-77.08093387460724</longitude>
+			<latitude>-12.057333691839</latitude>
+			<altitude>69.51234703366131</altitude>
+			<heading>9.059157342015009</heading>
+			<tilt>17.06248716990845</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>344.7051380622725</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08134620320966,-12.05744680404753,68.38066260034117</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0043991EA7432744E0AC">
+		<name>I34</name>
+		<LookAt>
+			<longitude>-77.08120428492495</longitude>
+			<latitude>-12.0565501367203</latitude>
+			<altitude>70.14408871213759</altitude>
+			<heading>9.059213823392465</heading>
+			<tilt>17.06248542620319</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>344.0442983493267</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08070234484067,-12.0564514473357,70.85342691090793</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="09109408A34327450E84">
+		<name>I38</name>
+		<LookAt>
+			<longitude>-77.08195180063804</longitude>
+			<latitude>-12.05679909741732</latitude>
+			<altitude>70.24962938347129</altitude>
+			<heading>9.059369969429081</heading>
+			<tilt>17.06248513478497</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>343.9338802659768</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08197562008104,-12.05679259690364,70.26788650184432</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="075D398E744327451BB4">
+		<name>I39</name>
+		<LookAt>
+			<longitude>-77.08195180063804</longitude>
+			<latitude>-12.05679909741732</latitude>
+			<altitude>70.24962938347129</altitude>
+			<heading>9.059369969429081</heading>
+			<tilt>17.06248513478497</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>343.9338802659768</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08213483366679,-12.0568353570268,70.71302807795156</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01CBC45C634327453C5F">
+		<name>I40</name>
+		<LookAt>
+			<longitude>-77.08195180063804</longitude>
+			<latitude>-12.05679909741732</latitude>
+			<altitude>70.24962938347129</altitude>
+			<heading>9.059369969429081</heading>
+			<tilt>17.06248513478497</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>343.9338802659768</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08205557452006,-12.05756202418566,68.87351540053675</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D573932844327457579">
+		<name>I35</name>
+		<LookAt>
+			<longitude>-77.0826111746848</longitude>
+			<latitude>-12.05574757156197</latitude>
+			<altitude>68.61576326948257</altitude>
+			<heading>9.059546114927677</heading>
+			<tilt>17.06228280836812</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>267.2534813857055</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08236357306554,-12.05550764423255,68.87883246264086</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F3EFF1AF643274586C6">
+		<name>I36</name>
+		<LookAt>
+			<longitude>-77.0826111746848</longitude>
+			<latitude>-12.05574757156197</latitude>
+			<altitude>68.61576326948257</altitude>
+			<heading>9.059546114927677</heading>
+			<tilt>17.06228280836812</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>267.2534813857055</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08259721752155,-12.05583717885972,69.12346354589538</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0E5A4817934327459B9C">
+		<name>I37</name>
+		<LookAt>
+			<longitude>-77.08252351285692</longitude>
+			<latitude>-12.05592260458034</latitude>
+			<altitude>69.48401007578626</altitude>
+			<heading>9.059527806147312</heading>
+			<tilt>17.06228041186351</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>266.345267154793</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08237389399305,-12.05607718608289,70.19431712904917</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0B5157B076432746AE8F">
+		<name>I1</name>
+		<LookAt>
+			<longitude>-77.0845104937293</longitude>
+			<latitude>-12.05988991466147</latitude>
+			<altitude>66.46228113435122</altitude>
+			<heading>9.059779250448303</heading>
+			<tilt>17.0632558402318</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>636.025682360778</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08429218739209,-12.0607732680707,65.74520288774897</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="04C00767C8432746C1A1">
+		<name>I2</name>
+		<LookAt>
+			<longitude>-77.0845104937293</longitude>
+			<latitude>-12.05988991466147</latitude>
+			<altitude>66.46228113435122</altitude>
+			<heading>9.059779250448303</heading>
+			<tilt>17.0632558402318</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>636.025682360778</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08433692135556,-12.06014882505381,66.71943156168491</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01C7BEBA73432746D914">
+		<name>I10</name>
+		<LookAt>
+			<longitude>-77.0845104937293</longitude>
+			<latitude>-12.05988991466147</latitude>
+			<altitude>66.46228113435122</altitude>
+			<heading>9.059779250448303</heading>
+			<tilt>17.0632558402318</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>636.025682360778</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08295760221988,-12.06071791659464,66.67463817299273</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0DC6C8BBC1432746EB34">
+		<name>I12</name>
+		<LookAt>
+			<longitude>-77.08356240179835</longitude>
+			<latitude>-12.05989027663942</latitude>
+			<altitude>67.38180818260226</altitude>
+			<heading>9.059581161063223</heading>
+			<tilt>17.06325330223391</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>635.0638583425462</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08245797046767,-12.06063915407094,67.13936278912389</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="08F6582A02432748AA0B">
+		<name>CLINICA</name>
+		<LookAt>
+			<longitude>-77.08260142450744</longitude>
+			<latitude>-12.05581951619</latitude>
+			<altitude>68.79845744274463</altitude>
+			<heading>9.059259559042911</heading>
+			<tilt>17.06273062875853</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>436.9745121407323</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_077689C691437EA607E7</styleUrl>
+		<Point>
+			<coordinates>-77.08205286174733,-12.05568936339308,69.60242231035737</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="055E49F7EA432A575848">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08018038737831</longitude>
+			<latitude>-12.06007408070256</latitude>
+			<altitude>70.83270495301959</altitude>
+			<heading>296.0015076405384</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>163.8937071351938</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08054417695972,-12.06023296047294,0 -77.08018317032736,-12.06013703444038,0 -77.08006574153215,-12.06009959599006,0 -77.07994574592844,-12.06006138037806,0 -77.07988966536246,-12.06003373196105,0 -77.07986137163442,-12.06001562239071,0 -77.07983736770993,-12.05999215981421,0 -77.07980964199923,-12.05996592188566,0 -77.07978266218301,-12.05994374797238,0 -77.07975990377813,-12.05991846752431,0 -77.07973759002184,-12.05989410328478,0 -77.07971887096714,-12.05986583571586,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="027A97691C434E1E5AE6">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08327324328486</longitude>
+			<latitude>-12.05933275262881</latitude>
+			<altitude>68.18932454058037</altitude>
+			<heading>-3.064460649295257</heading>
+			<tilt>0.2881352373145336</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>1625.477306318935</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08568889116009,-12.06103360800948,0 -77.085624379555,-12.06100136330454,0 -77.08558863233078,-12.06091946610019,0 -77.08550377364476,-12.06096234281834,0 -77.08534501963507,-12.06099136352837,0 -77.08525608966102,-12.06100210681949,0 -77.08517746236235,-12.0609581131428,0 -77.08502128399711,-12.06093540157107,0 -77.08476029057532,-12.06088898180366,0 -77.08449713435593,-12.06082674507467,0 -77.0843695163,-12.06079139830086,0 -77.0842950613593,-12.0607714856756,0 -77.08429530785342,-12.06077125308267,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="071D45F5A6434E22C857">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08445709766946</longitude>
+			<latitude>-12.0589859116862</latitude>
+			<altitude>66.40832745873824</altitude>
+			<heading>9.736360658736103</heading>
+			<tilt>22.07689710159335</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>67.9326108251098</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08436997981994,-12.0601559125638,0 -77.08440438972031,-12.06002181298098,0 -77.08454677538761,-12.05944823019644,0 -77.08459664669024,-12.05908784927683,0 -77.08457257347899,-12.05901699548344,0 -77.08447093765884,-12.05896772141272,0 -77.08444295733696,-12.05896261538755,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="08E739836C434E28F080">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.07974408199274</longitude>
+			<latitude>-12.05924475517499</latitude>
+			<altitude>71.78152459516363</altitude>
+			<heading>83.74700553553282</heading>
+			<tilt>18.35539258778908</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>157.4321516864802</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.07971799149885,-12.05986787487872,0 -77.07970500876353,-12.05981909408674,0 -77.07970289806734,-12.05971071675602,0 -77.07975172631511,-12.05951264509324,0 -77.07981765132455,-12.05929936438593,0 -77.07988798489374,-12.05904655233259,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0E60EAB791434E298FB9">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.07987444859144</longitude>
+			<latitude>-12.05900844155642</latitude>
+			<altitude>71.78150550306886</altitude>
+			<heading>83.74710233138813</heading>
+			<tilt>18.35502295205747</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>26.90888285630081</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.07997765154967,-12.05860698912302,0 -77.0799401620072,-12.05881823306807,0 -77.07991260692471,-12.05894120424239,0 -77.07988793807245,-12.05904697027692,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="06D92D9601434E2C1A80">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08025744168503</longitude>
+			<latitude>-12.059962678597</latitude>
+			<altitude>70.39068256770292</altitude>
+			<heading>83.7470993896341</heading>
+			<tilt>18.34971248396539</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>266.9026420641967</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08070630328589,-12.05940241960126,0 -77.08065212451747,-12.05963842881174,0 -77.08062211357351,-12.05977844842095,0 -77.08060738778346,-12.05985625214491,0 -77.08058426207938,-12.0599485385545,0 -77.08056275689962,-12.060066081366,0 -77.08053604559979,-12.06023597632744,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0A99093782434E2E08C1">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08066545467526</longitude>
+			<latitude>-12.05938758460028</latitude>
+			<altitude>70.32938981361475</altitude>
+			<heading>83.74739504327417</heading>
+			<tilt>18.34903110261466</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>26.24348584788095</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0798870917812,-12.05904711341659,0 -77.0799084639594,-12.05906825269388,0 -77.07992474851713,-12.05908537015253,0 -77.07996264962409,-12.05912134148707,0 -77.08003142078788,-12.05917496514367,0 -77.08006215797374,-12.05919829650183,0 -77.08011339180956,-12.05922395156526,0 -77.0802048896476,-12.05925079906699,0 -77.08028096567452,-12.05927404420951,0 -77.0803563993021,-12.05929967483708,0 -77.08044051591301,-12.05932828814107,0 -77.08055434435181,-12.05936345197541,0 -77.08063979931859,-12.05938731550677,0 -77.08070655943337,-12.05940284949591,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0676C69942434E2F7BE8">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08151040225802</longitude>
+			<latitude>-12.05942100184467</latitude>
+			<altitude>69.52556282895212</altitude>
+			<heading>91.84691444393155</heading>
+			<tilt>15.6845179882731</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>25.9328133060626</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08160200165445,-12.05907840309577,0 -77.0815873175177,-12.0591525508796,0 -77.08157904254814,-12.05919897188048,0 -77.08157339207082,-12.0592286908439,0 -77.08156662091301,-12.05926046349772,0 -77.08155394411565,-12.05931901559731,0 -77.08154016857128,-12.05937913064387,0 -77.08152841149551,-12.05942944536535,0 -77.08152229747577,-12.05944890801985,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="00CE224A35434E309339">
+		<name>I13</name>
+		<LookAt>
+			<longitude>-77.082579950179</longitude>
+			<latitude>-12.05970260980128</latitude>
+			<altitude>68.69076405001572</altitude>
+			<heading>91.84709864374074</heading>
+			<tilt>15.68474883506289</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>120.8850640432138</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08267076351409,-12.05973473511414,68.57588435659468</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0E1AB8537C434E32F8F0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08242713632649</longitude>
+			<latitude>-12.06063470781111</latitude>
+			<altitude>67.34038833848273</altitude>
+			<heading>91.84709865053703</heading>
+			<tilt>15.68311961169129</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>25.7642136539198</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08267019758711,-12.05973441022584,0 -77.08266407222813,-12.05976019927876,0 -77.08265726500272,-12.05978865222058,0 -77.08264982674865,-12.05984279087581,0 -77.0826408381799,-12.05987591819146,0 -77.08262488075754,-12.05994448302654,0 -77.082608301075,-12.06001722091265,0 -77.08259597773338,-12.06005829600259,0 -77.08257511840594,-12.06014165052557,0 -77.08255414299026,-12.0602234648489,0 -77.08253615128976,-12.06030367835142,0 -77.08247358673164,-12.0605518495353,0 -77.08245711773029,-12.06063131030827,0 -77.08245692288895,-12.0606391578613,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0C69A17856434E33CEC4">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08132001166135</longitude>
+			<latitude>-12.0604020814314</latitude>
+			<altitude>68.97501668907753</altitude>
+			<heading>91.84685673580698</heading>
+			<tilt>15.6832662025653</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>86.06544344102987</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08052787374665,-12.06023806811739,0 -77.08092445858516,-12.06034183858737,0 -77.0813489283878,-12.06044691932004,0 -77.08139517951622,-12.06046091180757,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="024B28FFD4434E3560D0">
+		<name>I17</name>
+		<LookAt>
+			<longitude>-77.08151188034176</longitude>
+			<latitude>-12.05940062294438</latitude>
+			<altitude>69.49350382787146</altitude>
+			<heading>91.84682528908915</heading>
+			<tilt>15.68329557293453</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>98.147224864897</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08163047054892,-12.05947867543381,69.37142993577631</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="022925D021434E359998">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08151188034176</longitude>
+			<latitude>-12.05940062294438</latitude>
+			<altitude>69.49350382787146</altitude>
+			<heading>91.84682528908915</heading>
+			<tilt>15.68329557293453</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>98.147224864897</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08152177131065,-12.05944756977311,0 -77.08162734893013,-12.059478338257,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="06EFB7D223434E361AD7">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08137474328149</longitude>
+			<latitude>-12.06040573819724</latitude>
+			<altitude>68.94426994414422</altitude>
+			<heading>91.84683889808788</heading>
+			<tilt>15.68319039024517</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>54.87957210007153</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08162841513266,-12.05947929733162,0 -77.08158727456431,-12.05964642549853,0 -77.08153409182557,-12.05988478708959,0 -77.08148666391199,-12.0600981503731,0 -77.08144981026136,-12.06024617514114,0 -77.08142158297152,-12.06032265157141,0 -77.08139435508129,-12.060461047414,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0B83466407434E363026">
+		<name>I19</name>
+		<LookAt>
+			<longitude>-77.08137472754274</longitude>
+			<latitude>-12.06040597445661</latitude>
+			<altitude>68.94430295072065</altitude>
+			<heading>91.84683889478626</heading>
+			<tilt>15.68319039015867</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>54.87953733367249</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08139373003182,-12.06046050139731,68.89693332036644</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01C5325B19434E36C436">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0814148311492</longitude>
+			<latitude>-12.06043689962787</latitude>
+			<altitude>68.82161362998625</altitude>
+			<heading>91.84691178900995</heading>
+			<tilt>15.68315214415809</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>39.14680017825503</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08244988955866,-12.060639465319,0 -77.08235234005478,-12.06065159683257,0 -77.08221745708661,-12.06062661672686,0 -77.081994223473,-12.06059048795345,0 -77.08173593087163,-12.06052858553685,0 -77.08139393935802,-12.0604607618214,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="033BF72F38434E3B0514">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08301211108234</longitude>
+			<latitude>-12.05977341076997</latitude>
+			<altitude>67.95866220771461</altitude>
+			<heading>146.3833495594719</heading>
+			<tilt>60.44093122704812</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>50.70612084895401</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08444203301704,-12.05896332251798,0 -77.08429015324393,-12.05894005634048,0 -77.08418093252851,-12.05892487099005,0 -77.08413918190543,-12.05892887823024,0 -77.08409571827282,-12.0589476899032,0 -77.08404453865457,-12.05899871112082,0 -77.08400974555052,-12.05904881768128,0 -77.08392541380786,-12.05917587678061,0 -77.08387614877935,-12.05924575462356,0 -77.08385593726452,-12.05926966440063,0 -77.08381756051406,-12.05929452499505,0 -77.08373850618794,-12.05931784910621,0 -77.08370605659269,-12.05933860925259,0 -77.08365581794823,-12.0594121363465,0 -77.08360172402944,-12.05948583549395,0 -77.08358596219593,-12.05950613042491,0 -77.08351702195887,-12.0595490766008,0 -77.08342024710689,-12.05960850415167,0 -77.08335785093136,-12.05964117355354,0 -77.0832966122064,-12.05958327753009,0 -77.08320400605453,-12.05965161698942,0 -77.08306912566202,-12.05967304502622,0 -77.08296952719117,-12.05967202799746,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="00CC928AB1434E3C65A8">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08296200754683</longitude>
+			<latitude>-12.06075270827727</latitude>
+			<altitude>66.63681034608589</altitude>
+			<heading>153.7627376871657</heading>
+			<tilt>34.48833837265244</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>30.57590356140736</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08429232993545,-12.06077193211649,0 -77.08423437072975,-12.06074419278308,0 -77.08421285450531,-12.0608031529259,0 -77.08418608453839,-12.06086687371062,0 -77.08416291451493,-12.06089000635712,0 -77.08412255553789,-12.06089859696248,0 -77.08404101608932,-12.06088616757147,0 -77.08387105466038,-12.06085366832885,0 -77.08374087168897,-12.06083568737288,0 -77.08360545008198,-12.06081200461548,0 -77.08344221582007,-12.06079209093166,0 -77.08326203743218,-12.06076879833666,0 -77.08307384007981,-12.06074159934175,0 -77.08298874160397,-12.06073017948357,0 -77.08295691338529,-12.06071748074728,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="034C789751434E3DEA64">
+		<name>I9</name>
+		<LookAt>
+			<longitude>-77.08303154094625</longitude>
+			<latitude>-12.05988981701105</latitude>
+			<altitude>67.36206886071119</altitude>
+			<heading>153.7628252345464</heading>
+			<tilt>34.48628586710868</tilt>
+			<gx:fovy>30</gx:fovy>
+			<range>55.87489933817778</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08307875465833,-12.05983016546609,67.73445025705368</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="09C62BD2E4434FB06918">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08302148100574</longitude>
+			<latitude>-12.05976573022554</latitude>
+			<altitude>68.00471452030951</altitude>
+			<heading>-67.31668478907675</heading>
+			<tilt>58.61492741382686</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>95.43501115981599</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08307544316568,-12.05983069827647,0 -77.08267137888298,-12.05973703502934,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0A6A672A9E434FB19B64">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.07971093823427</longitude>
+			<latitude>-12.05895699160999</latitude>
+			<altitude>72.10348571997876</altitude>
+			<heading>-59.00617476469832</heading>
+			<tilt>58.31288980571289</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>85.79498982850055</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.07988685143769,-12.05904825369508,0 -77.07963694108216,-12.05898102594556,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0D4AE25097434FD36929">
+		<name>GYMNASIO</name>
+		<LookAt>
+			<longitude>-77.0843976448989</longitude>
+			<latitude>-12.05927835277534</latitude>
+			<altitude>67.24913740550333</altitude>
+			<heading>-26.80293707948236</heading>
+			<tilt>51.91762761962791</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>176.0959831037326</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_077689C691437EA607E7</styleUrl>
+		<Point>
+			<coordinates>-77.08437147521815,-12.0597012995789,67.21388150416627</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D4EF8653D434FD59EE6">
+		<name>BIBLIOTECA CENTRAL</name>
+		<LookAt>
+			<longitude>-77.08598214575059</longitude>
+			<latitude>-12.05572020391013</latitude>
+			<altitude>61.95677952989512</altitude>
+			<heading>-4.565055144164758</heading>
+			<tilt>51.91712837813201</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>105.5674174119304</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_077689C691437EA607E7</styleUrl>
+		<Point>
+			<coordinates>-77.08586419547515,-12.05588098044454,61.8670618324601</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="029D8BDE66434FD7C0AC">
+		<name>COMEDOR</name>
+		<LookAt>
+			<longitude>-77.08311831774766</longitude>
+			<latitude>-12.05942002045599</latitude>
+			<altitude>67.84197110511744</altitude>
+			<heading>-19.37106385740893</heading>
+			<tilt>51.91711655392296</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>103.8971005364692</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_077689C691437EA607E7</styleUrl>
+		<Point>
+			<coordinates>-77.08301539266378,-12.05943649879188,68.08193586594577</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0C770A0284434FD878DC">
+		<name>OFICINA DE BIENESTAR</name>
+		<LookAt>
+			<longitude>-77.08153258145143</longitude>
+			<latitude>-12.058740496822</latitude>
+			<altitude>68.97052024470428</altitude>
+			<heading>-17.27992440943703</heading>
+			<tilt>51.91675372657532</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>52.64000758993461</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_077689C691437EA607E7</styleUrl>
+		<Point>
+			<coordinates>-77.08153335693422,-12.05879366329597,69.03805284170544</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="07722021E2434FD95944">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08420229060327</longitude>
+			<latitude>-12.05979556920899</latitude>
+			<altitude>66.58631734324041</altitude>
+			<heading>-11.20746033167047</heading>
+			<tilt>51.91841445276212</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>287.2529914988627</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08437061594675,-12.06015648967712,0 -77.0830777609403,-12.05983158938374,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0CA3895A98434FD9AC79">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08233992152219</longitude>
+			<latitude>-12.05602622933377</latitude>
+			<altitude>70.16850775883377</altitude>
+			<heading>169.1023790259588</heading>
+			<tilt>22.54429157108497</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>322.9914358780661</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0823644512993,-12.05550888148407,0 -77.08247270557507,-12.05568328150034,0 -77.08252977526051,-12.05577005242179,0 -77.08259571865013,-12.0558499678787,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0AB61991FD434FD9EEAC">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08233992152219</longitude>
+			<latitude>-12.05602622933377</latitude>
+			<altitude>70.16850775883377</altitude>
+			<heading>169.1023790259588</heading>
+			<tilt>22.54429157108497</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>322.9914358780661</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08260037923951,-12.05584672556806,0 -77.08254213383334,-12.05594500843863,0 -77.08248956028746,-12.05597107116398,0 -77.08242169060992,-12.05604389126743,0 -77.08236903606188,-12.05608696431253,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0BD9A977D3434FDACC2E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08215288653658</longitude>
+			<latitude>-12.05636965459814</latitude>
+			<altitude>70.59368587049912</altitude>
+			<heading>169.1023399580644</heading>
+			<tilt>22.54428998373538</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>322.5310823995824</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08237127336537,-12.05608566475291,0 -77.08229100049651,-12.05611575814892,0 -77.08222198255243,-12.05614658688409,0 -77.08216232763917,-12.05626142244794,0 -77.08211414746123,-12.05634484748917,0 -77.08207949443378,-12.05644197120858,0 -77.08206960432369,-12.05652213188764,0 -77.08201231497314,-12.05665205730683,0 -77.08199498753631,-12.05673521280154,0 -77.08197537438804,-12.0567970255483,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0AB4EF0934434FDB26DC">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08215288653658</longitude>
+			<latitude>-12.05636965459814</latitude>
+			<altitude>70.59368587049912</altitude>
+			<heading>169.1023399580644</heading>
+			<tilt>22.54428998373536</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>322.5310823995824</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08237023445137,-12.05609159003495,0 -77.08238992808404,-12.0562011303281,0 -77.08239740461289,-12.05626548428358,0 -77.08238860603433,-12.0563663917703,0 -77.0823308886629,-12.05643586792952,0 -77.08224460561988,-12.05653943853425,0 -77.08220897305065,-12.05662885694032,0 -77.08218720568182,-12.05670041735922,0 -77.08215838072746,-12.05678539003356,0 -77.08213471684195,-12.05683648200556,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0252959C5C434FDD1CD8">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0830176531797</longitude>
+			<latitude>-12.05976153106381</latitude>
+			<altitude>68.0216683825283</altitude>
+			<heading>-32.56287452214721</heading>
+			<tilt>29.12021228385213</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>62.85456684297969</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08307753940478,-12.05983016635402,0 -77.08304018325107,-12.05978620293481,0 -77.08299169637692,-12.05972466272364,0 -77.0829711446263,-12.05967195756362,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0B7978B821434FDD5D69">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08283228352911</longitude>
+			<latitude>-12.05972288212973</latitude>
+			<altitude>68.05910434617019</altitude>
+			<heading>-6.063604317819598</heading>
+			<tilt>0.0644036757208402</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>65.10190164330197</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08267117113243,-12.05973704801517,0 -77.08280078915769,-12.05975227370134,0 -77.08286293887974,-12.05975143621698,0 -77.08291453015858,-12.05972214545045,0 -77.0829401711942,-12.05967906814183,0 -77.08297003334626,-12.05967125345555,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0E6AE47EE4434FDD9C4C">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08206273744558</longitude>
+			<latitude>-12.05686189484547</latitude>
+			<altitude>70.33880622828669</altitude>
+			<heading>169.1023290308645</heading>
+			<tilt>22.54337904720849</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>58.46341998987555</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08213411144516,-12.05683794729933,0 -77.08207483091039,-12.05682167366476,0 -77.08197577491411,-12.0567944529129,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="038D120188434FDDD05C">
+		<name>I15</name>
+		<LookAt>
+			<longitude>-77.08269689434738</longitude>
+			<latitude>-12.05951187375755</latitude>
+			<altitude>68.43793602286283</altitude>
+			<heading>10.78544644693486</heading>
+			<tilt>0.06440448859559147</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>146.3589724707527</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08274029319207,-12.05944287742043,68.4532276944332</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="04C467FD4C434FDE2931">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08286695308603</longitude>
+			<latitude>-12.05954321675227</latitude>
+			<altitude>68.38172416664582</altitude>
+			<heading>10.78548198133299</heading>
+			<tilt>0.06440448625842574</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>146.4151897379998</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08296978531473,-12.05967111102366,0 -77.08289957461699,-12.05964238288074,0 -77.08284828900715,-12.05960817818704,0 -77.08280026922317,-12.05957070229411,0 -77.08276922460288,-12.05953292260867,0 -77.08275301820467,-12.05948866992855,0 -77.08273949203081,-12.05943842232507,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0577D34BB7434FDEDFDF">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08320949571542</longitude>
+			<latitude>-12.05951404534313</latitude>
+			<altitude>67.79503523001121</altitude>
+			<heading>2.397788657246541</heading>
+			<tilt>0.06440396356304429</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>96.04883511246044</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08329501595165,-12.05958363840656,0 -77.08324071359449,-12.05954341134511,0 -77.08318855214104,-12.05951027050194,0 -77.08313835427056,-12.05948062960884,0 -77.08306017399894,-12.05944925089895,0 -77.08301537529523,-12.05943572228456,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="05CDBAA696434FDF163E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0807723244416</longitude>
+			<latitude>-12.05651449548406</latitude>
+			<altitude>71.14699293721345</altitude>
+			<heading>167.4819795355593</heading>
+			<tilt>7.829885082817166</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>34.9420678596016</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08197549305503,-12.05679427603016,0 -77.08190051599709,-12.05677655565517,0 -77.08182677472062,-12.05676077450963,0 -77.08162238364915,-12.05671146174001,0 -77.08134632577038,-12.05664547379618,0 -77.0811425762071,-12.05659406100357,0 -77.08104012098421,-12.05656271478239,0 -77.08096229481833,-12.05653502014176,0 -77.08087209306181,-12.05651364253722,0 -77.08078961173101,-12.056506478357,0 -77.08074676048975,-12.05649627153029,0 -77.08072457305252,-12.05646998183989,0 -77.08070259416544,-12.05645192754553,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0EE3C582A3434FDF8400">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08343020954253</longitude>
+			<latitude>-12.05984307269857</latitude>
+			<altitude>67.61699108101112</altitude>
+			<heading>-47.61343537799883</heading>
+			<tilt>9.391294381166611</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>119.7180950930488</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08348617739094,-12.05993481870368,0 -77.08348700834692,-12.05991029968837,0 -77.08348050227299,-12.05987951370252,0 -77.08346736357838,-12.05984181352098,0 -77.08344792274958,-12.05979560392839,0 -77.08343634022185,-12.05976149751101,0 -77.0834143909486,-12.05972297478955,0 -77.08338192023965,-12.05967427995916,0 -77.08335778676334,-12.05964269360171,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0151BDC588434FE0194F">
+		<name>I8</name>
+		<LookAt>
+			<longitude>-77.08340390670395</longitude>
+			<latitude>-12.05989523297437</latitude>
+			<altitude>67.4775800687384</altitude>
+			<heading>8.572276908976649</heading>
+			<tilt>9.391228486574246</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>74.81351857903974</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08348593495843,-12.05993631533747,67.29997448196157</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0190D05BC3434FE0F564">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08213857348233</longitude>
+			<latitude>-12.0596114986028</latitude>
+			<altitude>69.00093734119454</altitude>
+			<heading>-25.58856455509094</heading>
+			<tilt>9.391302175969653</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>125.0303313335098</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08266740307926,-12.05973691796704,0 -77.0816257134438,-12.05947866044564,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="004706BE7C434FE26A11">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08111374354262</longitude>
+			<latitude>-12.05946931235191</latitude>
+			<altitude>69.61802990120808</altitude>
+			<heading>-22.12218151828431</heading>
+			<tilt>9.391325927279993</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>141.2163499024064</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0815819009871,-12.05966055156735,0 -77.08090690526616,-12.0594912196587,0 -77.0807053607749,-12.05940298376057,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="09D88D07DE434FE29CA6">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08087690148835</longitude>
+			<latitude>-12.05923229095218</latitude>
+			<altitude>69.97698250855295</altitude>
+			<heading>-22.12226215272858</heading>
+			<tilt>9.391501785893709</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>261.0574832816565</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08152116748431,-12.05944883437327,0 -77.07988797605817,-12.0590426682979,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="09FFDB198B434FE37094">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08205203582902</longitude>
+			<latitude>-12.05581245111084</latitude>
+			<altitude>69.58673011504455</altitude>
+			<heading>179.72221186125</heading>
+			<tilt>57.84728547690514</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>77.83361771961609</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08070283287415,-12.05645248752003,0 -77.0807218045129,-12.05646875857583,0 -77.08074082456257,-12.05649285754425,0 -77.08086534562146,-12.05641413597465,0 -77.08095812684985,-12.05634507985432,0 -77.08105531183276,-12.05627116855867,0 -77.08111259716021,-12.05623250727653,0 -77.08116128744268,-12.05618626080794,0 -77.08123138093541,-12.05614750468708,0 -77.08133802435094,-12.0561087497268,0 -77.08142608761821,-12.05608421084691,0 -77.08153544479175,-12.05602408413836,0 -77.08162617437672,-12.05597224761063,0 -77.08174762702791,-12.05589649055399,0 -77.08186267911236,-12.05582173617845,0 -77.08198340205442,-12.05574047548102,0 -77.08201817292641,-12.05571509817801,0 -77.08205318542589,-12.0556929593591,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0257E4BA0F434FE413C0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08228327502567</longitude>
+			<latitude>-12.05562049062008</latitude>
+			<altitude>69.2617260461582</altitude>
+			<heading>179.72224911672</heading>
+			<tilt>57.58862942841075</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>46.3342432725176</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08205240310741,-12.05569334291095,0 -77.08213683496282,-12.05564563581373,0 -77.0822024057599,-12.05560667976227,0 -77.08229681998326,-12.05554505419437,0 -77.08234502389328,-12.05552020378594,0 -77.08236339094458,-12.05550821245612,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0CF8F8C29D434FE5A7E6">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08089454420053</longitude>
+			<latitude>-12.05938704814057</latitude>
+			<altitude>70.21839399210285</altitude>
+			<heading>-3.62599752408495</heading>
+			<tilt>9.3879359535108</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>84.73676438013172</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08095379224311,-12.05930804467872,0 -77.0809174749363,-12.05936626969541,0 -77.08089316351266,-12.05939430914176,0 -77.08086356210637,-12.05940152901359,0 -77.08082569455354,-12.05940914755096,0 -77.0807057534934,-12.05940319113186,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="053B965C0E434FE67CEB">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08040729295968</longitude>
+			<latitude>-12.05710985930887</latitude>
+			<altitude>71.00635311607313</altitude>
+			<heading>-176.32213164818</heading>
+			<tilt>55.50926700446702</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>45.18678696381357</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08070234571173,-12.05645266901507,0 -77.0806665253988,-12.05645335671329,0 -77.08061989381095,-12.0564726941842,0 -77.08056133775986,-12.05652430591083,0 -77.08051529166035,-12.05657142728778,0 -77.08047876843331,-12.05662642780323,0 -77.08044764994835,-12.05673039695759,0 -77.08041779273655,-12.05684364762869,0 -77.08037413290118,-12.05700556361147,0 -77.08033464663723,-12.0571947829855,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="02D998EB50434FE7F259">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08410968959275</longitude>
+			<latitude>-12.06012312123305</latitude>
+			<altitude>66.53804264771921</altitude>
+			<heading>-16.37738397801646</heading>
+			<tilt>9.387960615002861</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>101.5487693469368</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08423378026504,-12.06074574708685,0 -77.08433589012414,-12.06027422056711,0 -77.08430713874037,-12.0602656122231,0 -77.08433721934884,-12.06014847092886,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0600B4C708434FE861E0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0825904290638</longitude>
+			<latitude>-12.05946272062432</latitude>
+			<altitude>68.67244944457572</altitude>
+			<heading>-11.50901870726725</heading>
+			<tilt>9.3880468506157</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>160.3357833902737</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08273562931683,-12.05943965310447,0 -77.08262330953079,-12.05947463116718,0 -77.08254654173463,-12.05951469446245,0 -77.08249269078223,-12.05956269889613,0 -77.082459650095,-12.05959883262027,0 -77.08243616157273,-12.05963382293811,0 -77.08242492129951,-12.05965669265731,0 -77.08241807992209,-12.05967543028746,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="068CC98A27434FE91CE0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08190483058547</longitude>
+			<latitude>-12.05916846197971</latitude>
+			<altitude>69.77336374033665</altitude>
+			<heading>-19.75062744583197</heading>
+			<tilt>9.388007368588955</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>133.4209815545364</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08262855486015,-12.05947407209102,0 -77.0826068387082,-12.05939818989622,0 -77.08258732889861,-12.05936374703612,0 -77.08256051713543,-12.05934295857056,0 -77.08249853254503,-12.05932336245566,0 -77.0823619601247,-12.05928595811657,0 -77.08223782552157,-12.05925524616845,0 -77.08201626396689,-12.05919547571197,0 -77.08160574649159,-12.05907615543076,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0BB57F9F13434FE942D6">
+		<name>I22</name>
+		<LookAt>
+			<longitude>-77.08098706828893</longitude>
+			<latitude>-12.05932062508294</latitude>
+			<altitude>69.73755112675676</altitude>
+			<heading>-19.75082597688173</heading>
+			<tilt>9.387904435699154</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>63.25162809201174</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08095245554129,-12.05930902420408,69.75237319871803</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0E079DD7B7434FEB8201">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08206014969217</longitude>
+			<latitude>-12.05758000804464</latitude>
+			<altitude>68.974889216525</altitude>
+			<heading>-19.85405380301896</heading>
+			<tilt>20.03256101719399</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>59.49118427828581</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0819296680327,-12.05917225064699,0 -77.0819512696833,-12.05908726901463,0 -77.08199883105974,-12.0589166519739,0 -77.08203609341004,-12.05880833083983,0 -77.08212290588017,-12.05866437911828,0 -77.08220471321503,-12.05852197594336,0 -77.08225248495378,-12.05839279911663,0 -77.08226590102211,-12.05832524845013,0 -77.08226086513032,-12.05822507746991,0 -77.08224748830409,-12.05812835887016,0 -77.08221931437106,-12.05805941731304,0 -77.08217883338956,-12.05797619138761,0 -77.08213338213571,-12.05785306116146,0 -77.08208558993371,-12.05770438313383,0 -77.08205607135646,-12.05757727796136,0 -77.08205407212391,-12.05756012937759,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="057CD6A115434FEBD5F6">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0866874546734</longitude>
+			<latitude>-12.05497457305082</latitude>
+			<altitude>61.42555116083536</altitude>
+			<heading>-152.7425523427109</heading>
+			<tilt>43.6601788033204</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>92.91656218538265</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08597024294035,-12.05496453072539,0 -77.08602792090379,-12.05495731692261,0 -77.08608562106294,-12.05495575491189,0 -77.08614184661172,-12.05494397624635,0 -77.0861702099338,-12.05495277608604,0 -77.08620527884685,-12.05500933971191,0 -77.08625511327698,-12.05500803569593,0 -77.08629152876441,-12.05500586690176,0 -77.08638836367355,-12.05499427398118,0 -77.08650843577213,-12.05497990085071,0 -77.08658824121991,-12.05497389276441,0 -77.08677038339216,-12.05495975761963,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0CAD46DC2B434FEE3D24">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08119649960635</longitude>
+			<latitude>-12.05757992356626</latitude>
+			<altitude>69.2883463197139</altitude>
+			<heading>-23.09105879733974</heading>
+			<tilt>15.61830601778484</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>209.0760613831299</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08130004873188,-12.05789237425037,0 -77.0813550060352,-12.05745083816508,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="09BF86797D434FEEA50E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08050874185497</longitude>
+			<latitude>-12.05734983368115</latitude>
+			<altitude>70.59588465709014</altitude>
+			<heading>-10.48617810952863</heading>
+			<tilt>15.61817856130887</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>156.4324207044956</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08074652737791,-12.05730013422262,0 -77.08033504087132,-12.05719475323106,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="00B9D5A9A2434FEED6F4">
+		<name>I29</name>
+		<LookAt>
+			<longitude>-77.0804327842762</longitude>
+			<latitude>-12.05718805133144</latitude>
+			<altitude>70.82669596516409</altitude>
+			<heading>-10.48624055622509</heading>
+			<tilt>15.61801894430944</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>90.50536175758681</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08033546204601,-12.05719465716339,71.09615263818617</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0FCA3CD5ED434FEFBA28">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08026410130593</longitude>
+			<latitude>-12.05725057537773</latitude>
+			<altitude>71.2919104089618</altitude>
+			<heading>-85.75862195170158</heading>
+			<tilt>15.6180339947476</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>96.72170979387374</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08033441768542,-12.05719542695062,0 -77.08015817854078,-12.05714920007534,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0B55E6BF49434FF03866">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08046722709406</longitude>
+			<latitude>-12.05781085777493</latitude>
+			<altitude>70.92788617252205</altitude>
+			<heading>-93.79655454591105</heading>
+			<tilt>15.61841246115683</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>253.0408615702982</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.07997727415336,-12.05860673538741,0 -77.08033599947282,-12.05719534635137,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0FABA24C77434FF56174">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08423977796943</longitude>
+			<latitude>-12.05990611328507</latitude>
+			<altitude>66.7399056165879</altitude>
+			<heading>-98.58418835137419</heading>
+			<tilt>21.64790407130663</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>113.3567479951671</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08408588483144,-12.06008476198253,0 -77.08418562975803,-12.05965894062767,0 -77.08447928209804,-12.05972445739929,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0ED5D3C39C434FF5FA66">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08391246331227</longitude>
+			<latitude>-12.05948503977229</latitude>
+			<altitude>68.19648658712569</altitude>
+			<heading>132.5767091440612</heading>
+			<tilt>21.64764451722617</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>35.11935041990455</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08418368870834,-12.05965608505948,0 -77.08406512284755,-12.05961801534471,0 -77.08400956467449,-12.05959745252014,0 -77.08397913979198,-12.0595774745893,0 -77.08395154269768,-12.05953619670424,0 -77.08393933208828,-12.05950811314632,0 -77.08393237815972,-12.05947963057054,0 -77.08392654993607,-12.05945102921176,0 -77.08392567824481,-12.05944207144046,0 -77.08392256831495,-12.05942933768108,0 -77.08391354328796,-12.05941490964584,0 -77.08390042029315,-12.05940280241337,0 -77.08378079827676,-12.05930498861728,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0C3CEC3835434FF6C7E1">
+		<name>I6</name>
+		<LookAt>
+			<longitude>-77.08378202644822</longitude>
+			<latitude>-12.05936903450164</latitude>
+			<altitude>68.48383417697779</altitude>
+			<heading>-22.6751494055949</heading>
+			<tilt>21.64784135751949</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>94.45300524694177</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08378245918833,-12.05930867293191,68.39628996090325</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0FF28E2499434FF74863">
+		<name>I18</name>
+		<LookAt>
+			<longitude>-77.08155174982041</longitude>
+			<latitude>-12.05965071136079</latitude>
+			<altitude>69.13766439764686</altitude>
+			<heading>-1.333435564314942</heading>
+			<tilt>21.64785834367174</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>99.5731918991078</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08158273222659,-12.05966452182344,69.01048771316725</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0DDAE79B94434FF751DC">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08112775934875</longitude>
+			<latitude>-12.05900394750909</latitude>
+			<altitude>69.64129242756979</altitude>
+			<heading>92.05728984893737</heading>
+			<tilt>18.13918232077206</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>64.1755219688912</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08159816974666,-12.05907819808377,0 -77.08129466840498,-12.05899743191197,0 -77.08112356332371,-12.05895563741892,0 -77.08104842840967,-12.05893503646763,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="01CC17FB76434FF77EF0">
+		<name>I3</name>
+		<LookAt>
+			<longitude>-77.08444166810418</longitude>
+			<latitude>-12.05972238329435</latitude>
+			<altitude>66.56317600556304</altitude>
+			<heading>-18.23527279816917</heading>
+			<tilt>21.64770978468461</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>54.79301535526248</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08447783780582,-12.05972468757318,66.53198034742417</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0151AAB670434FF79853">
+		<name>I4</name>
+		<LookAt>
+			<longitude>-77.08410157039245</longitude>
+			<latitude>-12.0597616999281</latitude>
+			<altitude>66.83633293337607</altitude>
+			<heading>-14.41910064577848</heading>
+			<tilt>21.64792591257434</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>119.9404609813064</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08418396454925,-12.05966022192396,66.83635403851554</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D373435A7434FF7AC3C">
+		<name>I5</name>
+		<LookAt>
+			<longitude>-77.08404415349675</longitude>
+			<latitude>-12.05993662446921</latitude>
+			<altitude>66.78406096773013</altitude>
+			<heading>-14.4191126421683</heading>
+			<tilt>21.64792609909881</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>119.9966898373532</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08408686346591,-12.06008382155139,66.52725609231678</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0EE2E0B960434FFA80F0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08096533563142</longitude>
+			<latitude>-12.05926515699328</latitude>
+			<altitude>69.7725384839737</altitude>
+			<heading>52.26687604763003</heading>
+			<tilt>33.1865128633617</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>38.02781755036449</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0810502894025,-12.05893283838862,0 -77.08102636219671,-12.05902812836286,0 -77.08100469214236,-12.05913488445536,0 -77.08097911802386,-12.05922823390422,0 -77.08096849732389,-12.05927361156937,0 -77.08095270266318,-12.0593086566919,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0C71F44F734363BCD254">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08753181417524</longitude>
+			<latitude>-12.05276709046044</latitude>
+			<altitude>59.72765149495078</altitude>
+			<heading>154.3443160452794</heading>
+			<tilt>38.10681533024982</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>164.8132783897927</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08759279363821,-12.051929258926,0 -77.08768506743762,-12.05283772668559,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="053A367B5F4363BD44C7">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08777819561179</longitude>
+			<latitude>-12.0531974245855</latitude>
+			<altitude>59.2640471700086</altitude>
+			<heading>154.344352191211</heading>
+			<tilt>38.10705687684637</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>208.3366959635532</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08768212262697,-12.05284385557385,0 -77.08774073777187,-12.05335632826066,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0CA3C2E6264363BDB988">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08709013630939</longitude>
+			<latitude>-12.05377686975706</latitude>
+			<altitude>60.81462809892855</altitude>
+			<heading>154.3441277859559</heading>
+			<tilt>38.10771077983289</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>326.1612738993063</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08774055709154,-12.05335638113377,0 -77.08779036591015,-12.05385608468736,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="04CEEBB6214363BE8558">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08676890593892</longitude>
+			<latitude>-12.05382371184264</latitude>
+			<altitude>61.26703011320654</altitude>
+			<heading>154.3440607052026</heading>
+			<tilt>38.10770758930401</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>325.5864230799853</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08774315235469,-12.05338810704826,0 -77.08650857685859,-12.05351758919565,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0FB03819854363C5B030">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08053579407063</longitude>
+			<latitude>-12.05764204867467</latitude>
+			<altitude>70.97395937240056</altitude>
+			<heading>154.7008887897248</heading>
+			<tilt>37.81122260976095</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>100.5532103328369</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08074560280689,-12.05730083877465,0 -77.08064299659326,-12.05773013024323,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="06C22D207A4363C74087">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08102796304557</longitude>
+			<latitude>-12.05743977185112</latitude>
+			<altitude>69.32461115960591</altitude>
+			<heading>64.96642960841824</heading>
+			<tilt>50.87590499060106</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>145.9220979004204</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08130026674755,-12.05789300103493,0 -77.08064245232251,-12.05772835676647,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0A1B068A134363C79E60">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08108206556157</longitude>
+			<latitude>-12.05728613067131</latitude>
+			<altitude>67.78026281503801</altitude>
+			<heading>64.96644091015271</heading>
+			<tilt>50.87592206555314</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>148.3695480936149</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08135102020232,-12.05744799890167,0 -77.08074012791089,-12.0572951690608,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0120C7AC9C4363C80574">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08169627187461</longitude>
+			<latitude>-12.05723591099287</latitude>
+			<altitude>69.35503133720037</altitude>
+			<heading>64.96648884885393</heading>
+			<tilt>50.87621011221248</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>189.6572428443324</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08135721438912,-12.05744502363802,0 -77.0816437425642,-12.05750943965382,0 -77.08180215318677,-12.05754544061486,0 -77.0819535030825,-12.05755551240905,0 -77.08205682165095,-12.05756223922771,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="08DF03BB4E4363C85D7E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08176035773978</longitude>
+			<latitude>-12.0571957026953</latitude>
+			<altitude>69.55653287754977</altitude>
+			<heading>64.96650223619778</heading>
+			<tilt>50.87620788416164</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>189.3378787027541</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08213327624297,-12.05683174177479,0 -77.08209525393561,-12.05699667107344,0 -77.08206730103382,-12.05723259881113,0 -77.08205886270352,-12.05742483883237,0 -77.08205129899162,-12.05755886017128,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="004CBAE02E4363C96EF0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08075742772959</longitude>
+			<latitude>-12.05867368644608</latitude>
+			<altitude>69.80961748938522</altitude>
+			<heading>69.40329270503985</heading>
+			<tilt>44.86982901390375</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>176.9667886892785</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08129447892824,-12.05789086151517,0 -77.08127340666863,-12.05805255217977,0 -77.08120535141626,-12.05829522391615,0 -77.08115615691732,-12.05850842936484,0 -77.08109392672777,-12.05878623192472,0 -77.08104839546999,-12.05893457282455,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0A0F21954D4363CABA23">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08454901207638</longitude>
+			<latitude>-12.05410109072275</latitude>
+			<altitude>64.5946807884021</altitude>
+			<heading>69.40401565688821</heading>
+			<tilt>44.86974001007212</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>162.9381294799896</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08456754086119,-12.05379212922513,0 -77.08479597139004,-12.05408319857732,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="096329157A4363CB5770">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08498246540917</longitude>
+			<latitude>-12.05386247380939</latitude>
+			<altitude>64.06333999581946</altitude>
+			<heading>69.40419231123269</heading>
+			<tilt>44.86948240890833</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>122.3358542863389</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0847968491267,-12.05408243977827,0 -77.08494909697067,-12.05396775160884,0 -77.085052730439,-12.05389224010208,0 -77.08512514253883,-12.05383999018088,0 -77.08520057514077,-12.05381674736792,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0906BE54244363CDC553">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08464879155932</longitude>
+			<latitude>-12.0555344207016</latitude>
+			<altitude>63.89731796179159</altitude>
+			<heading>69.40402539914953</heading>
+			<tilt>44.86956033036992</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>134.6175830654829</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08487878075071,-12.05575546048683,0 -77.08487471605531,-12.05573579006568,0 -77.08483551363089,-12.05552149503741,0 -77.08482615981124,-12.05543680771606,0 -77.08482510685798,-12.05538409296022,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="07E0BB3A6D4363CDF7BB">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08475856455692</longitude>
+			<latitude>-12.05527392043068</latitude>
+			<altitude>63.53224744007919</altitude>
+			<heading>69.4040483270508</heading>
+			<tilt>44.8695635985326</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>135.1326936224541</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08482420854533,-12.05538156247906,0 -77.08485554790911,-12.05535295157824,0 -77.08490313692734,-12.05532121902747,0 -77.08495346104266,-12.05529473904487,0 -77.0849982766436,-12.05526940080124,0 -77.08502697106175,-12.05525337472514,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="052F782E524363CE32A0">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08486407324976</longitude>
+			<latitude>-12.05505336664676</latitude>
+			<altitude>63.50573288744226</altitude>
+			<heading>69.40416993105264</heading>
+			<tilt>44.86908053681502</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>58.99405953841779</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08502658163478,-12.055253231955,0 -77.08487657408973,-12.05504024861336,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0C825042284363CF8E28">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08504024988761</longitude>
+			<latitude>-12.05488475193336</latitude>
+			<altitude>63.49474988971927</altitude>
+			<heading>69.37450502811747</heading>
+			<tilt>44.48969969655256</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>86.99714237449372</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08531843709268,-12.05483358185838,0 -77.08525405222574,-12.05481748583566,0 -77.08506476208616,-12.05490179641284,0 -77.08492065075679,-12.05499503437938,0 -77.08487760849042,-12.05503970049265,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0B3246C0E04363D0759E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08520606961189</longitude>
+			<latitude>-12.0547680270897</latitude>
+			<altitude>63.30249113009739</altitude>
+			<heading>44.33382128358533</heading>
+			<tilt>9.603417227417312</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>34.85046998693178</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08479558113979,-12.05408143749307,0 -77.08483643732731,-12.05415102782533,0 -77.08486699658594,-12.05420474348549,0 -77.08495199091668,-12.05432946903601,0 -77.08499847062647,-12.05442107993017,0 -77.08510213685204,-12.05459471144449,0 -77.08517609324821,-12.05470351700735,0 -77.08524611119059,-12.05480536394019,0 -77.08525421270079,-12.05481651406504,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="05C860E8384363D13937">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08551102357109</longitude>
+			<latitude>-12.05500378064083</latitude>
+			<altitude>62.84495631025454</altitude>
+			<heading>44.33386040535562</heading>
+			<tilt>9.60341707726395</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>35.4419768085927</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08597328134618,-12.05496607718085,0 -77.08587033849042,-12.0549695052429,0 -77.08578817681709,-12.05497880862319,0 -77.08556344513555,-12.05500260367154,0 -77.08548332471004,-12.05500871422737,0 -77.08543457045263,-12.0550134150565,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0161CC84594363D261BF">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08502723261645</longitude>
+			<latitude>-12.05517534797423</latitude>
+			<altitude>63.4448226740861</altitude>
+			<heading>24.30106468470387</heading>
+			<tilt>26.09298833610899</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>44.22556556316523</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08543306309535,-12.05501348918885,0 -77.08541036733421,-12.05502167661863,0 -77.08539209085119,-12.05506095790686,0 -77.08536803952772,-12.05510023152685,0 -77.08533271886844,-12.0551258356521,0 -77.08529294996731,-12.05513450368075,0 -77.08526859677895,-12.05513281929475,0 -77.08524047549425,-12.05512902042362,0 -77.0851727841337,-12.05515911129539,0 -77.08512681998091,-12.05519251499096,0 -77.08507375339805,-12.05522323571759,0 -77.08502578404786,-12.05525383179642,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="05CD447E184363D6FA48">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08613766743636</longitude>
+			<latitude>-12.05586303084275</latitude>
+			<altitude>61.96191277400099</altitude>
+			<heading>24.30118734402381</heading>
+			<tilt>26.09005348473763</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>162.8403663658901</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08685995011271,-12.05582268534525,0 -77.08677333020609,-12.05583440202337,0 -77.08672143178964,-12.0558775169324,0 -77.0865264990335,-12.05588834758645,0 -77.08605671002762,-12.05594303524367,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0E04A88CE74363D7B53C">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08606255607476</longitude>
+			<latitude>-12.05587150297321</latitude>
+			<altitude>61.99350021335521</altitude>
+			<heading>24.30116066517274</heading>
+			<tilt>26.08954378367564</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>33.96300550184606</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0859717361339,-12.05496507670119,0 -77.08598165058929,-12.05506607069982,0 -77.08599339687686,-12.05522889629034,0 -77.08601646733149,-12.05543841186479,0 -77.08604547514162,-12.0556504967707,0 -77.0860562897241,-12.05589143168295,0 -77.08605715983308,-12.05594247289087,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="032702D03A4363D8B323">
+		<name>I44</name>
+		<LookAt>
+			<longitude>-77.08746456933815</longitude>
+			<latitude>-12.05643201450282</latitude>
+			<altitude>59.85915522531652</altitude>
+			<heading>24.30112427547413</heading>
+			<tilt>26.09162139330123</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>559.284233683793</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08705634047388,-12.05760088356269,59.87441404450714</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="027CDAFDCF4363D902CF">
+		<name>I43</name>
+		<LookAt>
+			<longitude>-77.08605127486628</longitude>
+			<latitude>-12.05759508242983</latitude>
+			<altitude>62.23829959591504</altitude>
+			<heading>24.30111466666452</heading>
+			<tilt>26.0901952106062</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>198.675669932818</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08569525996131,-12.05796933987455,63.06342395801926</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="042FBC98474363DB8D23">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0856670237785</longitude>
+			<latitude>-12.05804792484533</latitude>
+			<altitude>63.29862064500606</altitude>
+			<heading>85.09065988108613</heading>
+			<tilt>28.70719966905214</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>27.94976856314861</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08444308072491,-12.05896333555624,0 -77.08442719746023,-12.05886333509668,0 -77.08450542350815,-12.0588362991774,0 -77.08457581297228,-12.05879754402879,0 -77.08469556984896,-12.05872544383056,0 -77.08471897599222,-12.05870110765743,0 -77.08480004386777,-12.0586583084801,0 -77.08488409650182,-12.05855283554043,0 -77.08496108446491,-12.0584605162936,0 -77.0851461673971,-12.05832782924763,0 -77.08542431382352,-12.05820988140172,0 -77.08563975599297,-12.05807059154337,0 -77.0856711162111,-12.05802718969805,0 -77.08569545188115,-12.05796915944663,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0B9F38E4D74363DC1E19">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08572928715613</longitude>
+			<latitude>-12.05796914907357</latitude>
+			<altitude>62.93291140246853</altitude>
+			<heading>75.43201858883553</heading>
+			<tilt>40.87348844970838</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>43.43379269423622</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08705979470689,-12.0576021099796,0 -77.08677942937639,-12.05762971381128,0 -77.08667092636124,-12.05764150266725,0 -77.08644187640738,-12.05766619503407,0 -77.08635765328751,-12.05769413131244,0 -77.08624747801122,-12.05774075068829,0 -77.08612174712572,-12.05780852144925,0 -77.08589550720053,-12.05793966167619,0 -77.0857730281792,-12.05799957751126,0 -77.0856939327219,-12.05796883407176,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="06DE425FF14363DF929E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08649765842584</longitude>
+			<latitude>-12.05352662029686</latitude>
+			<altitude>61.63075774031659</altitude>
+			<heading>-8.45479662036783</heading>
+			<tilt>47.67995290223066</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>36.60070901938526</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08656512811746,-12.05404397363088,0 -77.08654048109209,-12.05379949334648,0 -77.08651687607259,-12.05364058068006,0 -77.08650821793492,-12.05351824767965,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="00E2A9892F4363E235A9">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08672298199085</longitude>
+			<latitude>-12.0547029057438</latitude>
+			<altitude>61.27301812748489</altitude>
+			<heading>-8.454831556342597</heading>
+			<tilt>47.53467311102589</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>104.7822994112176</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08656477525702,-12.05404374749381,0 -77.08657314029861,-12.0541485743946,0 -77.08658528427743,-12.05427257810628,0 -77.08659504472442,-12.05442916893167,0 -77.08661699821425,-12.05457875123905,0 -77.08662848521945,-12.05460236558715,0 -77.08665970951832,-12.05464866606816,0 -77.08676349632738,-12.05481321666407,0 -77.08678062783483,-12.05487464374995,0 -77.08678292983514,-12.0549228154438,0 -77.08677141133958,-12.05496125624122,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="01240D6EFD4363E51430">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08677806838551</longitude>
+			<latitude>-12.05497170234106</latitude>
+			<altitude>61.27300952217868</altitude>
+			<heading>-1.13448488520612</heading>
+			<tilt>15.32598470671929</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>25.92435927669613</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08686074595551,-12.05582066105614,0 -77.08684890674071,-12.0557484853603,0 -77.08683931971045,-12.0556661601328,0 -77.08682997513685,-12.05552556845713,0 -77.08680069875724,-12.05524471066992,0 -77.08678200740225,-12.05504674022259,0 -77.08677066906306,-12.05495960143045,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0BEF95BAB84363E59226">
+		<name>I46</name>
+		<LookAt>
+			<longitude>-77.08690913378959</longitude>
+			<latitude>-12.05593492787152</latitude>
+			<altitude>61.13093609918069</altitude>
+			<heading>-1.134483366413491</heading>
+			<tilt>15.32634287987679</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>177.0231681997211</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.0869122808646,-12.05626179198973,61.27302415530171</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="05957F53674363E5CDEB">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0869092216479</longitude>
+			<latitude>-12.05611813391701</latitude>
+			<altitude>61.2730541090669</altitude>
+			<heading>-1.134484366456015</heading>
+			<tilt>15.32610639094453</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>77.53119640316983</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08685781003932,-12.05581979279242,0 -77.08691106577254,-12.0562612148659,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0B6DBE02A84363E6ECEB">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08695480626302</longitude>
+			<latitude>-12.05629027373305</latitude>
+			<altitude>61.27302975448007</altitude>
+			<heading>-1.671075293550427</heading>
+			<tilt>42.39653957242722</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>33.87126276918025</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08705714927896,-12.05760177910977,0 -77.08703969421074,-12.05745384079518,0 -77.08701306380583,-12.0572287335662,0 -77.08698956080229,-12.05700839140733,0 -77.08695666140949,-12.05677373786395,0 -77.08692443080601,-12.05651224295342,0 -77.08691175865616,-12.05626183412789,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="08DBF71D454363E8EA9F">
+		<name>I47</name>
+		<LookAt>
+			<longitude>-77.08535199884136</longitude>
+			<latitude>-12.05627172820159</latitude>
+			<altitude>62.50051013569099</altitude>
+			<heading>-15.80120138539507</heading>
+			<tilt>45.5401688808354</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>111.3304116047402</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08517025910717,-12.05627553555501,62.56518608508317</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0839BCFC4F4363E92D58">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08535199884136</longitude>
+			<latitude>-12.05627172820159</latitude>
+			<altitude>62.50051013569099</altitude>
+			<heading>-15.80120138539507</heading>
+			<tilt>45.5401688808354</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>111.3304116047402</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08509311886391,-12.0563253825685,0 -77.08507144951359,-12.0562924043442,0 -77.08493002076725,-12.05604310125061,0 -77.0848091971326,-12.05577692575175,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0CEBA0F72C4363EACB28">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08512669691345</longitude>
+			<latitude>-12.05636280164574</latitude>
+			<altitude>62.56647128749454</altitude>
+			<heading>-39.23250367897558</heading>
+			<tilt>46.43304626570836</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>36.33798803344235</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08569492324632,-12.05796888003473,0 -77.08571566399665,-12.0579067052835,0 -77.08572060406307,-12.05783995024495,0 -77.08568073002702,-12.05772075681623,0 -77.08560275253927,-12.05751598235509,0 -77.08546244536741,-12.05712385576158,0 -77.08542155961479,-12.0570436413681,0 -77.0852785205269,-12.05667853697697,0 -77.08519464280958,-12.056495375948,0 -77.08513385310491,-12.05638592847982,0 -77.0851164949253,-12.05635751074294,0 -77.08509349270919,-12.05632561133663,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0EDC39FF814363EDF1BC">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08585236255426</longitude>
+			<latitude>-12.05479369834442</latitude>
+			<altitude>62.56473021605142</altitude>
+			<heading>-39.2323428077383</heading>
+			<tilt>46.43410183083459</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>198.3311580959344</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08597218481381,-12.05496329709401,0 -77.08595183089827,-12.05475481895833,0 -77.0853183134994,-12.05483259227304,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="009A5600414363EE6000">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.0853738307642</longitude>
+			<latitude>-12.0540371906455</latitude>
+			<altitude>63.15316983666503</altitude>
+			<heading>-39.23247463677531</heading>
+			<tilt>46.43393080281137</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>172.0842071969492</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08532315186123,-12.05483056762673,0 -77.08528356018337,-12.05444255697331,0 -77.08525293876028,-12.05422815338626,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="028D6E461C4363EE9579">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08524993712217</longitude>
+			<latitude>-12.05392018658021</latitude>
+			<altitude>63.26949906795794</altitude>
+			<heading>-39.2325881303428</heading>
+			<tilt>46.43304901954981</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>36.76063445496766</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08525361916415,-12.05422747774342,0 -77.08522760350039,-12.05402260293627,0 -77.08521039869832,-12.05387294150981,0 -77.0852031837611,-12.0538158713466,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="07B28341E54363EF9D2C">
+		<name>I62</name>
+		<LookAt>
+			<longitude>-77.08585680982792</longitude>
+			<latitude>-12.05376137661295</latitude>
+			<altitude>62.42895608939466</altitude>
+			<heading>-39.23232573453539</heading>
+			<tilt>46.27517731262428</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>135.0840554301976</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08582755377928,-12.05375624771886,62.93126810020552</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0BE1D409C24363F03048">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08579184660685</longitude>
+			<latitude>-12.05372542582508</latitude>
+			<altitude>62.49399852325953</altitude>
+			<heading>-39.23238870883206</heading>
+			<tilt>46.27453621957342</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>36.4388917122551</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08520359578189,-12.05381705044638,0 -77.08546129638185,-12.05379459985893,0 -77.08564202117375,-12.05376487554923,0 -77.08570569461105,-12.05376318835711,0 -77.08582929363926,-12.05375565711164,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="01C8D798934363F0A53E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08643639076234</longitude>
+			<latitude>-12.05350443195529</latitude>
+			<altitude>61.78374930931103</altitude>
+			<heading>-39.23229732213623</heading>
+			<tilt>46.27453547202467</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>36.32415100662457</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08583089002482,-12.05375446562742,0 -77.08596524836796,-12.05373806192918,0 -77.08605226519551,-12.0537194192513,0 -77.08611726771126,-12.05367116606528,0 -77.08622682995455,-12.05357021906715,0 -77.08632207205514,-12.05353222654915,0 -77.086367066405,-12.05354175382682,0 -77.08650956312825,-12.05351893777717,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="06B8C15EC54363F2AEDC">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08291815592847</longitude>
+			<latitude>-12.0606068115574</latitude>
+			<altitude>66.75057683853572</altitude>
+			<heading>-39.23311431125641</heading>
+			<tilt>46.27514249211013</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>129.8981950502457</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08295810018214,-12.06071538518118,0 -77.08245620922456,-12.06063940519441,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="000C3647AE4369BCC269">
+		<name>I45</name>
+		<LookAt>
+			<longitude>-77.08783138276267</longitude>
+			<latitude>-12.05699860687738</latitude>
+			<altitude>58.16056348938641</altitude>
+			<heading>154.3449173772721</heading>
+			<tilt>38.10802497605368</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>382.7741827674981</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<Point>
+			<coordinates>-77.08818721000935,-12.05747425707958,57.31565706461906</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="027F9381714369BD5F88">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08815062384659</longitude>
+			<latitude>-12.05744897538064</latitude>
+			<altitude>57.13809528950311</altitude>
+			<heading>154.3453043361513</heading>
+			<tilt>38.1038439459628</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>49.69918163356853</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08705737021866,-12.05760133285789,0 -77.08718035208055,-12.05758847857579,0 -77.08737506118149,-12.05756613913814,0 -77.08788444784848,-12.05751278904777,0 -77.08809731930191,-12.05749271540892,0 -77.0881865356256,-12.05747668218727,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="03B41FF7894369BE7196">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08782847942177</longitude>
+			<latitude>-12.05395410913662</latitude>
+			<altitude>59.41166958954491</altitude>
+			<heading>154.3452284327636</heading>
+			<tilt>38.1038930125026</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>58.54097223733334</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08818627585551,-12.05747606907409,0 -77.08817884040049,-12.05737957344744,0 -77.08815646506497,-12.05718069554927,0 -77.08811962273282,-12.05685018548484,0 -77.08803760707916,-12.05608446018559,0 -77.08794934554589,-12.05533483879174,0 -77.08789909881447,-12.05471938144174,0 -77.08781299314258,-12.0540992896997,0 -77.08778972719502,-12.05385614018089,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="03B6B703EA436DC5C2F8">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08301703906294</longitude>
+			<latitude>-12.06062376098438</latitude>
+			<altitude>66.75525947893118</altitude>
+			<heading>347.3113815319339</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>57.82215375958913</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08307797468066,-12.05983622592196,0 -77.08297695465818,-12.06021125756376,0 -77.08296849521219,-12.06026659486005,0 -77.08296777173352,-12.06027482165203,0 -77.08296903820268,-12.06028197223892,0 -77.08297435620688,-12.06029063909208,0 -77.08298438594414,-12.06029873283751,0 -77.08301757659203,-12.06030875122927,0 -77.08303490475569,-12.06031344192713,0 -77.08304915755113,-12.06032216249533,0 -77.0830513478584,-12.06033729108371,0 -77.08304312095274,-12.06037917273703,0 -77.0830352242705,-12.06042029213847,0 -77.08296980767398,-12.06070319890801,0 -77.08295800350737,-12.0607171764419,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0031EE9FEC436DCAF781">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08321839483541</longitude>
+			<latitude>-12.05974096273473</latitude>
+			<altitude>67.90100603084903</altitude>
+			<heading>-17.41192577125468</heading>
+			<tilt>0.1234236260062204</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>108.7123742802578</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0830782440641,-12.05983196645827,0 -77.08332342567222,-12.05974199102812,0 -77.08336149222362,-12.0597138518891,0 -77.08337187682548,-12.05969110568702,0 -77.08335909517142,-12.05964255366337,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="032221EB89436DCC154E">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08281966196797</longitude>
+			<latitude>-12.0594122654903</latitude>
+			<altitude>68.38172433781828</altitude>
+			<heading>352.15629918377</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>74.51995689994874</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08301546235427,-12.05943565115314,0 -77.08298813663296,-12.05943040055157,0 -77.08291104215571,-12.05942189131138,0 -77.08286716251877,-12.05942154849658,0 -77.08278533613147,-12.05942801087623,0 -77.08273747170914,-12.05943941194186,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="01C57B7E19436DCC57DB">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08299328420345</longitude>
+			<latitude>-12.05949571632815</latitude>
+			<altitude>68.1620019011681</altitude>
+			<heading>-23.33077147497471</heading>
+			<tilt>3.68880340906501</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>104.3004950645264</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08297195241275,-12.05967076401001,0 -77.08296400313175,-12.05960691044961,0 -77.08295174870848,-12.05953933513483,0 -77.08294852400145,-12.05949247996035,0 -77.08295302914587,-12.05942604542917,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="00AF611C19436DCDFE58">
+		<name>I16</name>
+		<LookAt>
+			<longitude>-77.08243656952457</longitude>
+			<latitude>-12.05961069272633</latitude>
+			<altitude>69.11390375094967</altitude>
+			<heading>-13.42023442338422</heading>
+			<tilt>3.408966329156394</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>192.0031983299305</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08241664915667,-12.05967924031876,68.92069880233186</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0D23766022436DF474EE">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08137802410596</longitude>
+			<latitude>-12.05883966643531</latitude>
+			<altitude>69.22650519132056</altitude>
+			<heading>343.2878870999603</heading>
+			<tilt>0</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>222.0541031910398</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08146410989768,-12.05904455849959,0 -77.08153563695126,-12.05878846984399,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0BAB8C6946436DF56A81">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08580711438881</longitude>
+			<latitude>-12.05595793732475</latitude>
+			<altitude>61.73661936424962</altitude>
+			<heading>-80.99966037166701</heading>
+			<tilt>2.621976774729923</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>320.8947670623821</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08517086499064,-12.05627506390199,0 -77.08531558570249,-12.05634152431047,0 -77.08583008425558,-12.05602650178695,0 -77.08586583965632,-12.05587840071274,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="06F57BCBED436DF589F9">
+		<name>Ruta sin título</name>
+		<LookAt>
+			<longitude>-77.08580711438881</longitude>
+			<latitude>-12.05595793732475</latitude>
+			<altitude>61.73661936424962</altitude>
+			<heading>-80.99966037166701</heading>
+			<tilt>2.621976774729923</tilt>
+			<gx:fovy>30.0000813</gx:fovy>
+			<range>320.8947670623821</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_09DF930DD2437EA607D0</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08605578040125,-12.05594008641493,0 -77.08586638475178,-12.05588175175308,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="007D960BF2436E279393">
+		<name>I67</name>
+		<LookAt>
+			<longitude>-77.0819444</longitude>
+			<latitude>-12.0591667</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1030.493511335213</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>-77.08192959665313,-12.05917074317822,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="000BC42037436E28EDBE">
+		<name>I68</name>
+		<LookAt>
+			<longitude>-77.08303737066061</longitude>
+			<latitude>-12.05940736493059</latitude>
+			<altitude>68.04594769308498</altitude>
+			<heading>359.9757637008953</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>100.7660154613586</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08295172063956,-12.05942811098696,68.29986344763537</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0AAFC514D7436E295CE6">
+		<name>I69</name>
+		<LookAt>
+			<longitude>-77.08263889999999</longitude>
+			<latitude>-12.0594722</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1030.492199496793</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>-77.0826279589605,-12.0594735873313,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="07936B51F6436E29D37E">
+		<name>I70</name>
+		<LookAt>
+			<longitude>-77.0842222</longitude>
+			<latitude>-12.06075</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1030.486712182545</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>-77.0842346257776,-12.06074518186081,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="002654AC11436E2A3C1C">
+		<name>I71</name>
+		<LookAt>
+			<longitude>-77.0833056</longitude>
+			<latitude>-12.0595833</latitude>
+			<altitude>0</altitude>
+			<heading>0</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>1030.491722417563</range>
+			<altitudeMode>relativeToGround</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<extrude>1</extrude>
+			<coordinates>-77.08329602739505,-12.05958438484272,0</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01FF2B9421436E4B8BFC">
+		<name>I72</name>
+		<LookAt>
+			<longitude>-77.08146428048353</longitude>
+			<latitude>-12.05904821193973</latitude>
+			<altitude>69.77254444671671</altitude>
+			<heading>345.3027783533915</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>25.2675263912397</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08146432377747,-12.0590437154892,69.7725490938367</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0DF4E045F1436E5552E8">
+		<name>C1</name>
+		<LookAt>
+			<longitude>-77.08426250847369</longitude>
+			<latitude>-12.06074357017331</latitude>
+			<altitude>66.2181876174881</altitude>
+			<heading>356.3649601032329</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>25.03524628485593</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08429242526735,-12.06077167394283,0 -77.0842340860554,-12.0607440272534,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="09381FAD77436E7FACA9">
+		<name>I73</name>
+		<LookAt>
+			<longitude>-77.08447792142331</longitude>
+			<latitude>-12.05889191415161</latitude>
+			<altitude>66.02475263713815</altitude>
+			<heading>-61.02199159544044</heading>
+			<tilt>31.69304715017195</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>77.72709926735843</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08442704924339,-12.05886409915541,66.43436714644474</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F360E0526436E8070E0">
+		<name>C2</name>
+		<LookAt>
+			<longitude>-77.08440405393395</longitude>
+			<latitude>-12.05894061507902</latitude>
+			<altitude>66.7405292714076</altitude>
+			<heading>-78.39474247596544</heading>
+			<tilt>31.69293079733702</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>53.10032630201931</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08444203155534,-12.05896381959268,0 -77.08442734797256,-12.05886220206342,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="061F376EF9436E816773">
+		<name>C3</name>
+		<LookAt>
+			<longitude>-77.07985733337529</longitude>
+			<latitude>-12.05905250170908</latitude>
+			<altitude>71.7815036541234</altitude>
+			<heading>-21.20327151243083</heading>
+			<tilt>31.69312104316734</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>93.3671115393372</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.07988772311037,-12.05904721740875,0 -77.0796309430448,-12.0589787679379,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0DD4B19B6A436E827AA0">
+		<name>I74</name>
+		<LookAt>
+			<longitude>-77.08000115744647</longitude>
+			<latitude>-12.05880190498496</latitude>
+			<altitude>71.5380748013224</altitude>
+			<heading>-21.2032414659461</heading>
+			<tilt>31.69312239478925</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>93.65319264823484</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_1776939B31437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.0799458742658,-12.05878194024466,71.51101038758483</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="052A960EEC436E82B138">
+		<name>C4</name>
+		<LookAt>
+			<longitude>-77.07995766204087</longitude>
+			<latitude>-12.0586978103122</latitude>
+			<altitude>71.31789235072065</altitude>
+			<heading>-67.89694465626242</heading>
+			<tilt>31.69319909747128</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>109.8877914653895</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.07994632757908,-12.0587822236078,0 -77.07997750249817,-12.05860346421066,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="09B0ED8453436E83A2D3">
+		<name>C5</name>
+		<LookAt>
+			<longitude>-77.08043861735783</longitude>
+			<latitude>-12.05725104023781</latitude>
+			<altitude>70.6301622880349</altitude>
+			<heading>-74.461210098546</heading>
+			<tilt>31.69334242425955</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>140.2237923874236</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08033413758098,-12.05719583674857,0 -77.08016158059986,-12.0571486457867,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="086601CC89436EC22420">
+		<name>C6</name>
+		<LookAt>
+			<longitude>-77.08202514220783</longitude>
+			<latitude>-12.05910744105908</latitude>
+			<altitude>69.25021989023776</altitude>
+			<heading>7.010386792937895</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>53.0346062190347</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.081950393094,-12.05909073791672,0 -77.0819303319555,-12.05917135718854,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0CCB621640436EC3A778">
+		<name>I75</name>
+		<LookAt>
+			<longitude>-77.08571612815159</longitude>
+			<latitude>-12.05798904160195</latitude>
+			<altitude>62.9607851591892</altitude>
+			<heading>334.4406759208219</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>46.33137214739691</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08577281215585,-12.05800102241411,62.81837328580583</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="03FB372C0E436EC41448">
+		<name>C7</name>
+		<LookAt>
+			<longitude>-77.08571876242488</longitude>
+			<latitude>-12.05799563527346</latitude>
+			<altitude>62.9580023208604</altitude>
+			<heading>334.5123062715405</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>32.57825982809664</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08577363774457,-12.05800031359296,0 -77.08569477671846,-12.05796929957511,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="081936167B436EC568EC">
+		<name>I76</name>
+		<LookAt>
+			<longitude>-77.08678600830477</longitude>
+			<latitude>-12.05585407509728</latitude>
+			<altitude>61.23497870312919</altitude>
+			<heading>274.9931394438</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>37.0869286987545</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.086772114844,-12.05583421768592,61.27301785870169</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0032D02298436EC5CF46">
+		<name>C8</name>
+		<LookAt>
+			<longitude>-77.08684592485824</longitude>
+			<latitude>-12.05584400759219</latitude>
+			<altitude>61.06100912771559</altitude>
+			<heading>329.1926025743023</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>34.67924257446157</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08685954109711,-12.05582167650822,0 -77.08677212702577,-12.05583447321827,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0ED6E8D228436EC67440">
+		<name>I77</name>
+		<LookAt>
+			<longitude>-77.08502215515448</longitude>
+			<latitude>-12.05527290480087</latitude>
+			<altitude>63.40218677132496</altitude>
+			<heading>221.284140957654</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>82.8509074194244</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08514868272715,-12.05517781198988,63.32921455839964</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="03EBBC0215436EC6A77E">
+		<name>I78</name>
+		<LookAt>
+			<longitude>-77.08505302828044</longitude>
+			<latitude>-12.05522425867175</latitude>
+			<altitude>63.32933539908048</altitude>
+			<heading>221.2841287615618</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>29.43506735452047</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08507879032861,-12.05522014259755,63.26173581847765</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="071303B891436EC706D4">
+		<name>C9</name>
+		<LookAt>
+			<longitude>-77.08508979736459</longitude>
+			<latitude>-12.05519108161209</latitude>
+			<altitude>63.26124919640438</altitude>
+			<heading>228.5177132754154</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>25.00383774052352</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08507886096122,-12.05522001916354,0 -77.08511430709314,-12.05519960922617,0 -77.08513214829792,-12.05518872608775,0 -77.08514830671078,-12.05517710177431,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="08ADA44B4E436EC76DE8">
+		<name>I79</name>
+		<LookAt>
+			<longitude>-77.08588504451831</longitude>
+			<latitude>-12.05497781369141</latitude>
+			<altitude>62.70631192282725</altitude>
+			<heading>275.1685358349035</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>116.5229239557084</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08594786981932,-12.0547555290877,62.35479679548553</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0675488049436EC7ADC0">
+		<name>C10</name>
+		<LookAt>
+			<longitude>-77.08594043150019</longitude>
+			<latitude>-12.05490482846184</latitude>
+			<altitude>62.55322570961101</altitude>
+			<heading>275.1685354454568</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>63.99567538665906</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08597185277611,-12.05496411939558,0 -77.08595070911383,-12.05475562177555,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0E77FEE91B436EC865AC">
+		<name>I80</name>
+		<LookAt>
+			<longitude>-77.08669765417072</longitude>
+			<latitude>-12.05497337876982</latitude>
+			<altitude>61.40734072161553</altitude>
+			<heading>321.1462009346239</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>54.39950027893246</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08669178407048,-12.05496539962699,61.41781640944706</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0FCF40ECEB436EC8FC26">
+		<name>C11</name>
+		<LookAt>
+			<longitude>-77.08669738630714</longitude>
+			<latitude>-12.05495336714476</latitude>
+			<altitude>61.40781540830027</altitude>
+			<heading>328.7378955663449</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>33.91923170825521</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08669204024501,-12.05496604198703,0 -77.08677114232255,-12.05495981609284,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="02A7E7C53E436ECA77C9">
+		<name>I81</name>
+		<LookAt>
+			<longitude>-77.08776776670919</longitude>
+			<latitude>-12.0538097397664</latitude>
+			<altitude>59.72764545298747</altitude>
+			<heading>279.6200598720619</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>41.87712138283587</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08777841064463,-12.05375025661306,59.8164473636353</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0CE9974417436ECADA70">
+		<name>C12</name>
+		<LookAt>
+			<longitude>-77.08776776670919</longitude>
+			<latitude>-12.0538097397664</latitude>
+			<altitude>59.72764545298747</altitude>
+			<heading>279.6200598720619</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>41.87712138283587</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08779025058924,-12.05385725791329,0 -77.08777967741942,-12.05374977665507,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="016466F003436ECD0DEB">
+		<name>I82</name>
+		<LookAt>
+			<longitude>-77.08771780349041</longitude>
+			<latitude>-12.05331655546817</latitude>
+			<altitude>59.26404440861493</altitude>
+			<heading>266.62800092699</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>27.00835242115318</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08773444102212,-12.05330809294221,59.264042621914</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0F7AD8221D436ECDD7B9">
+		<name>C13</name>
+		<LookAt>
+			<longitude>-77.08769728974553</longitude>
+			<latitude>-12.05332331079864</latitude>
+			<altitude>59.2640566226892</altitude>
+			<heading>273.1183387144592</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>40.84098128945698</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08774347947602,-12.05338799458194,0 -77.08773459331078,-12.0533078435382,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="044989533D436ECE4F66">
+		<name>I83</name>
+		<LookAt>
+			<longitude>-77.08635612577302</longitude>
+			<latitude>-12.05356970595917</latitude>
+			<altitude>61.61032833737563</altitude>
+			<heading>349.798407311918</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>50.0355639274767</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08636643199917,-12.05354351110805,61.69589520460227</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0809F18FE9436ECEAC64">
+		<name>C14</name>
+		<LookAt>
+			<longitude>-77.08645674490477</longitude>
+			<latitude>-12.05356117714265</latitude>
+			<altitude>61.51283052219282</altitude>
+			<heading>359.9788640508265</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>28.798436644106</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08650779126987,-12.05351935514151,0 -77.08636634528699,-12.0535419763714,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="09235CA15C436ECF8C48">
+		<name>I84</name>
+		<LookAt>
+			<longitude>-77.08477177346771</longitude>
+			<latitude>-12.05410093142306</latitude>
+			<altitude>64.3969227924993</altitude>
+			<heading>305.8537616104511</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>48.28790630015192</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08475279383147,-12.05402935230105,64.51829616061011</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="01CD6F27C8436ECFC3B0">
+		<name>C15</name>
+		<LookAt>
+			<longitude>-77.08477177346771</longitude>
+			<latitude>-12.05410093142306</latitude>
+			<altitude>64.3969227924993</altitude>
+			<heading>305.8537616104511</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>48.28790630015192</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08479533899917,-12.05408279795068,0 -77.08475268326413,-12.05402869131856,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0DFA1DB620437F2F9FFE">
+		<name>I85</name>
+		<LookAt>
+			<longitude>-77.08523886508162</longitude>
+			<latitude>-12.05480884377762</latitude>
+			<altitude>63.28202062171792</altitude>
+			<heading>31.24668532174429</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>24.99999605342964</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08525468294901,-12.05481768143694,63.28201196548437</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="000FF04F6D437F30AD7B">
+		<name>I86</name>
+		<LookAt>
+			<longitude>-77.08513091057817</longitude>
+			<latitude>-12.05630069517642</latitude>
+			<altitude>62.66384020415924</altitude>
+			<heading>29.17122265533456</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>54.61282110903994</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08509326325868,-12.05632601150928,62.66383731969115</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="0FD41C85A14381604C50">
+		<name>I87</name>
+		<LookAt>
+			<longitude>-77.08483832474867</longitude>
+			<latitude>-12.05575514962729</latitude>
+			<altitude>63.2264134824225</altitude>
+			<heading>33.89430475178942</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>24.99999605342964</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0C4B9E72E6437EA607E4</styleUrl>
+		<Point>
+			<coordinates>-77.08487894748725,-12.05575620692325,63.19461454605947</coordinates>
+		</Point>
+	</Placemark>
+	<Placemark id="07B3175377438160A01C">
+		<name>C16</name>
+		<LookAt>
+			<longitude>-77.08483832474867</longitude>
+			<latitude>-12.05575514962729</latitude>
+			<altitude>63.2264134824225</altitude>
+			<heading>33.89430475178946</heading>
+			<tilt>0</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>24.99999605342964</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.0848795692317,-12.05575581422325,0 -77.08480942753593,-12.05577623809609,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+	<Placemark id="0035CA49AB43816472B6">
+		<name>C17</name>
+		<LookAt>
+			<longitude>-77.08514959993238</longitude>
+			<latitude>-12.05630306743487</latitude>
+			<altitude>62.66223024798828</altitude>
+			<heading>38.38625378878249</heading>
+			<tilt>30.05712051705627</tilt>
+			<gx:fovy>35</gx:fovy>
+			<range>29.33685227723345</range>
+			<altitudeMode>absolute</altitudeMode>
+		</LookAt>
+		<styleUrl>#__managed_style_0D955BED18437EA607E9</styleUrl>
+		<LineString>
+			<coordinates>
+				-77.08516968655833,-12.056275708925,0 -77.08509378802803,-12.05632588479968,0 
+			</coordinates>
+		</LineString>
+	</Placemark>
+</Document>
+</kml>

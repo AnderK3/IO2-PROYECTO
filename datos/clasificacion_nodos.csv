@@ -1,0 +1,60 @@
+categoria,subgrupo,nodo,tipo,cruce,borde_opuesto,grado_red,grado_en_rutas,rutas,lon,lat
+A,A (borde de cruce usado por rutas),I1,interseccion,C1,I70,2,2,5,-77.0842922,-12.0607733
+A,A (borde de cruce usado por rutas),I70,interseccion,C1,I1,3,2,5,-77.0842346,-12.0607452
+A,A (borde de cruce usado por rutas),I42,interseccion,C2,I73,3,3,11,-77.0844428,-12.0589634
+A,A (borde de cruce usado por rutas),I73,interseccion,C2,I42,2,2,11,-77.084427,-12.0588641
+A,A (borde de cruce usado por rutas),I27,interseccion,C3,Puerta 2,5,3,5,-77.0798884,-12.0590472
+A,A (borde de cruce usado por rutas),Puerta 2,puerta,C3,I27,1,1,5,-77.0796308,-12.0589825
+A,A (borde de cruce usado por rutas),I28,interseccion,C4,I74,2,2,1,-77.0799752,-12.0586062
+A,A (borde de cruce usado por rutas),I74,interseccion,C4,I28,2,2,1,-77.0799459,-12.0587819
+A,A (borde de cruce usado por rutas),I29,interseccion,C5,Puerta 3,4,4,6,-77.0803355,-12.0571947
+A,A (borde de cruce usado por rutas),Puerta 3,puerta,C5,I29,1,1,5,-77.0801534,-12.0571497
+A,A (borde de cruce usado por rutas),I67,interseccion,C6,I41,3,3,9,-77.0819296,-12.0591707
+A,A (borde de cruce usado por rutas),I41,interseccion,C6,I67,2,2,3,-77.0819503,-12.0590918
+A,A (borde de cruce usado por rutas),I43,interseccion,C7,I75,3,3,11,-77.0856953,-12.0579693
+A,A (borde de cruce usado por rutas),I75,interseccion,C7,I43,2,2,4,-77.0857728,-12.058001
+A,A (borde de cruce usado por rutas),I56,interseccion,C8,I76,3,2,1,-77.0868583,-12.0558217
+A,A (borde de cruce usado por rutas),I76,interseccion,C8,I56,2,2,1,-77.0867721,-12.0558342
+A,A (borde de cruce usado por rutas),I54,interseccion,C10,I79,4,2,1,-77.0859708,-12.0549637
+A,A (borde de cruce usado por rutas),I79,interseccion,C10,I54,2,2,1,-77.0859479,-12.0547555
+A,A (borde de cruce usado por rutas),I64,interseccion,C12,I81,2,2,4,-77.0877894,-12.0538578
+A,A (borde de cruce usado por rutas),I81,interseccion,C12,I64,2,2,4,-77.0877784,-12.0537503
+A,A (borde de cruce usado por rutas),I65,interseccion,C13,I82,3,3,5,-77.0877417,-12.0533882
+A,A (borde de cruce usado por rutas),I82,interseccion,C13,I65,2,2,5,-77.0877344,-12.0533081
+A,A (borde de cruce usado por rutas),I60,interseccion,C15,I84,3,2,5,-77.0847967,-12.0540831
+A,A (borde de cruce usado por rutas),I84,interseccion,C15,I60,2,2,5,-77.0847528,-12.0540294
+B,B1 (bifurcación de rutas),I15,interseccion,,,3,3,10,-77.0827403,-12.0594429
+B,B1 (bifurcación de rutas),I69,interseccion,,,3,3,10,-77.082628,-12.0594736
+B,B1 (bifurcación de rutas),I7,interseccion,,,4,3,10,-77.08336,-12.0596388
+B,B1 (bifurcación de rutas),I71,interseccion,,,3,3,10,-77.083296,-12.0595844
+B,B1 (bifurcación de rutas),I6,interseccion,,,3,3,9,-77.0837825,-12.0593087
+B,B1 (bifurcación de rutas),I72,interseccion,,,3,3,8,-77.0814643,-12.0590437
+B,B1 (bifurcación de rutas),I47,interseccion,,,3,3,7,-77.0851674,-12.0562799
+B,B1 (bifurcación de rutas),I2,interseccion,,,3,3,5,-77.0843369,-12.0601488
+B,B1 (bifurcación de rutas),I25,interseccion,,,3,3,5,-77.0810519,-12.0589351
+B,B1 (bifurcación de rutas),I53,interseccion,,,4,3,5,-77.0853202,-12.0548354
+B,B1 (bifurcación de rutas),I22,interseccion,,,4,3,4,-77.0809525,-12.059309
+B,B1 (bifurcación de rutas),I3,interseccion,,,3,3,4,-77.0844778,-12.0597247
+B,B1 (bifurcación de rutas),I5,interseccion,,,3,3,4,-77.0840869,-12.0600838
+B,B1 (bifurcación de rutas),I8,interseccion,,,3,3,4,-77.0834859,-12.0599363
+B,B1 (bifurcación de rutas),I14,interseccion,,,5,4,3,-77.0829711,-12.0596704
+B,B1 (bifurcación de rutas),I16,interseccion,,,3,3,3,-77.0824166,-12.0596792
+B,B1 (bifurcación de rutas),I9,interseccion,,,5,3,3,-77.0830788,-12.0598302
+B,B1 (bifurcación de rutas),I13,interseccion,,,4,3,2,-77.0826708,-12.0597347
+B,B1 (bifurcación de rutas),I4,interseccion,,,3,3,2,-77.084184,-12.0596602
+B,B1 (bifurcación de rutas),I55,interseccion,,,3,3,2,-77.0860561,-12.0559426
+B,B2 (bifurcación de la red),I68,interseccion,,,3,2,8,-77.0829517,-12.0594281
+B,B2 (bifurcación de la red),I24,interseccion,,,3,2,6,-77.0816002,-12.0590758
+B,B2 (bifurcación de la red),I30,interseccion,,,3,2,4,-77.0807475,-12.0572991
+B,B2 (bifurcación de la red),I32,interseccion,,,3,2,4,-77.0813007,-12.0578962
+B,B2 (bifurcación de la red),I33,interseccion,,,3,2,4,-77.0813462,-12.0574468
+B,B2 (bifurcación de la red),I44,interseccion,,,3,2,4,-77.0870563,-12.0576009
+B,B2 (bifurcación de la red),I50,interseccion,,,3,2,4,-77.0850272,-12.0552541
+B,B2 (bifurcación de la red),I17,interseccion,,,3,2,3,-77.0816305,-12.0594787
+B,B2 (bifurcación de la red),I23,interseccion,,,3,2,3,-77.0815227,-12.0594486
+B,B2 (bifurcación de la red),I37,interseccion,,,3,2,3,-77.0823739,-12.0560772
+B,B2 (bifurcación de la red),I39,interseccion,,,3,2,3,-77.0821348,-12.0568354
+B,B2 (bifurcación de la red),I40,interseccion,,,3,2,3,-77.0820556,-12.057562
+B,B2 (bifurcación de la red),I34,interseccion,,,3,2,2,-77.0807023,-12.0564514
+B,B2 (bifurcación de la red),I57,interseccion,,,3,2,1,-77.086771,-12.0549581
+B,B2 (bifurcación de la red),I63,interseccion,,,3,2,1,-77.0865078,-12.0535205
