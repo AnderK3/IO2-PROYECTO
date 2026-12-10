@@ -210,7 +210,7 @@ body { position: relative; overflow: hidden; }
 #dialogo-destino button.primario { background: #c2410c; border-color: #c2410c; color: #fff; }
 #dialogo-destino button:focus-visible, #dialogo-destino select:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 /* Tarjeta de estado del recorrido */
-#tarjeta-recorrido { position: absolute; left: 12px; bottom: 12px; z-index: 30; max-width: 340px; background: #fff; border: 1px solid #e5e7eb;
+#tarjeta-recorrido { position: absolute; left: 12px; bottom: 12px; z-index: 30; max-width: min(430px, calc(100vw - 24px)); background: #fff; border: 1px solid #e5e7eb;
   border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.2); padding: 10px 12px; font-size: 12px; }
 #tarjeta-recorrido .texto { white-space: pre-line; margin-bottom: 8px; }
 #tarjeta-recorrido button { font: inherit; padding: 4px 10px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
@@ -249,7 +249,7 @@ body { position: relative; overflow: hidden; }
   width: min(420px, calc(100% - 24px)); background: #111827; color: #fff; border-radius: 10px;
   box-shadow: 0 4px 16px rgba(0,0,0,.3); padding: 12px 14px; }
 #tarjeta-nav .principal { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-#tarjeta-nav .secundario { font-size: 12px; color: #d1d5db; margin-bottom: 8px; }
+#tarjeta-nav .secundario { font-size: 12px; color: #d1d5db; margin-bottom: 8px; white-space: pre-line; }
 #tarjeta-nav .fila { display: flex; justify-content: space-between; align-items: center; }
 #tarjeta-nav label { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
 #tarjeta-nav button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 6px; border: 0; background: #fff; color: #111827; cursor: pointer; }
@@ -266,17 +266,18 @@ body { position: relative; overflow: hidden; }
 .caminante { --esc: 1; width: calc(44px * var(--esc)); height: calc(70px * var(--esc)); pointer-events: none; }
 .caminante .cuerpo { width: 100%; height: 100%; animation: rebote .32s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 .caminante.izquierda .cuerpo svg { transform: scaleX(-1); }
-.caminante svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.caminante svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.35)) drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
 .caminante .sombra { fill: rgba(0, 0, 0, .28); animation: sombra .32s ease-in-out infinite alternate; transform-box: view-box; transform-origin: 20px 60px; }
-.caminante .cabeza, .caminante .torso { fill: #c026d3; stroke: #ffffff; stroke-width: 1.6; paint-order: stroke; }
-.caminante line { stroke-width: 5; stroke-linecap: round; }
-.caminante .pierna line { stroke: #86198f; }
-.caminante .brazo line { stroke: #a21caf; stroke-width: 4; }
+/* Maniquí fucsia con volumen (degradados en el SVG); contorno blanco fino para que resalte sobre el mapa */
+.caminante .cabeza { fill: url(#mq-cabeza); stroke: #ffffff; stroke-width: .7; }
+.caminante .torso { fill: url(#mq-torso); stroke: #ffffff; stroke-width: .7; }
+.caminante .cuello { fill: #b62bc4; }
+.caminante .pierna rect, .caminante .brazo rect { fill: url(#mq-extremidad); stroke: #ffffff; stroke-width: .7; }
 .caminante .pierna, .caminante .brazo { transform-box: view-box; }
-.caminante .pierna-a { transform-origin: 17px 34px; }
-.caminante .pierna-b { transform-origin: 23px 34px; }
-.caminante .brazo-a { transform-origin: 12px 18px; }
-.caminante .brazo-b { transform-origin: 28px 18px; }
+.caminante .pierna-a { transform-origin: 16.7px 34px; }
+.caminante .pierna-b { transform-origin: 23.5px 34px; }
+.caminante .brazo-a { transform-origin: 11.3px 18.5px; }
+.caminante .brazo-b { transform-origin: 28.7px 18.5px; }
 /* Paso alterno: una pierna se adelanta (se acorta en perspectiva y gira) mientras la otra queda atrás */
 .caminante .pierna-a, .caminante .brazo-b { animation: paso-a .64s ease-in-out infinite alternate; }
 .caminante .pierna-b, .caminante .brazo-a { animation: paso-b .64s ease-in-out infinite alternate; }
@@ -302,7 +303,7 @@ body { position: relative; overflow: hidden; }
 .icono-semaforo.media { width: 20px; height: 20px; }
 .icono-semaforo svg, .icono-leyenda svg { width: 100%; height: 100%; display: block; }
 .icono-leyenda { display: inline-block; width: 16px; height: 20px; flex: none; }
-.icono-semaforo.lector { width: 14px; height: 32px; }
+.icono-semaforo.lector { width: 24px; height: 32.7px; }
 #capas label.subfila { padding-left: 22px; font-size: 12px; color: #4b5563; }
 .icono-semaforo .escala { width: 100%; height: 100%; }
 .chip-cat { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px;
@@ -333,3 +334,49 @@ body { position: relative; overflow: hidden; }
   80% { opacity: 1; transform: translate(10px, -8px) rotate(8deg) scale(1.08); }
   100% { opacity: 0; transform: translate(4px, -2px); }
 }
+#tarjeta-recorrido .botones-tarjeta { flex-wrap: wrap; align-items: center; }
+#tarjeta-recorrido .voz { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+#tarjeta-recorrido .ver-mas { border-style: dashed; }
+#tarjeta-recorrido .texto[hidden] { display: none; }
+#capas .muestra-podo { width: 16px; height: 16px; border-radius: 2px; flex: none; image-rendering: auto; }
+
+/* ===== Selector de perfil (barra superior) ===== */
+#barra { gap: 12px; }
+#selector-perfil { margin-left: auto; display: flex; gap: 4px; background: #f3f4f6; border-radius: 10px; padding: 3px; }
+#selector-perfil button { display: flex; align-items: center; gap: 5px; border: 0; background: transparent; border-radius: 8px;
+  padding: 5px 10px; font: inherit; font-size: 13px; font-weight: 500; color: #374151; cursor: pointer; white-space: nowrap; }
+#selector-perfil button .ic { font-size: 16px; line-height: 1; }
+#selector-perfil button:hover { background: #e5e7eb; }
+#selector-perfil button.activo { background: #ffffff; color: #86198f; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+#selector-perfil button:focus-visible { outline: 2px solid #d946ef; outline-offset: 1px; }
+@media (max-width: 720px) {
+  #barra { font-size: 13px; padding: 0 8px; }
+  #selector-perfil button { padding: 5px 8px; }
+  #selector-perfil button .tx { display: none; }
+  #selector-perfil button .ic { font-size: 19px; }
+}
+
+/* Persona ciega: el brazo derecho sostiene el bastón, que barre el piso de lado a lado */
+.caminante.perfil-ciega .brazo-b { animation: none; transform: rotate(-8deg); }
+.caminante .baston { transform-box: view-box; transform-origin: 29.4px 34px; animation: barrido .64s ease-in-out infinite alternate; }
+@keyframes barrido { from { transform: rotate(-16deg); } to { transform: rotate(10deg); } }
+.caminante.quieto .baston { animation: none; transform: rotate(-4deg); }
+/* Silla de ruedas: sin piernas; los brazos empujan los aros y la silla rueda sin rebotar */
+.caminante.perfil-silla .cuerpo { animation: none; }
+.caminante .brazo-s { transform-box: view-box; animation: empuje .64s ease-in-out infinite alternate; }
+.caminante .brazo-sa { transform-origin: 9.5px 22px; }
+.caminante .brazo-sb { transform-origin: 30.5px 22px; }
+@keyframes empuje { from { transform: translateY(0) scaleY(1); } to { transform: translateY(2.5px) scaleY(.9); } }
+.caminante.quieto .brazo-s { animation: none; }
+@media (prefers-reduced-motion: reduce) { .caminante .baston, .caminante .brazo-s { animation: none; } }
+#capas .modo label.opcion-vista { margin-top: 6px; padding-top: 6px; border-top: 1px solid #e5e7eb; }
+#capas .modo label.opcion-vista.sin-linea { margin-top: 2px; padding-top: 0; border-top: 0; }
+/* Cuenta regresiva del ciclo simulado, al costado de las luces */
+.icono-semaforo .cuenta { display: none; position: absolute; left: 100%; top: 6px; margin-left: 1px; min-width: 15px; padding: 1px 3px;
+  border-radius: 4px; background: #111827; border: 1px solid #fff; font: 700 10px/1.2 ui-monospace, monospace; text-align: center;
+  font-variant-numeric: tabular-nums; color: #4ade80; box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+body.sim-sem .icono-semaforo .cuenta:not(:empty) { display: block; }
+.icono-semaforo .cuenta[data-fase="ambar"] { color: #fbbf24; }
+.icono-semaforo .cuenta[data-fase="rojo"] { color: #f87171; }
+.icono-semaforo .cuenta.prioritario { outline: 2px solid #a855f7; }
+body.sim-sem .icono-semaforo:not(.estado-ambar):not(.estado-rojo) .luz-roja { fill: #7f1d1d; }

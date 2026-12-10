@@ -1,6 +1,8 @@
 // ===== Ciudad Universitaria UNMSM – Grafo peatonal =====
 const estado = document.getElementById('estado');
-const msg = t => { estado.textContent = t; };
+const msg = t => { clearTimeout(msg.t); estado.textContent = t; };
+// Mensaje que se quita solo a los ms indicados (si no fue reemplazado por otro)
+const msgTemporal = (t, ms = 3000) => { msg(t); msg.t = setTimeout(() => { if (estado.textContent === t) estado.textContent = ''; }, ms); };
 
 const map = new maplibregl.Map({
   container: 'mapa',
@@ -390,6 +392,47 @@ function distSeg(px, py, [x1, y1, x2, y2]) {
   return Math.hypot(px - x1 - t * dx, py - y1 - t * dy);
 }
 
+// ----- Referencias habladas: la voz describe los puntos por lugares conocidos, no por códigos (I#, C#) -----
+// Prioridad: 1) REFERENCIAS_MANUAL (observación de campo), 2) servicios y puertas del grafo, 3) lugares con nombre del mapa base
+const REFERENCIAS_MANUAL = {};   // p. ej. { I42: 'la esquina del Gimnasio' }
+const lugaresVistos = new Map();  // nombre → [x, y] en metros
+function leerLugares() {
+  const st = map.getStyle && map.getStyle();
+  const fuente = st && st.sources && Object.keys(st.sources).find(k => st.sources[k].type === 'vector');
+  if (!fuente || !map.querySourceFeatures) return;
+  for (const f of map.querySourceFeatures(fuente, { sourceLayer: 'poi' })) {
+    const p = f.properties || {}, nombre = p['name:es'] || p.name;
+    if (!nombre || nombre.length < 4 || lugaresVistos.has(nombre) || !f.geometry || f.geometry.type !== 'Point') continue;
+    const [x, y] = f.geometry.coordinates;
+    lugaresVistos.set(nombre, [x * KX_C, y * KY_C]);
+  }
+}
+const ARTICULO_EL = /^(Comedor|Gimnasio|Estadio|Pabellón|Auditorio|Centro|Instituto|Museo|Jardín|Edificio|Coliseo|Paraninfo|Rectorado)\b/i;
+const ARTICULO_LA = /^(Puerta|Facultad|Escuela|Biblioteca|Clínica|Oficina|Residencia|Capilla|Casa|Ciudad|Plaza|Sede|Unidad)\b/i;
+const conArticulo = n => (ARTICULO_EL.test(n) ? 'el ' : ARTICULO_LA.test(n) ? 'la ' : '') + n;
+// Referencia de un punto (lng, lat) o de un nodo: "junto a la Biblioteca Central", "cerca de la Puerta 1"…
+function referenciaDe(lng, lat, nodo = null) {
+  if (nodo && REFERENCIAS_MANUAL[nodo]) return `junto a ${REFERENCIAS_MANUAL[nodo]}`;
+  const x = lng * KX_C, y = lat * KY_C;
+  let mejor = null;
+  for (const f of PUNTOS.features) {
+    const t = f.properties.tipo; if (t !== 'od' && t !== 'puerta') continue;
+    const d = Math.hypot(f.geometry.coordinates[0] * KX_C - x, f.geometry.coordinates[1] * KY_C - y);
+    if (!mejor || d < mejor.d) mejor = { d, n: f.properties.nombre };
+  }
+  let lugar = null;
+  for (const [n, [lx, ly]] of lugaresVistos) { const d = Math.hypot(lx - x, ly - y); if (!lugar || d < lugar.d) lugar = { d, n }; }
+  if (mejor && mejor.d <= 40) return `junto a ${conArticulo(mejor.n)}`;
+  if (lugar && lugar.d <= 40) return `junto a ${conArticulo(lugar.n)}`;
+  if (mejor && mejor.d <= 90) return `cerca de ${conArticulo(mejor.n)}`;
+  return '';
+}
+function referenciaNodo(n) {
+  const f = PUNTOS.features.find(q => q.properties.nombre === n);
+  return f ? referenciaDe(f.geometry.coordinates[0], f.geometry.coordinates[1], n) : '';
+}
+const conRef = (texto, ref) => (ref ? `${texto} ${ref}` : texto).replace(/\bde el\b/g, 'del').replace(/\ba el\b/g, 'al');
+
 // Lee del mapa base las calles de los mosaicos cargados; devuelve cuántas nuevas encontró
 function leerCalles() {
   const st = map.getStyle && map.getStyle();
@@ -567,7 +610,7 @@ const CRITERIOS = {
       justPeso: 'Peso menor (0,15): es orientación de llegada, de menor riesgo que perderse en el trayecto.' },
     { puntuar: x => x <= 2 ? 1 : x <= 5 ? 2 : x <= 9 ? 3 : x <= 14 ? 4 : 5, escala: '0–2 viajes 1 · 3–5 2 · 6–9 3 · 10–14 4 · ≥15 5', id: 'frecuencia', nombre: 'Viajes por el nodo (red final)', peso: 0.15, sentido: 'max',
       medida: 'Número de los 35 viajes de la red final que pasan por el nodo.',
-      justificacion: 'Indica cuántos usuarios se benefician del sensor.',
+      justificacion: 'Indica cuántos usuarios se benefician del beacon.',
       justPeso: 'Menor peso (0,15): se prioriza la seguridad sobre la demanda; sirve para desempatar.' }
   ]
 };
@@ -738,7 +781,7 @@ function agregarSensores() {
     const f = filasMatriz[p.grupo].find(r => r.nodo === p.nodo);
     const cont = document.createElement('div');
     const t = document.createElement('strong');
-    t.textContent = `Sensor ${p.sensor} · nodo ${p.nodo}`;
+    t.textContent = `Beacon ${p.sensor} · nodo ${p.nodo}`;
     const d = document.createElement('div');
     d.textContent = `Puntaje S = ${f.S.toFixed(2)} de 5 (puesto ${f.rank} de ${filasMatriz[p.grupo].length} en la matriz ${p.grupo})`;
     cont.append(t, d);
@@ -771,7 +814,7 @@ function mostrarMatriz() {
   cuerpo.className = 'cuerpo';
   for (const g of ['A', 'B']) {
     const t = document.createElement('h3');
-    t.textContent = `${GRUPOS_CLASIF[g].etiqueta} — ${filasMatriz[g].filter(f => f.sel).length} sensores de ${filasMatriz[g].length} candidatos (S > ${puntajeMinimo.toFixed(1)})`;
+    t.textContent = `${GRUPOS_CLASIF[g].etiqueta} — ${filasMatriz[g].filter(f => f.sel).length} beacons de ${filasMatriz[g].length} candidatos (S > ${puntajeMinimo.toFixed(1)})`;
     cuerpo.appendChild(t);
     const tabla = document.createElement('table');
     const fila = (celdas, tag = 'td', cls = '') => {
@@ -786,7 +829,7 @@ function mostrarMatriz() {
     filaC(['Criterio', 'Peso', 'Cómo se mide', 'Escala de puntaje (1–5)', 'Justificación del criterio', 'Justificación del peso'], 'th');
     for (const c of C) filaC([c.nombre, c.peso.toFixed(2), c.medida, c.escala, c.justificacion, c.justPeso], 'td');
     cuerpo.appendChild(tCrit);
-    fila(['#', 'Nodo', ...C.map(c => `${c.nombre} (w=${c.peso.toFixed(2)})`), 'S', 'Sensor', 'Observación'], 'th');
+    fila(['#', 'Nodo', ...C.map(c => `${c.nombre} (w=${c.peso.toFixed(2)})`), 'S', 'Beacon', 'Observación'], 'th');
     for (const f of filasMatriz[g])
       fila([f.rank, f.nodo, ...C.map(c => `${f.x[c.id]} → ${f.n[c.id]}`), f.S.toFixed(2), f.sensor || '—', f.obs], 'td', f.sel ? 'sel' : '');
     cuerpo.appendChild(tabla);
@@ -794,7 +837,7 @@ function mostrarMatriz() {
   const nota = document.createElement('p');
   nota.textContent = 'Cada celda: valor medido → puntaje según la escala fija del criterio (1 = riesgo muy bajo, 5 = muy alto). ' +
     'S = Σ peso × puntaje, en la misma escala 1–5: 3 = riesgo medio, 4 = alto. Se elige todo nodo con S mayor que el umbral, ' +
-    `respetando el radio de ${RADIO.A} m (A) / ${RADIO.B} m (B) entre sensores del mismo grupo.`;
+    `respetando el radio de ${RADIO.A} m (A) / ${RADIO.B} m (B) entre beacons del mismo grupo.`;
   cuerpo.appendChild(nota);
   modal.appendChild(cuerpo);
 }
@@ -829,7 +872,7 @@ const CRITERIOS_SEM = [
     puntuar: x => Math.max(1, Math.min(5, Math.round(x))),
     texto: f => `${f.ramas} ramas${f.ramasSat ? ' (imagen satelital)' : f.ramasCampo ? ' (esquina de campo)' : ''}${f.acceso ? ' + puerta' : ''}`,
     escala: 'Tramo recto (≤ 2 ramas) 2 · intersección en T (3 ramas) 4 · cruce de 4 ramas o más 5 · sin pistas detectadas 3 · +1 puerta vehicular a ≤ 15 m (máx. 5)',
-    medida: 'Ramas de pista que llegan a ≤ 25 m del centro del cruce: se cuentan las pistas del mapa base que atraviesan un círculo de 25 m de radio, agrupando las que salen en la misma dirección (±30°). Usa la forma de las vías, no su etiqueta. Si en campo se indicó esquina, cuenta como 3 ramas como mínimo. En 11 de los 12 cruces de la red final las ramas se fijaron revisando imágenes satelitales (RAMAS_MANUAL).',
+    medida: 'Ramas de pista que llegan a ≤ 25 m del centro del cruce: se cuentan las pistas del mapa base que atraviesan un círculo de 25 m de radio, agrupando las que salen en la misma dirección (±30°). Usa la forma de las vías, no su etiqueta. Si en campo se indicó esquina, cuenta como 3 ramas como mínimo. En los 12 cruces de la red final las ramas se fijaron revisando imágenes satelitales (RAMAS_MANUAL).',
     justificacion: 'Cada rama adicional agrega vehículos que giran, el conflicto más peligroso para quien no ve o cruza lento: el conductor que gira mira el tránsito y no al peatón. Reemplaza a la clase de vía de OSM, que etiqueta todas las pistas del campus como "service" y no refleja el tránsito. Puerta a ≤ 15 m: parada de un vehículo a 20 km/h (límite del campus) = 8,3 m de reacción (1,5 s) + 4,5 m de frenado (3,4 m/s²) ≈ 13 m.',
     justPeso: 'Mayor peso (0,35): es el criterio de riesgo de la matriz; mide la cantidad de conflictos vehiculares que el semáforo debe ordenar.' },
   { id: 'tiempo', nombre: 'Tiempo de cruce (s)', peso: 0.25,
@@ -856,9 +899,8 @@ let filasSemaforo = [], contadoresSem = {};
 // Ramas de pista alrededor del cruce: intersecciones de las vías del mapa base con un círculo de 25 m de radio
 // centrado en el punto medio del cruce, agrupadas por dirección (±30°). Recta = 2 · T = 3 · cruce = 4.
 const RADIO_RAMAS = 25, ANG_RAMA = 30;
-// Observación con imágenes satelitales (ramas de pista a ~25 m de cada cruce de la red final). C1 no se distingue
-// (árboles): usa el mapa y la esquina de campo.
-const RAMAS_MANUAL = { C2: 4, C3: 3, C4: 3, C5: 3, C6: 3, C8: 3, C10: 2, C13: 3, C15: 4, C16: 2, C17: 3 };
+// Observación con imágenes satelitales (ramas de pista a ~25 m de cada cruce de la red final).
+const RAMAS_MANUAL = { C1: 3, C2: 4, C3: 3, C4: 3, C5: 3, C6: 3, C8: 3, C10: 2, C13: 3, C15: 4, C16: 2, C17: 3 };
 function ramasEnCruce(f) {
   const c = f.geometry.coordinates, m = c[Math.floor(c.length / 2)];
   const cx = m[0] * KX_C, cy = m[1] * KY_C, r = RADIO_RAMAS, angs = [];
@@ -954,6 +996,7 @@ function recalcularSemaforos() {
   if (contadoresSem.total) contadoresSem.total.textContent = filasSemaforo.length;
   const m = document.getElementById('matriz-modal');
   if (m && m.dataset.tipo === 'semaforos') mostrarMatrizSemaforos();
+  recalcularPodotactil();
   if (textoInd) recalcularIndicadores();
 }
 
@@ -969,14 +1012,14 @@ const SVG_SEMAFORO = `<svg viewBox="0 0 22 54" aria-hidden="true">
   <circle cx="16.6" cy="35" r="0.9" fill="#fff"/><circle cx="16.6" cy="38" r="0.9" fill="#fff"/><circle cx="16.6" cy="41" r="0.9" fill="#fff"/>
 </svg>`;
 // Estación de lectura (orilla opuesta): parante con el lector CONADIS, sin luces
-const SVG_LECTOR = `<svg viewBox="0 0 20 46" aria-hidden="true">
-  <rect x="8" y="30" width="4" height="16" fill="#374151"/>
-  <rect x="1.5" y="10" width="17" height="21" rx="2.5" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>
-  <rect x="5" y="13.5" width="10" height="10" fill="#fff"/>
-  <rect x="6" y="14.5" width="3.4" height="3.4" fill="#111827"/><rect x="10.6" y="14.5" width="3.4" height="3.4" fill="#111827"/>
-  <rect x="6" y="19" width="3.4" height="3.4" fill="#111827"/><rect x="11.2" y="19.6" width="2.2" height="2.2" fill="#111827"/>
-  <circle cx="6" cy="27" r="0.9" fill="#fff"/><circle cx="10" cy="27" r="0.9" fill="#fff"/><circle cx="14" cy="27" r="0.9" fill="#fff"/>
-</svg>`;
+const SVG_LECTOR = `<svg viewBox="0 0 22 30" aria-hidden="true">
+  <rect x="9.5" y="14" width="3" height="16" fill="#374151"/>
+  <rect x="2.5" y="1" width="17" height="14" rx="2.5" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>
+  <rect x="5" y="3.5" width="9" height="9" fill="#fff"/>
+  <rect x="6" y="4.5" width="3" height="3" fill="#111827"/><rect x="10" y="4.5" width="3" height="3" fill="#111827"/>
+  <rect x="6" y="8.5" width="3" height="3" fill="#111827"/><rect x="10.5" y="9" width="2" height="2" fill="#111827"/>
+  <circle cx="16.6" cy="5" r="0.9" fill="#fff"/><circle cx="16.6" cy="8" r="0.9" fill="#fff"/><circle cx="16.6" cy="11" r="0.9" fill="#fff"/>
+</svg>`;   // mismo lector (horizontal) que va debajo del semáforo, a la misma escala
 let marcadoresSem = [], verSem = true;
 
 function popupSemaforo(f, tipo) {
@@ -1013,7 +1056,7 @@ function actualizarMarcadoresSemaforo() {
       // El SVG va en un contenedor interno: la escala por zoom no interfiere con la posición que MapLibre da al marcador
       const interno = document.createElement('div');
       interno.className = 'escala';
-      interno.innerHTML = tipo === 'semaforo' ? SVG_SEMAFORO : SVG_LECTOR;
+      interno.innerHTML = tipo === 'semaforo' ? SVG_SEMAFORO + '<span class="cuenta" aria-hidden="true"></span>' : SVG_LECTOR;
       interno.style.transformOrigin = '50% 100%';
       el.appendChild(interno);
       el.title = `${f.cruce} · ${tipo === 'lector' ? 'Estación de lector (sin semáforo)' : 'Semáforo con lector'}`;
@@ -1024,6 +1067,7 @@ function actualizarMarcadoresSemaforo() {
     }
   }
   escalarIconosSemaforo();
+  if (simSem) iniciarCicloSemaforos();
 }
 
 // Tamaño acompaña al mapa: a zoom 18 el ícono tiene su tamaño completo, se reduce al alejar y crece al acercar (con límites).
@@ -1094,7 +1138,7 @@ function mostrarMatrizSemaforos() {
       ...CRITERIOS_SEM.map(c => `${c.texto ? c.texto(f) : f.x[c.id]} → ${f.n[c.id]}`), f.S.toFixed(2), `${f.cat.cat} · ${f.cat.accion}`, f.verde + ' s'], f.cat.cat >= 3]),
     ['#', 'Cruce', 'Orillas', ...CRITERIOS_SEM.map(c => `${c.nombre} (w=${c.peso.toFixed(2)})`), 'S', 'Categoría · acción', 'Verde prioritario']));
   const nota = document.createElement('p');
-  nota.textContent = `Todos los cruces de la red final se semaforizan con lector CONADIS para garantizar la continuidad de la ruta accesible; la categoría define el orden de implementación. Cada celda: valor medido → puntaje 1–5. S = Σ peso × puntaje. Verde prioritario (solo con carné CONADIS válido) = largo ÷ ${String(V_CRUCE).replace('.', ',')} m/s + ${T_REACCION} s de reacción; el sensor A de la orilla lo extiende si la persona sigue en el cruce. ` +
+  nota.textContent = `Todos los cruces de la red final se semaforizan con lector CONADIS para garantizar la continuidad de la ruta accesible; la categoría define el orden de implementación. Cada celda: valor medido → puntaje 1–5. S = Σ peso × puntaje. Verde prioritario (solo con carné CONADIS válido) = largo ÷ ${String(V_CRUCE).replace('.', ',')} m/s + ${T_REACCION} s de reacción; el beacon A de la orilla lo extiende si la persona sigue en el cruce. ` +
     'Supuestos: la clase de vía (OSM) reemplaza al aforo vehicular y los viajes de la red final reemplazan a la demanda medida; se asume el cumplimiento del límite de 20 km/h. Fuentes: velocidad 0,5 m/s — normativa de accesibilidad del País Vasco (Ficha U4); 4 s — MUTCD (EE. UU.).';
   cuerpo.appendChild(nota);
   modal.appendChild(cuerpo);
@@ -1105,7 +1149,7 @@ function descargarSemaforos() {
   const C = CRITERIOS_SEM;
   const lineas = [['puesto', 'cruce', 'arco', 'orilla 1', 'orilla 2', 'largo_m', 'clase via (OSM, informativa)', 'ramas en el mapa', 'ramas usadas', 'fuente de las ramas', 'dist puerta m',
     ...C.map(c => c.nombre), ...C.map(c => c.nombre + ' (puntaje 1–5)'), 'S', 'categoria de riesgo', 'accion requerida', 'verde prioritario s',
-    'sensor orilla 1', 'sensor orilla 2', 'orilla con semaforo', 'orilla con estacion de lector'].map(esc).join(',')];
+    'beacon orilla 1', 'beacon orilla 2', 'orilla con semaforo', 'orilla con estacion de lector'].map(esc).join(',')];
   for (const f of filasSemaforo)
     lineas.push([f.rank, f.cruce, f.arco, f.desde, f.hasta, f.largo, f.clase, f.ramasMapa, f.ramas, f.ramasSat ? 'imagen satelital' : f.ramasCampo ? 'esquina de campo' : 'mapa base', f.dPuerta,
       ...C.map(c => f.x[c.id]), ...C.map(c => f.n[c.id]), f.S.toFixed(2), f.cat.cat, f.cat.accion, f.verde,
@@ -1138,7 +1182,7 @@ function panelSemaforos(panel) {
   const i2 = document.createElement('span'); i2.className = 'icono-leyenda'; i2.innerHTML = SVG_LECTOR;
   const t2 = document.createElement('span'); t2.textContent = 'Orilla opuesta: estación de lector (sin semáforo)';
   l2.append(i2, t2); panel.appendChild(l2);
-  agregarInterruptor(panel, 'Franja podotáctil (sensor → poste)', 'linea', COLOR_PODOTACTIL, ['podotactil'], null);
+  agregarInterruptor(panel, 'Franja podotáctil (beacon → poste)', 'linea', COLOR_PODOTACTIL, ['podotactil'], null);
   const tCat = document.createElement('div'); tCat.className = 'info'; tCat.textContent = 'Categoría de riesgo (orden de implementación):';
   panel.appendChild(tCat);
   for (const c of CATEGORIAS_SEM) {
@@ -1150,7 +1194,7 @@ function panelSemaforos(panel) {
     contadoresSem[c.cat] = n;
   }
   const info = document.createElement('div'); info.className = 'info';
-  info.textContent = `Verde prioritario = largo ÷ ${String(V_CRUCE).replace('.', ',')} m/s + ${T_REACCION} s. El semáforo va en la orilla cuyo sensor tiene mayor riesgo. La categoría y el puntaje de cada cruce figuran en la matriz.`;
+  info.textContent = `Verde prioritario = largo ÷ ${String(V_CRUCE).replace('.', ',')} m/s + ${T_REACCION} s. El semáforo va en la orilla cuyo beacon tiene mayor riesgo. La categoría y el puntaje de cada cruce figuran en la matriz.`;
   panel.appendChild(info);
   const fila = document.createElement('div'); fila.className = 'botones';
   const bM = document.createElement('button'); bM.type = 'button'; bM.textContent = '▦ Ver matriz';
@@ -1209,19 +1253,20 @@ function calcularIndicadores() {
   const fmt = (x, k = 1) => x.toFixed(k).replace('.', ',');
   const pct = (a, b) => `${fmt(100 * a / b)} %`;
   return { viajes, filas: [
-    ['Infraestructura', 'Sensores instalados', `${filasMatriz.A.filter(f => f.sel).length} A · ${filasMatriz.B.filter(f => f.sel).length} B`],
+    ['Infraestructura', 'Beacons instalados', `${filasMatriz.A.filter(f => f.sel).length} A · ${filasMatriz.B.filter(f => f.sel).length} B`],
     ['Infraestructura', 'Semáforos con lector / estaciones de lector', `${filasSemaforo.length} / ${filasSemaforo.length}`],
-    ['Infraestructura', 'Franja podotáctil (sensor → poste)', `${filasSemaforo.length * 2} tramos · ${fmt(podo)} m`],
+    ['Infraestructura', 'Franja podotáctil (beacon → poste)', `${filasSemaforo.length * 2} tramos · ${fmt(podo)} m`],
     ['Cruces', 'Cruces de la red final semaforizados', `${filasSemaforo.length} de ${filasSemaforo.length} (100 %)`],
-    ['Cruces', 'Cruces con sensor en ambas orillas', `${ambas} de ${filasSemaforo.length} (${pct(ambas, filasSemaforo.length)})`],
+    ['Cruces', 'Cruces con beacon en ambas orillas', `${ambas} de ${filasSemaforo.length} (${pct(ambas, filasSemaforo.length)})`],
     ['Cruces', 'Verde prioritario promedio · máximo', `${fmt(media(verdes))} s · ${Math.max(...verdes)} s`],
     ['Viajes', 'Viajes que cruzan al menos una pista', `${conCruce.length} de ${viajes.length} (${pct(conCruce.length, viajes.length)})`],
     ['Viajes', 'Cruces de pista protegidos con semáforo', `${prot} de ${eventos} (${pct(prot, eventos)})`],
     ['Viajes', 'Viajes con todos sus cruces protegidos', `${viajes.filter(v => v.protegidos === v.cruces).length} de ${viajes.length}`],
-    ['Guía', 'Sensores por viaje (promedio)', `${fmt(media(viajes.map(v => v.sensores)))} · ${fmt(media(viajes.map(v => 1000 * v.sensores / v.largo)))} por km`],
-    ['Guía', 'Red final a ≤ ' + R + ' m de un sensor', `${fmt(cubierto, 0)} de ${fmt(total, 0)} m (${pct(cubierto, total)})`],
-    ['Guía', 'Tramo más largo sin sensor', `${fmt(peor.maxSin, 0)} m (${peor.o} → ${peor.d})`],
-    ['Guía', 'Viaje con menos guía', `${menosGuia.o} → ${menosGuia.d}: ${menosGuia.sensores} sensor(es) en ${fmt(menosGuia.largo, 0)} m`]
+    ['Guía', 'Beacons por viaje (promedio)', `${fmt(media(viajes.map(v => v.sensores)))} · ${fmt(media(viajes.map(v => 1000 * v.sensores / v.largo)))} por km`],
+    ['Guía', 'Red final a ≤ ' + R + ' m de un beacon', `${fmt(cubierto, 0)} de ${fmt(total, 0)} m (${pct(cubierto, total)})`],
+    ['Guía', 'Tramo más largo sin beacon', `${fmt(peor.maxSin, 0)} m (${peor.o} → ${peor.d})`],
+    ['Infraestructura', 'Guía podotáctil de avance · alertas', `${fmt(guiasPodo.metros, 0)} m · ${guiasPodo.alertas.length} puntos de alerta`],
+    ['Guía', 'Viaje con menos guía', `${menosGuia.o} → ${menosGuia.d}: ${menosGuia.sensores} beacon(s) en ${fmt(menosGuia.largo, 0)} m`]
   ] };
 }
 
@@ -1247,7 +1292,7 @@ function calcularSensibilidad() {
                  ...[2.8, 2.9, 3.1, 3.2].map(u => [`Umbral S > ${String(u).replace('.', ',')}`, renorm(C, '', 1), u])];
     for (const [nombre, w, u] of esc) {
       const s = seleccionSensores(g, w, u);
-      out.push({ matriz: `Sensores ${g}`, escenario: nombre, resultado: `${s.size} (base ${base.size})`,
+      out.push({ matriz: `Beacons ${g}`, escenario: nombre, resultado: `${s.size} (base ${base.size})`,
                  cambios: [...[...s].filter(n => !base.has(n)).map(n => '+' + n), ...[...base].filter(n => !s.has(n)).map(n => '−' + n)] });
     }
   }
@@ -1274,7 +1319,7 @@ function recalcularIndicadores() {
     const g = n => indicadores.filas.find(r => r[1].startsWith(n))[2];
     const esc = sensibilidad.length, sin = sensibilidad.filter(r => !r.cambios.length).length;
     textoInd.textContent = `Cruces semaforizados: ${g('Cruces de la red final')}\nCruces protegidos en los viajes: ${g('Cruces de pista protegidos')}\n` +
-      `Red a ≤ ${RADIO.A} m de un sensor: ${g('Red final a')}\nSensibilidad: ${sin} de ${esc} escenarios sin cambios`;
+      `Red a ≤ ${RADIO.A} m de un beacon: ${g('Red final a')}\nSensibilidad: ${sin} de ${esc} escenarios sin cambios`;
   }
   const m = document.getElementById('matriz-modal');
   if (m && m.dataset.tipo === 'indicadores') mostrarIndicadores();
@@ -1302,17 +1347,17 @@ function mostrarIndicadores() {
   const h1 = document.createElement('h3'); h1.textContent = 'Indicadores de cobertura';
   cuerpo.append(h1, tabla(['Grupo', 'Indicador', 'Valor'], indicadores.filas.map(r => [r]), 'categorias'));
   const h2 = document.createElement('h3'); h2.textContent = 'Por viaje (35 viajes de la red final)';
-  cuerpo.append(h2, tabla(['Origen', 'Destino', 'Largo (m)', 'Cruces', 'Protegidos', 'Sensores', 'Tramo máx. sin sensor (m)'],
+  cuerpo.append(h2, tabla(['Origen', 'Destino', 'Largo (m)', 'Cruces', 'Protegidos', 'Beacons', 'Tramo máx. sin beacon (m)'],
     indicadores.viajes.map(v => [[v.o, v.d, v.largo.toFixed(0), v.cruces, v.protegidos, v.sensores, v.maxSin.toFixed(0)], false])));
   const h3 = document.createElement('h3');
   const sens = nodosSensibles(sensibilidad);
-  h3.textContent = 'Análisis de sensibilidad (pesos ±20 % renormalizados; umbral de sensores 2,8–3,2)';
+  h3.textContent = 'Análisis de sensibilidad (pesos ±20 % renormalizados; umbral de beacons 2,8–3,2)';
   cuerpo.append(h3, tabla(['Matriz', 'Escenario', 'Resultado', 'Cambios respecto a la base'],
     sensibilidad.map(r => [[r.matriz, r.escenario, r.resultado, r.cambios.join(', ') || '—'], r.cambios.length > 0]), 'categorias'));
   const p = document.createElement('p');
   const lista = Object.entries(sens).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(', ');
   p.textContent = `Elementos sensibles (número de escenarios en que cambian): ${lista || 'ninguno'}. ` +
-    'Los demás mantienen su resultado en todos los escenarios. La selección de sensores se recalcula con la misma regla voraz y el mismo radio de cobertura que la matriz.';
+    'Los demás mantienen su resultado en todos los escenarios. La selección de beacons se recalcula con la misma regla voraz y el mismo radio de cobertura que la matriz.';
   cuerpo.appendChild(p);
   modal.appendChild(cuerpo);
 }
@@ -1321,7 +1366,7 @@ function descargarIndicadores() {
   if (!indicadores) recalcularIndicadores();
   const esc = v => /[",\n;]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
   const L = ['Indicadores de cobertura', 'grupo,indicador,valor', ...indicadores.filas.map(r => r.map(esc).join(',')), '',
-    'Por viaje', 'origen,destino,largo_m,cruces,protegidos,sensores,tramo_max_sin_sensor_m',
+    'Por viaje', 'origen,destino,largo_m,cruces,protegidos,beacons,tramo_max_sin_beacon_m',
     ...indicadores.viajes.map(v => [v.o, v.d, v.largo.toFixed(0), v.cruces, v.protegidos, v.sensores, v.maxSin.toFixed(0)].map(esc).join(',')), '',
     'Sensibilidad', 'matriz,escenario,resultado,cambios', ...sensibilidad.map(r => [r.matriz, r.escenario, r.resultado, r.cambios.join(' ')].map(esc).join(','))];
   const a = document.createElement('a');
@@ -1341,6 +1386,222 @@ function panelIndicadores(panel) {
   bC.addEventListener('click', descargarIndicadores);
   fila.append(bV, bC); panel.appendChild(fila);
   recalcularIndicadores();
+}
+
+// ===== Guías podotáctiles (NTP 873.001:2018 / Norma A.120 / ISO 23599) =====
+// Guía de avance (franjas paralelas a la marcha): a lo largo de toda la red final, a un costado del eje de la vereda.
+// No se coloca sobre la calzada de los cruces. Alertas (botones): en puntos de riesgo (orillas de cada cruce), de decisión
+// (bifurcaciones y giros de la red final) y de interés (pie del semáforo o estación de lector, servicios y puertas).
+const PODO_DESPLAZAMIENTO = 0.6;   // m: distancia de la guía al eje de la vereda
+const PODO_GIRO_MIN = 35;          // °: giro mínimo para considerar un nodo como punto de decisión
+const TIPOS_ALERTA = { riesgo: 'Riesgo: borde de cruce', decision: 'Decisión: giro o bifurcación', interes: 'Interés: semáforo, servicio o puerta' };
+let guiasPodo = { guia: [], alertas: [], metros: 0 }, textoPodo = null;
+
+function imagenPodo(tipo) {   // baldosa amarilla dibujada en un lienzo: franjas (guía) o botones (alerta)
+  const n = 32, k = tipo === 'alerta-linea' ? 3 : 1, c = document.createElement('canvas'); c.width = c.height = n * k;
+  const g = c.getContext('2d'); g.scale(k, k);   // la versión para líneas se dibuja a mayor resolución para que los botones salgan nítidos
+  g.fillStyle = '#facc15'; g.fillRect(0, 0, n, n);
+  g.fillStyle = '#a16207';
+  if (tipo === 'guia') { for (let y = 4; y < n; y += 8) g.fillRect(0, y, n, 3); }   // franjas a lo largo de la línea
+  else { for (let y = 5; y < n; y += 8) for (let x = 5; x < n; x += 8) { g.beginPath(); g.arc(x + 1, y + 1, 2.4, 0, 2 * Math.PI); g.fill(); } }
+  if (tipo === 'alerta') { g.strokeStyle = '#713f12'; g.lineWidth = 2; g.strokeRect(1, 1, n - 2, n - 2); }
+  return g.getImageData(0, 0, n * k, n * k);
+}
+
+function imagenLosa(lado) {   // losa de alerta vista desde arriba (a 2× de resolución): botones grandes y legibles en el mapa
+  const n = lado * 64, m = lado === 3 ? 4 : 3, paso = n / m, r = paso * 0.27;
+  const c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d');
+  g.fillStyle = '#facc15'; g.fillRect(0, 0, n, n);
+  for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) {
+    const x = paso * (i + 0.5), y = paso * (j + 0.5);
+    g.fillStyle = '#a16207'; g.beginPath(); g.arc(x, y, r, 0, 2 * Math.PI); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.3, 0, 2 * Math.PI); g.fill();
+  }
+  g.strokeStyle = '#713f12'; g.lineWidth = 6; g.strokeRect(3, 3, n - 6, n - 6);
+  return g.getImageData(0, 0, n, n);
+}
+
+function recalcularPodotactil() {
+  if (!redAlfa) return;
+  const A = arcoPorPar(), red = new Set(redAlfa.arcos);
+  const pos = Object.fromEntries(PUNTOS.features.map(f => [f.properties.nombre, f.geometry.coordinates]));
+  const arcos = ARCOS.features.filter(f => red.has(f.properties.id) && f.properties.tipo !== 'cruce');
+  // Cadenas de arcos entre nodos de grado ≠ 2: cada cadena se recorre en un sentido, así la guía queda siempre del mismo lado
+  const ady = {};
+  for (const f of arcos) { const p = f.properties; (ady[p.desde] ||= []).push(f); (ady[p.hasta] ||= []).push(f); }
+  const usado = new Set(), cadenas = [];
+  const coordsDesde = (f, n) => { const c = f.geometry.coordinates, d2 = q => (q[0] - pos[n][0]) ** 2 + (q[1] - pos[n][1]) ** 2;
+    return d2(c[0]) <= d2(c[c.length - 1]) ? c : [...c].reverse(); };
+  const caminar = (inicio, f0) => {
+    let n = inicio, f = f0, pts = [];
+    for (;;) {
+      usado.add(f.properties.id);
+      const c = coordsDesde(f, n); pts = pts.length ? pts.concat(c.slice(1)) : c.slice();
+      n = f.properties.desde === n ? f.properties.hasta : f.properties.desde;
+      if ((ady[n] || []).length !== 2) break;
+      const sig = ady[n].find(g => !usado.has(g.properties.id)); if (!sig) break; f = sig;
+    }
+    cadenas.push({ pts, a: inicio, b: n });
+  };
+  for (const n of Object.keys(ady)) if (ady[n].length !== 2) for (const f of ady[n]) if (!usado.has(f.properties.id)) caminar(n, f);
+  for (const f of arcos) if (!usado.has(f.properties.id)) caminar(f.properties.desde, f);   // ciclos
+  // Desplazamiento lateral (izquierda del sentido de la cadena), en metros
+  // Empalmes: en nodos de 3 o más ramas la guía se acerca al eje en los últimos metros y entra recta a la losa de decisión,
+  // centrada en el nodo; así todas las ramas llegan por el centro de sus lados
+  const empalme = {};
+  for (const n of Object.keys(ady)) if (ady[n].length >= 3) empalme[n] = pos[n];
+  const MEDIA_LOSA = 0.6, TRANSICION = 3, DESPL_LOSA = 0.4;   // la guía llega a 0,40 m del eje: entra por el lado de la losa
+  const dm = (p, q) => Math.hypot((q[0] - p[0]) * KX_C, (q[1] - p[1]) * KY_C);
+  const recortar = (pts, m) => {   // quita los primeros m metros
+    let acc = 0;
+    for (let i = 1; i < pts.length; i++) {
+      const L = dm(pts[i - 1], pts[i]);
+      if (acc + L > m) { const t = (m - acc) / L; return [[pts[i - 1][0] + t * (pts[i][0] - pts[i - 1][0]), pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1])], ...pts.slice(i)]; }
+      acc += L;
+    }
+    return null;
+  };
+  const desplazar = (pts, fa, fb) => {
+    const ac = [0]; for (let i = 1; i < pts.length; i++) ac.push(ac[i - 1] + dm(pts[i - 1], pts[i]));
+    const tot = ac[ac.length - 1], f = d => Math.max(0, Math.min(1, d / TRANSICION));
+    return pts.map((q, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      const dx = (b[0] - a[0]) * KX_C, dy = (b[1] - a[1]) * KY_C, L = Math.hypot(dx, dy) || 1;
+      const w = (fa ? f(ac[i]) : 1) * (fb ? f(tot - ac[i]) : 1), k = DESPL_LOSA + (PODO_DESPLAZAMIENTO - DESPL_LOSA) * w;
+      return [q[0] - (dy / L) * k / KX_C, q[1] + (dx / L) * k / KY_C];
+    });
+  };
+  const cads = [];
+  for (const c of cadenas) {
+    let pts = c.pts; if (pts.length < 2) continue;
+    const ea = !!empalme[c.a], eb = !!empalme[c.b];
+    if (ea) pts = recortar(pts, MEDIA_LOSA);
+    if (pts && eb) pts = recortar([...pts].reverse(), MEDIA_LOSA)?.reverse();
+    if (!pts || pts.length < 2) continue;
+    cads.push({ ...c, pts: desplazar(pts, ea, eb) });
+  }
+  const largo = pts => pts.slice(1).reduce((t, q, i) => t + dm(pts[i], q), 0);
+  guiasPodo.guia = cads.map(c => c.pts);
+  guiasPodo.metros = guiasPodo.guia.reduce((s, p) => s + largo(p), 0);
+  // Alertas
+  const alertas = new Map();
+  const poner = (clave, coord, tipo, detalle) => { if (!alertas.has(clave)) alertas.set(clave, { coord, tipo, detalle }); };
+  for (const f of ARCOS.features) {   // riesgo: las dos orillas de cada cruce de la red final
+    const p = f.properties; if (!red.has(p.id) || p.tipo !== 'cruce') continue;
+    for (const n of [p.desde, p.hasta]) poner('r:' + n, pos[n], 'riesgo', `Borde del cruce ${p.cruce} (${n})`);
+  }
+  const gradoRed = {};
+  for (const id of redAlfa.arcos) { const f = ARCOS.features.find(q => q.properties.id === id); if (!f) continue;
+    const p = f.properties; (gradoRed[p.desde] ||= []).push(p.hasta); (gradoRed[p.hasta] ||= []).push(p.desde); }
+  for (const [n, vec] of Object.entries(gradoRed)) {   // decisión: bifurcaciones (grado ≥ 3) y giros marcados (grado 2)
+    if (!pos[n] || alertas.has('r:' + n) || PUNTOS.features.find(f => f.properties.nombre === n).properties.tipo !== 'interseccion') continue;
+    const otros = [...new Set(vec.filter(v => v !== n))];
+    if (otros.length >= 3) {
+      if (empalme[n]) alertas.set('d:' + n, { coord: empalme[n], tipo: 'decision', fijo: true, detalle: `Bifurcación en ${n}` });
+      else poner('d:' + n, pos[n], 'decision', `Bifurcación en ${n}`);
+      continue;
+    }
+    if (otros.length === 2) {
+      const [a, b] = otros.map(v => [(pos[v][0] - pos[n][0]) * KX_C, (pos[v][1] - pos[n][1]) * KY_C]);
+      const ang = Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(...a) * Math.hypot(...b) || 1)))) * 180 / Math.PI;
+      if (180 - ang >= PODO_GIRO_MIN) poner('d:' + n, pos[n], 'decision', `Giro de ${Math.round(180 - ang)}° en ${n}`);
+    }
+  }
+  for (const f of filasSemaforo) for (const q of f.postes)   // interés: pie del semáforo o de la estación de lector
+    if (!alertas.has('i:' + f.cruce + q.orilla)) alertas.set('i:' + f.cruce + q.orilla, { coord: q.poste, tipo: 'interes', fijo: true, hacia: q.desde,
+      detalle: `${q.tipo === 'semaforo' ? 'Semáforo con lector' : 'Estación de lector'} (${f.cruce})` });
+  for (const f of PUNTOS.features) {   // interés: servicios y puertas
+    const t = f.properties.tipo; if (t !== 'od' && t !== 'puerta') continue;
+    if (gradoRed[f.properties.nombre]) poner('i:' + f.properties.nombre, f.geometry.coordinates, 'interes', `Entrada: ${f.properties.nombre}`);
+  }
+  // Cada alerta se asienta sobre la guía (punto más cercano) y se orienta con ella; tamaño real en metros
+  const enM = (q, o) => [(q[0] - o[0]) * KX_C, (q[1] - o[1]) * KY_C];
+  const sobreGuia = (c, maxM) => {
+    let mejor = null;
+    for (const pl of guiasPodo.guia) for (let i = 1; i < pl.length; i++) {
+      const a = enM(pl[i - 1], c), b = enM(pl[i], c), ab = [b[0] - a[0], b[1] - a[1]], L2 = ab[0] ** 2 + ab[1] ** 2 || 1e-9;
+      const t = Math.max(0, Math.min(1, -(a[0] * ab[0] + a[1] * ab[1]) / L2)), x = a[0] + t * ab[0], y = a[1] + t * ab[1], d = Math.hypot(x, y);
+      if (!mejor || d < mejor.d) mejor = { d, c: [c[0] + x / KX_C, c[1] + y / KY_C], u: [ab[0] / Math.sqrt(L2), ab[1] / Math.sqrt(L2)] };
+    }
+    return mejor && mejor.d <= maxM ? mejor : null;
+  };
+  const MEDIDA = { riesgo: [1.2, 1.2], decision: [1.2, 1.2], interes: [0.8, 0.8] };   // losas cuadradas   // [a lo largo, a lo ancho] en m
+  guiasPodo.alertas = [...alertas.values()].map(a => {
+    let g = a.fijo ? null : sobreGuia(a.coord, a.tipo === 'interes' ? 2.5 : 4);
+    if (a.fijo && !a.hacia) { const h = sobreGuia(a.coord, 4); if (h) g = { c: a.coord, u: h.u }; }
+    if (a.fijo && a.hacia) {   // pie del poste: orientada según la franja que llega desde el sensor
+      const d = enM(a.hacia, a.coord), L = Math.hypot(...d);
+      if (L > 0.1) g = { c: a.coord, u: [d[0] / L, d[1] / L] };
+    }
+    const c = g ? g.c : a.coord, u = g ? g.u : [1, 0], [la, an] = MEDIDA[a.tipo];
+    // Tramo corto a lo largo de la guía (largo la); el ancho an se da con line-width, igual que la guía de avance
+    const rot = ((-Math.atan2(u[1], u[0]) * 180 / Math.PI) % 90 + 90) % 90;   // la losa es simétrica cada 90°
+    return { ...a, coord: c, rot, losa: an >= 1 ? 'podo-losa-3' : 'podo-losa-2' };
+  });
+  const sg = map.getSource('podo-guia'), sa = map.getSource('podo-alerta'), sp = map.getSource('podo-alerta-area');
+  if (sp) sp.setData({ type: 'FeatureCollection', features: guiasPodo.alertas.map(a => ({ type: 'Feature', properties: { tipo: a.tipo, detalle: a.detalle, rot: a.rot, losa: a.losa }, geometry: { type: 'Point', coordinates: a.coord } })) });
+  if (sg) sg.setData({ type: 'FeatureCollection', features: guiasPodo.guia.map(c => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: c } })) });
+  if (sa) sa.setData({ type: 'FeatureCollection', features: guiasPodo.alertas.map(a => ({ type: 'Feature', properties: { tipo: a.tipo, detalle: a.detalle }, geometry: { type: 'Point', coordinates: a.coord } })) });
+  if (textoPodo) {
+    const cnt = t => guiasPodo.alertas.filter(a => a.tipo === t).length;
+    textoPodo.textContent = `Guía de avance: ${Math.round(guiasPodo.metros)} m (${Math.ceil(guiasPodo.metros / 0.4)} baldosas de 40 × 40 cm)\n` +
+      `Alertas: ${guiasPodo.alertas.length} puntos · riesgo ${cnt('riesgo')} · decisión ${cnt('decision')} · interés ${cnt('interes')}`;
+  }
+}
+
+function agregarPodotactil() {
+  if (!map.hasImage('podo-guia')) map.addImage('podo-guia', imagenPodo('guia'));
+  if (!map.hasImage('podo-alerta')) map.addImage('podo-alerta', imagenPodo('alerta'));
+  for (const l of [2, 3]) if (!map.hasImage('podo-losa-' + l)) map.addImage('podo-losa-' + l, imagenLosa(l), { pixelRatio: 2 });
+  map.addSource('podo-guia', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addSource('podo-alerta', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addSource('podo-alerta-area', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  // Guía a escala real (40 cm de ancho) desde zoom 18; antes, un trazo mínimo visible
+  map.addLayer({ id: 'podo-guia', type: 'line', source: 'podo-guia', layout: { 'line-cap': 'butt', 'line-join': 'round' },
+    paint: { 'line-pattern': 'podo-guia', 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 15, 1.5, 18, 3, 22, 22] } });
+  // Alertas: a escala real (polígonos) con zoom alto; como punto pequeño con zoom bajo
+  // Alertas: losa cuadrada a escala real (32 px de imagen = 40 cm), girada con la guía y pegada al plano del mapa
+  const k22 = 54.8 * 0.4 / 32;   // px por metro en zoom 22 × 0,40 m / 32 px por baldosa
+  map.addLayer({ id: 'podo-alerta-area', type: 'symbol', source: 'podo-alerta-area', minzoom: 18.5,
+    layout: { 'icon-image': ['get', 'losa'], 'icon-rotate': ['get', 'rot'], 'icon-rotation-alignment': 'map', 'icon-pitch-alignment': 'map',
+              'icon-allow-overlap': true, 'icon-ignore-placement': true,
+              'icon-size': ['interpolate', ['exponential', 2], ['zoom'], 18.5, k22 / 2 ** 3.5, 22, k22, 24, k22 * 4] } });
+  map.addLayer({ id: 'podo-alerta', type: 'circle', source: 'podo-alerta', maxzoom: 18.5,
+    paint: { 'circle-color': '#facc15', 'circle-stroke-color': '#713f12', 'circle-stroke-width': 1,
+             'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 1.5, 18.5, 3.5] } });
+  const debajo = ['clasif-A', 'clasif-B', 'sensores'].find(id => map.getLayer(id));
+  if (debajo) for (const id of ['podo-guia', 'podo-alerta-area', 'podo-alerta']) map.moveLayer(id, debajo);
+  for (const capa of ['podo-alerta', 'podo-alerta-area']) {
+    map.on('click', capa, ev => {
+      const q = ev.features[0].properties, d = document.createElement('div');
+      const t = document.createElement('strong'); t.textContent = 'Alerta podotáctil (botones) · ' + TIPOS_ALERTA[q.tipo];
+      const s = document.createElement('div'); s.textContent = q.detalle;
+      d.append(t, s); new maplibregl.Popup({ offset: 8 }).setLngLat(ev.lngLat).setDOMContent(d).addTo(map);
+    });
+    map.on('mouseenter', capa, () => (map.getCanvas().style.cursor = 'pointer'));
+    map.on('mouseleave', capa, () => (map.getCanvas().style.cursor = ''));
+  }
+}
+
+function panelPodotactil(panel) {
+  const tit = document.createElement('div'); tit.className = 'grupo'; tit.textContent = 'Guías podotáctiles';
+  panel.appendChild(tit);
+  const muestra = tipo => { const c = document.createElement('canvas'); c.width = c.height = 32; c.getContext('2d').putImageData(imagenPodo(tipo), 0, 0);
+    c.className = 'muestra-podo'; return c; };
+  for (const [tipo, texto, capa] of [['guia', 'Guía de avance (franjas) · toda la red final', 'podo-guia'], ['alerta', 'Alerta (botones) · riesgo, decisión e interés', 'podo-alerta']]) {
+    const l = document.createElement('label');
+    const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = true;
+    const capas = capa === 'podo-alerta' ? ['podo-alerta', 'podo-alerta-area'] : [capa];
+    chk.addEventListener('change', () => capas.forEach(id => map.setLayoutProperty(id, 'visibility', chk.checked ? 'visible' : 'none')));
+    const t = document.createElement('span'); t.textContent = texto;
+    l.append(chk, muestra(tipo), t); panel.appendChild(l);
+  }
+  textoPodo = document.createElement('div'); textoPodo.className = 'info'; panel.appendChild(textoPodo);
+  const nota = document.createElement('div'); nota.className = 'info';
+  nota.textContent = 'Baldosa amarilla de concreto prefabricado de 40 × 40 cm (relieve según NTP 873.001:2018). La guía va a 0,6 m del eje de la red final (junto a ella) y no se coloca sobre la calzada de los cruces. Las alertas se asientan sobre la guía y se dibujan a escala real: borde de cruce y cambio de dirección 1,20 × 1,20 m, punto de interés 0,80 × 0,80 m.';
+  panel.appendChild(nota);
+  recalcularPodotactil();
 }
 
 // ===== Árbol de expansión interno: une los destinos internos usando la red interior (nodos B) =====
@@ -1985,18 +2246,80 @@ function detenerAnimRed() {
 // ===== Recorrido de una persona por la red final =====
 // La persona camina por la ruta más corta DENTRO de la red final (árbol + puertas + tramos α).
 // Figura que camina (vista 3D): brazos y piernas se balancean; sombra elíptica en el suelo
+// Figura estilo maniquí fucsia con volumen (degradados). Piernas y brazos con el mismo sombreado cilíndrico, simétrico,
+// para que se vean iguales tanto de frente como de espaldas (la cámara sigue a la persona desde atrás).
 const SVG_CAMINANTE = `<svg viewBox="0 0 40 64" aria-hidden="true">
+  <defs>
+    <radialGradient id="mq-cabeza" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#fbd5fd"/><stop offset="0.5" stop-color="#e05cf0"/><stop offset="1" stop-color="#a21caf"/>
+    </radialGradient>
+    <radialGradient id="mq-torso" cx="0.4" cy="0.25" r="0.9">
+      <stop offset="0" stop-color="#f7c3fa"/><stop offset="0.55" stop-color="#d946ef"/><stop offset="1" stop-color="#9d1aa8"/>
+    </radialGradient>
+    <linearGradient id="mq-extremidad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9d1aa8"/><stop offset="0.35" stop-color="#e879f9"/><stop offset="0.65" stop-color="#d946ef"/><stop offset="1" stop-color="#86198f"/>
+    </linearGradient>
+  </defs>
   <ellipse class="sombra" cx="20" cy="60" rx="10" ry="3.2"/>
-  <g class="pierna pierna-a"><line x1="17" y1="34" x2="17" y2="56"/></g>
-  <g class="pierna pierna-b"><line x1="23" y1="34" x2="23" y2="56"/></g>
-  <g class="brazo brazo-a"><line x1="12" y1="18" x2="11" y2="31"/></g>
-  <g class="brazo brazo-b"><line x1="28" y1="18" x2="29" y2="31"/></g>
-  <path class="torso" d="M14.5 15.5h11a2.5 2.5 0 0 1 2.5 2.5v14a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V18a2.5 2.5 0 0 1 2.5-2.5z"/>
-  <circle class="cabeza" cx="20" cy="8.5" r="5.2"/>
+  <g class="pierna pierna-a"><rect x="13.2" y="32" width="6.6" height="26" rx="3.3"/></g>
+  <g class="pierna pierna-b"><rect x="20.2" y="32" width="6.6" height="26" rx="3.3"/></g>
+  <rect class="torso" x="12" y="13.8" width="16" height="22.6" rx="5.2"/>
+  <g class="brazo brazo-a"><rect x="9" y="16" width="5.2" height="19.5" rx="2.6"/></g>
+  <g class="brazo brazo-b"><rect x="25.8" y="16" width="5.2" height="19.5" rx="2.6"/></g>
+  <rect class="cuello" x="17.6" y="12" width="4.8" height="4" rx="2"/>
+  <circle class="cabeza" cx="20" cy="7.4" r="6.2"/>
 </svg>`;
+// ===== Perfil de la persona que se desplaza (recorrido manual, arrastre y GPS) =====
+// ciega: red final, sigue la guía podotáctil, usa el lector y los beacons · silla: red final y lector (los beacons no se activan)
+const PERFILES = {
+  ciega: { nombre: 'Persona ciega', corto: 'Ciega', icono: '🦯', vel: 0.9, anim: 0.85 },
+  silla: { nombre: 'Persona en silla de ruedas', corto: 'Silla de ruedas', icono: '♿', vel: 1.0, anim: 0.95 }
+};
+let perfil = (() => { try { const v = localStorage.getItem('perfil'); return PERFILES[v] ? v : 'ciega'; } catch (e) { return 'ciega'; } })();
+const redDePerfil = () => (perfil === 'sin' ? null : new Set(redAlfa.arcos));
+const usaRedFinal = () => perfil !== 'sin';
+function caminoPerfil(o, d) {
+  if (usaRedFinal()) return caminoEnRedFinal(o, d);
+  const { d: dist, pred } = dijkstraPred(o, (u, v, w) => w);
+  return d in dist ? { nodos: caminoDe(pred, o, d), long: dist[d] } : null;
+}
+// Bastón blanco con franjas rojas: sale de la mano derecha y barre el piso por delante
+const SVG_BASTON = `<g class="baston"><line x1="29.4" y1="34" x2="35.5" y2="61.5" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="29.4" y1="34" x2="35.5" y2="61.5" stroke="#111827" stroke-width="2.6" stroke-linecap="round" opacity=".25" transform="translate(.4 .2)"/>
+  <line x1="29.4" y1="34" x2="35.5" y2="61.5" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+  <line x1="34.2" y1="55.6" x2="35.5" y2="61.5" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="32.9" y1="49.8" x2="33.5" y2="52.4" stroke="#dc2626" stroke-width="2"/>
+  <circle cx="35.5" cy="61.7" r="1.3" fill="#e5e7eb" stroke="#374151" stroke-width=".4"/></g>`;
+// Silla de ruedas vista desde atrás: dos ruedas grandes, respaldo y la persona sentada impulsando los aros
+const SVG_SILLA = `<svg viewBox="0 0 40 64" aria-hidden="true">
+  <defs>
+    <radialGradient id="ms-cabeza" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#fbd5fd"/><stop offset="0.5" stop-color="#e05cf0"/><stop offset="1" stop-color="#a21caf"/></radialGradient>
+    <radialGradient id="ms-torso" cx="0.4" cy="0.25" r="0.9"><stop offset="0" stop-color="#f7c3fa"/><stop offset="0.55" stop-color="#d946ef"/><stop offset="1" stop-color="#9d1aa8"/></radialGradient>
+  </defs>
+  <ellipse class="sombra" cx="20" cy="60.5" rx="15" ry="3.2"/>
+  <g class="rueda"><rect x="3" y="34" width="6" height="26" rx="3" fill="#1f2937" stroke="#fff" stroke-width=".7"/><rect x="5" y="37" width="2" height="20" rx="1" fill="#6b7280"/></g>
+  <g class="rueda"><rect x="31" y="34" width="6" height="26" rx="3" fill="#1f2937" stroke="#fff" stroke-width=".7"/><rect x="33" y="37" width="2" height="20" rx="1" fill="#6b7280"/></g>
+  <rect x="9" y="44" width="22" height="4" rx="1.5" fill="#374151"/>
+  <rect class="torso-s" x="12" y="20" width="16" height="20" rx="5" fill="url(#ms-torso)" stroke="#fff" stroke-width=".7"/>
+  <rect x="10.5" y="30" width="19" height="16" rx="2.5" fill="#0f766e" stroke="#fff" stroke-width=".7"/>
+  <rect x="12.5" y="32" width="15" height="2" rx="1" fill="#14b8a6" opacity=".6"/>
+  <g class="brazo-s brazo-sa"><rect x="7" y="22" width="5" height="17" rx="2.5" fill="#d946ef" stroke="#fff" stroke-width=".7" transform="rotate(14 9.5 22)"/></g>
+  <g class="brazo-s brazo-sb"><rect x="28" y="22" width="5" height="17" rx="2.5" fill="#d946ef" stroke="#fff" stroke-width=".7" transform="rotate(-14 30.5 22)"/></g>
+  <rect x="17.6" y="17.6" width="4.8" height="4" rx="2" fill="#b62bc4"/>
+  <circle cx="20" cy="13" r="6.2" fill="url(#ms-cabeza)" stroke="#fff" stroke-width=".7"/>
+  <rect x="9" y="27" width="22" height="2.2" rx="1.1" fill="#4b5563"/>
+</svg>`;
+function svgPersonaPerfil() {
+  if (perfil === 'silla') return SVG_SILLA;
+  if (perfil === 'ciega') return SVG_CAMINANTE.replace('<rect class="cuello"', SVG_BASTON + '\n  <rect class="cuello"');
+  return SVG_CAMINANTE;
+}
 const PITCH_3D = 60;               // inclinación de la cámara durante el recorrido (vista 3D)
 const VEL_PEATON = 1.2;            // m/s, velocidad de marcha de referencia (tiempo estimado real)
 const VEL_ANIM = 45;               // m de recorrido por segundo de animación
+const VEL_ANIM_VOZ = 30;           // con voz: más lento, para que lo que se escucha coincida con lo que se ve
+const VEL_HABLANDO = 0.35;         // fracción de la velocidad mientras se dice una indicación
+const AVISO_VOZ_M = 5;             // m antes de un giro en que se anuncia (con voz); la persona no dobla hasta terminar de oírlo
 const ZOOM_SEGUIR = 17.3;
 const COLOR_CAMINADO = '#d946ef';   // fucsia: no lo usa ningún otro elemento del mapa (combina con la persona)
 const filtroRecorrido = { o: '', d: '' };
@@ -2032,7 +2355,7 @@ function iniciarRecorrido() {
 }
 
 // Anima a la persona por una lista de tramos (el primero puede ser un tramo parcial desde el punto donde se soltó)
-function arrancarRecorrido({ o, d, c, tramos, ideal }) {
+function arrancarRecorrido({ o, d, c, tramos, ideal, entrada = null, largoAcceso = 0 }) {
   if (recorrido) detenerRecorrido();
   if (nav) terminarNavegacion();
   // polilínea con distancias acumuladas (m)
@@ -2054,8 +2377,8 @@ function arrancarRecorrido({ o, d, c, tramos, ideal }) {
   for (const id of ['rutas', 'uso-arcos', 'rutas-servicios', 'red-variante', 'clasif-A', 'clasif-B', 'anim-lineas', 'anim-punto'])
     if (map.getLayer(id)) { previa[id] = (map.getLayoutProperty && map.getLayoutProperty(id, 'visibility')) || 'visible'; map.setLayoutProperty(id, 'visibility', 'none'); }
   const el = document.createElement('div');
-  el.className = 'caminante';
-  el.innerHTML = `<div class="cuerpo">${SVG_CAMINANTE}</div><div class="carne" aria-hidden="true"></div>`;
+  el.className = 'caminante perfil-' + perfil;
+  el.innerHTML = `<div class="cuerpo">${svgPersonaPerfil()}</div><div class="carne" aria-hidden="true"></div>`;
   const marcador = new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat(pts[0]).addTo(map);
   // Marca fija del punto de partida (se mantiene durante todo el recorrido)
   const ep = document.createElement('div');
@@ -2071,11 +2394,11 @@ function arrancarRecorrido({ o, d, c, tramos, ideal }) {
     const f = a.tipo === 'cruce' && filasSemaforo.find(r => r.arco === a.id);
     if (!f) return;
     const q = f.postes.find(r => r.orilla === t.desde);
-    paradas.push({ k, cruce: f.cruce, desde: t.desde, hasta: t.hasta, verde: f.verde, equipo: q ? q.tipo : 'semaforo',
+    paradas.push({ k, cruce: f.cruce, desde: t.desde, hasta: t.hasta, verde: f.verde, equipo: q ? q.tipo : 'semaforo', conCarne: perfil !== 'sin',
                    m: iniTramo[k] * escala, mFin: (iniTramo[k] + t.long) * escala, hecha: false, liberada: false });
   });
   recorrido = { o, d, c, tramos, pts, acum, deTramo, iniTramo, escala, L, ideal, sensores, sensorDe, marcador, marcaPartida, previa,
-                t0: null, pausado: 0, pausa: null, paradas, zoom: ZOOM_SEGUIR, raf: null, avisos: [] };
+                t0: null, mAnim: 0, ult: null, pausado: 0, pausa: null, paradas, zoom: ZOOM_SEGUIR, raf: null, avisos: [] };
   // El trazo del recorrido va por encima del grafo final (incluida la vista de un color)
   for (const id of ['recorrido-pendiente', 'recorrido-borde', 'recorrido-hecho']) if (map.getLayer(id)) map.moveLayer(id);
   if (botonRecorrido) botonRecorrido.textContent = '■ Detener';
@@ -2085,8 +2408,79 @@ function arrancarRecorrido({ o, d, c, tramos, ideal }) {
   else { const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
     map.fitBounds([[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)]], { padding: 80, duration: 600 }); }
   recorrido.rumbo = rumbo0;
+  // Indicaciones habladas: las mismas maniobras de la navegación GPS (los cruces con semáforo se narran en la parada)
+  const plv = polilinea(tramos);
+  const semaf = new Set(recorrido.paradas.map(q => q.cruce));
+  recorrido.man = maniobras(plv, d).filter(x => !(x.llegada || semaf.has(x.codigo)));
+  if (entrada) {
+    const igual = recorrido.man.find(x => Math.abs(x.m - largoAcceso) <= 1);
+    if (igual) igual.texto = 'Entra a la red accesible: ' + igual.texto.charAt(0).toLowerCase() + igual.texto.slice(1);
+    else recorrido.man.push({ m: largoAcceso, codigo: entrada, texto: conRef('Entra a la red accesible', referenciaNodo(entrada)) });
+    recorrido.man.sort((a, b) => a.m - b.m);
+  }
+  recorrido.dichas = new Set();
+  recorrido.perfil = perfil;
+  prepararGuiaRecorrido(recorrido);
+  recorrido.esperaInicio = true;
+  recorrido.marcador.getElement().classList.add('quieto');   // quieta mientras escucha la presentación del recorrido
+  // Sensores del camino (para el sonido de proximidad y el aviso "sensor detectado")
+  const posN = Object.fromEntries(PUNTOS.features.map(f => [f.properties.nombre, f.geometry.coordinates]));
+  recorrido.nodosSensor = perfil !== 'ciega' ? [] : [...new Set(c.nodos)].map(n => ({ nodo: n, s: sensorDe(n) })).filter(x => x.s)
+    .map(x => ({ nodo: x.nodo, sensor: x.s.sensor, pos: posN[x.nodo] }));
+  // Las orillas de los cruces con semáforo ya se narran en la parada: allí el sensor suena pero no se anuncia
+  recorrido.detectados = new Set(recorrido.paradas.flatMap(q => [q.desde, q.hasta]));
+  recorrido.tiposDichos = new Set();
+  recorrido.confirmados = new Set();
+  if (vozRecorrido) audio();   // el audio se habilita con el toque que inicia el recorrido
+  hablarRecorrido(`Recorrido hacia ${conArticulo(d)}: ${Math.round(c.long)} metros.` +
+    (entrada ? ` Primero siga ${Math.round(largoAcceso)} metros por el camino del campus hasta la red accesible.` : ''));
   escalarFigura();
   setTimeout(() => { if (recorrido) recorrido.raf = requestAnimationFrame(cuadroRecorrido); }, 950);
+}
+
+// Persona ciega: segmentos de la guía podotáctil cercanos a la ruta (el bastón la va tanteando)
+function prepararGuiaRecorrido(R) {
+  R.segGuia = []; R.offX = 0; R.ladoBaston = 1;
+  if (R.perfil !== 'ciega' || !guiasPodo.guia.length) return;
+  const xs = R.pts.map(q => q[0]), ys = R.pts.map(q => q[1]), mx = 6 / KX_C, my = 6 / KY_C;
+  const caja = [Math.min(...xs) - mx, Math.min(...ys) - my, Math.max(...xs) + mx, Math.max(...ys) + my];
+  const dentro = q => q[0] >= caja[0] && q[0] <= caja[2] && q[1] >= caja[1] && q[1] <= caja[3];
+  for (const pl of guiasPodo.guia) for (let i = 1; i < pl.length; i++) if (dentro(pl[i - 1]) || dentro(pl[i])) R.segGuia.push([pl[i - 1], pl[i]]);
+}
+function proyectarPts({ pts, acum }, c) {   // → { m (en la escala de la polilínea), d (m) }
+  let mejor = { m: 0, d: Infinity };
+  for (let i = 1; i < pts.length; i++) {
+    const ax = (pts[i - 1][0] - c[0]) * KX_C, ay = (pts[i - 1][1] - c[1]) * KY_C, bx = (pts[i][0] - c[0]) * KX_C, by = (pts[i][1] - c[1]) * KY_C;
+    const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L));
+    const d = Math.hypot(ax + t * dx, ay + t * dy);
+    if (d < mejor.d) mejor = { d, m: acum[i - 1] + t * (acum[i] - acum[i - 1]) };
+  }
+  return mejor;
+}
+function sobreGuiaRecorrido(R, p) {   // punto de la guía más cercano (a menos de 1 m); si no hay guía (cruces), el eje
+  let mejor = null;
+  for (const [a0, b0] of R.segGuia) {
+    const ax = (a0[0] - p[0]) * KX_C, ay = (a0[1] - p[1]) * KY_C, bx = (b0[0] - p[0]) * KX_C, by = (b0[1] - p[1]) * KY_C;
+    const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1e-9, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / L));
+    const x = ax + t * dx, y = ay + t * dy, d = Math.hypot(x, y);
+    if (!mejor || d < mejor.d) mejor = { d, q: [p[0] + x / KX_C, p[1] + y / KY_C] };
+  }
+  const obj = mejor && mejor.d <= 1 ? mejor.q : p;
+  R.posGuia = R.posGuia ? [R.posGuia[0] + (obj[0] - R.posGuia[0]) * 0.35, R.posGuia[1] + (obj[1] - R.posGuia[1]) * 0.35] : obj;   // transición suave
+  return R.posGuia;
+}
+// La persona camina junto a la guía y la punta del bastón va sobre ella (y sobre las losas): el marcador se ubica en la
+// guía y se desplaza en pantalla lo que mide el bastón; la figura se refleja para llevar el bastón del lado de la guía
+const PUNTA_BASTON = [17.05, 2.5];   // px (con --esc = 1) de la punta respecto del pie central de la figura
+function colocarConBaston(R, p) {
+  const g = sobreGuiaRecorrido(R, p), el = R.marcador.getElement();
+  const sp = map.project(p), sg = map.project(g), dx = sg.x - sp.x, hay = Math.hypot(dx, sg.y - sp.y) > 0.3;
+  if (hay && Math.abs(dx) > 1) R.ladoBaston = dx > 0 ? 1 : -1;   // la guía está a la derecha (1) o a la izquierda (−1) en pantalla
+  el.classList.toggle('izquierda', R.ladoBaston < 0);
+  const esc = parseFloat(el.style.getPropertyValue('--esc')) || 1;
+  const objX = hay ? -R.ladoBaston * PUNTA_BASTON[0] * esc : 0, objY = hay ? PUNTA_BASTON[1] * esc : 0;
+  R.offX += (objX - R.offX) * 0.2; R.offY = (R.offY || 0) + (objY - (R.offY || 0)) * 0.2;
+  R.marcador.setLngLat(g).setOffset([R.offX, R.offY]);
 }
 
 function rumboEntre(a, b) {   // rumbo geográfico (grados desde el norte, sentido horario)
@@ -2107,15 +2501,48 @@ function cuadroRecorrido(ts) {
   const R = recorrido;
   if (!R) return;
   if (R.t0 === null) R.t0 = ts;
+  const dt = R.ult === null ? 0 : Math.min(0.1, (ts - R.ult) / 1000);   // avance incremental (la velocidad puede cambiar)
+  R.ult = ts;
   if (R.pausa) {   // detenida frente a un cruce semaforizado
     if (pasoParada(R, ts)) { R.raf = requestAnimationFrame(cuadroRecorrido); return; }
   }
-  let m = Math.min(R.L, ((ts - R.t0 - R.pausado) / 1000) * VEL_ANIM);
+  // Con voz: si aún se está diciendo una indicación y la siguiente ya está cerca, la persona espera a que termine
+  const hablando = vozRecorrido && 'speechSynthesis' in window && window.speechSynthesis.speaking;
+  const realAhora = R.mAnim / R.escala;
+  const siguienteCerca = R.man && R.man.some((x, j) => !R.dichas.has(j) && realAhora >= x.m - AVISO_VOZ_M);
+  // Al inicio la persona espera a que termine el mensaje de presentación del recorrido
+  if (R.esperaInicio && (!vozRecorrido || (ts - R.t0 > 400 && !hablando))) { R.esperaInicio = false; R.marcador.getElement().classList.remove('quieto'); }
+  // Cerca de un sensor la persona desacelera (hasta 45 % de su velocidad sobre él) y luego retoma su ritmo, sin detenerse
+  if (!R.esperaInicio && !(hablando && siguienteCerca)) {
+    const d = R.distSensor ?? Infinity;
+    let factor = vozRecorrido && d < RADIO_SONIDO ? 0.45 + 0.55 * (d / RADIO_SONIDO) : 1;
+    // Mientras se habla, la persona desacelera con suavidad y al terminar recupera su ritmo poco a poco
+    const objetivo = hablando || (vozRecorrido && 'speechSynthesis' in window && window.speechSynthesis.pending) ? VEL_HABLANDO : 1;
+    R.fVoz = (R.fVoz ?? 1) + (objetivo - (R.fVoz ?? 1)) * Math.min(1, dt * (objetivo < (R.fVoz ?? 1) ? 4 : 1.5));
+    factor *= R.fVoz;
+    R.mAnim += dt * (vozRecorrido ? VEL_ANIM_VOZ : VEL_ANIM) * factor * PERFILES[R.perfil].anim;
+  }
+  let m = Math.min(R.L, R.mAnim);
+  // Con voz: en cada giro la persona se detiene en la esquina hasta que la indicación se haya dicho por completo
+  if (vozRecorrido && R.man) {
+    const ocupada = 'speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+    const j = R.man.findIndex((x, k) => !(R.girados || (R.girados = new Set())).has(k) && x.m < R.c.long - 1 && m / R.escala >= x.m);
+    if (j >= 0) {
+      if (R.dichas.has(j) && !ocupada) R.girados.add(j);
+      else { m = R.man[j].m * R.escala; R.mAnim = m; R.esperaGiro = true; }
+    } else R.esperaGiro = false;
+    if (!R.esperaInicio && !R.pausa) R.marcador.getElement().classList.toggle('quieto', !!R.esperaGiro);   // de pie en la esquina
+  }
   const par = R.paradas.find(q => !q.hecha && m >= q.m);
-  if (par) { m = par.m; par.hecha = true; R.pausa = { par, t: ts, fase: '' }; }
+  if (par) {   // llega al cruce: si aún está hablando, espera en la orilla a que termine la indicación anterior
+    m = par.m; R.mAnim = par.m;
+    if (!hablando) { par.hecha = true; R.pausa = { par, t: ts, fase: '' }; }
+  }
   for (const q of R.paradas) if (q.hecha && !q.liberada && !R.pausa && m >= q.mFin) { q.liberada = true; estadoSemaforo(q.cruce, ''); }
   const { p, k, idx } = posicionEn(R, m);
-  R.marcador.setLngLat(p);
+  if (R.perfil === 'ciega') colocarConBaston(R, p);   // el bastón va sobre la guía y las losas
+  else R.marcador.setLngLat(p);
+  sonidoSensores(R, p, ts);
   const hecho = [...R.pts.slice(0, idx), p], pend = [p, ...R.pts.slice(idx)];
   map.getSource('recorrido').setData({ type: 'FeatureCollection', features: [
     { type: 'Feature', properties: { parte: 'pendiente' }, geometry: { type: 'LineString', coordinates: pend.length > 1 ? pend : [p, p] } },
@@ -2127,22 +2554,28 @@ function cuadroRecorrido(ts) {
   if (seguirPersona) { R.zoom += (ZOOM_SEGUIR - R.zoom) * 0.06; map.jumpTo({ center: p, bearing: R.rumbo, pitch: PITCH_3D, zoom: R.zoom }); }
   else {   // sin seguimiento: la figura mira hacia el lado al que avanza en pantalla
     const a = map.project(p), b = map.project(adelante);
-    R.marcador.getElement().classList.toggle('izquierda', b.x < a.x - 0.5);
+    if (R.perfil !== 'ciega') R.marcador.getElement().classList.toggle('izquierda', b.x < a.x - 0.5);
   }
   const t = R.tramos[k], real = m / R.escala;
-  const seg = Math.round(real / VEL_PEATON), min = Math.floor(seg / 60);
+  const seg = Math.round(real / PERFILES[R.perfil].vel), min = Math.floor(seg / 60);
+  if (R.man && !R.pausa) {   // se anuncia cada maniobra unos metros antes de llegar a ella
+    // no se adelanta una indicación que está después de un cruce semaforizado aún no atravesado
+    const i = R.man.findIndex((x, j) => !R.dichas.has(j) && real >= x.m - (vozRecorrido ? AVISO_VOZ_M : 12) &&
+      !R.paradas.some(q => !q.hecha && q.m / R.escala <= x.m));
+    if (i >= 0) { for (let j = 0; j <= i; j++) R.dichas.add(j); hablarRecorrido(conDistancia(R.man[i].texto, R.man[i].m - real)); }
+  }
   let estado = t.parcial ? `Caminando hacia ${t.hasta}` : `Caminando por ${t.desde} → ${t.hasta}`;
   const arco = t.parcial ? { tipo: 'vereda' } : arcoPorPar()[claveArco(t.desde, t.hasta)].properties;
   if (arco.tipo === 'cruce') {
     const s = R.sensorDe(t.desde) || R.sensorDe(t.hasta);
-    estado = `⚠ Cruzando la pista por ${arco.cruce}` + (s ? ` · sensor ${s.sensor} activo` : ' · sin sensor A');
-  } else {
+    estado = `⚠ Cruzando la pista por ${arco.cruce}` + (R.perfil !== 'ciega' ? '' : s ? ` · beacon ${s.sensor} activo` : ' · sin beacon A');
+  } else if (R.perfil === 'ciega') {   // los sensores solo se activan para la persona ciega
     const s = R.sensorDe(t.hasta);
-    if (s && (R.iniTramo[k] + t.long - real) < 25) estado += ` · se acerca al sensor ${s.sensor} (${t.hasta})`;
+    if (s && (R.iniTramo[k] + t.long - real) < 25) estado += ` · se acerca al beacon ${s.sensor} (${t.hasta})`;
   }
   if (R.pausa) estado = R.pausa.texto;
-  textoEstadoRecorrido(`${R.o} → ${R.d}\n${estado}\n` +
-    `Recorrido: ${real.toFixed(0)} de ${R.c.long.toFixed(0)} m · tiempo a pie ≈ ${min} min ${String(seg % 60).padStart(2, '0')} s` +
+  textoEstadoRecorrido(`${PERFILES[R.perfil].icono} ${R.o} → ${R.d}\n${estado}\n` +
+    `Recorrido: ${real.toFixed(0)} de ${R.c.long.toFixed(0)} m · tiempo ≈ ${min} min ${String(seg % 60).padStart(2, '0')} s` +
     (R.ideal ? `\nRuta ideal: ${R.ideal.toFixed(0)} m (rodeo ${(100 * (R.c.long / R.ideal - 1)).toFixed(1)} %)` : ''));
   if (m >= R.L) { finRecorrido(); return; }
   R.raf = requestAnimationFrame(cuadroRecorrido);
@@ -2151,52 +2584,210 @@ function cuadroRecorrido(ts) {
 // ----- Parada en un cruce con semáforo inteligente -----
 // Fases (s de animación): carné en el lector → validación (pitido) → ámbar vehicular → rojo vehicular y paso peatonal
 const ZOOM_PARADA = 19;   // la cámara se acerca al cruce durante la parada
+// Cada fase dura al menos su tiempo mínimo y, con voz, no termina hasta que se acaba de decir su mensaje
 const FASES_PARADA = [
-  ['carne', 1.6], ['valido', 1.0], ['ambar', 0.9], ['rojo', 0.8]
+  ['llega', 0.3], ['carne', 1.6], ['valido', 1.0], ['ambar', 0.9], ['rojo', 0.8]
+];
+const FASES_PARADA_VOZ = [
+  ['llega', 0.4], ['carne', 1.8], ['valido', 0.8], ['ambar', 1.0], ['rojo', 0.6]
 ];
 function pasoParada(R, ts) {
-  const P = R.pausa, t = (ts - P.t) / 1000;
-  let acum = 0, fase = null;
-  for (const [f, d] of FASES_PARADA) { acum += d; if (t < acum) { fase = f; break; } }
+  const P = R.pausa, sim = simSem && !!relojSem && !!cicloSem[P.par.cruce];
+  // Con la simulación, el cambio de luces no se fuerza: la persona espera el rojo vehicular real del ciclo
+  const base = (vozRecorrido ? FASES_PARADA_VOZ : FASES_PARADA).filter(f => P.par.conCarne || (f[0] !== 'carne' && f[0] !== 'valido'));
+  // Si al llegar el semáforo ya está en rojo con tiempo suficiente, no hace falta el carné: cruza directamente
+  if (P.yaRojo === undefined) P.yaRojo = sim && puedeCruzar(P.par.cruce, P.par.conCarne);
+  const fases = !sim ? base : P.yaRojo ? [['llega', 0.4], ['rojo', 0.6]]
+    : [...base.filter(f => f[0] !== 'ambar' && f[0] !== 'rojo'), ['espera', 0], ['rojo', 0.6]];
+  const hablando = vozRecorrido && 'speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
   const el = R.marcador.getElement();
-  if (!fase) {   // fin de la parada: cruza con el rojo vehicular encendido
-    R.pausado += ts - P.t;
-    el.classList.remove('quieto', 'con-carne');
-    R.pausa = null;
-    return false;
+  if (P.idx === undefined) { P.idx = -1; P.tFase = ts; }
+  const enEspera = P.idx >= 0 && fases[P.idx][0] === 'espera';
+  const listo = P.idx < 0 || ((ts - P.tFase) / 1000 >= fases[P.idx][1] && !hablando && (!enEspera || puedeCruzar(P.par.cruce, P.par.conCarne)));
+  if (enEspera && !listo) {   // muestra el estado del semáforo mientras espera
+    const real = P.par.m / R.escala, seg = Math.round(real / PERFILES[R.perfil].vel);
+    textoEstadoRecorrido(`${R.o} → ${R.d}\n⏳ ${textoCiclo(P.par.cruce)}\nRecorrido: ${real.toFixed(0)} de ${R.c.long.toFixed(0)} m · tiempo ≈ ${Math.floor(seg / 60)} min ${String(seg % 60).padStart(2, '0')} s`);
   }
-  if (fase !== P.fase) {
-    P.fase = fase;
-    const q = P.par, lugar = q.equipo === 'lector' ? 'la estación de lector' : 'el lector del semáforo';
-    if (fase === 'carne') {
-      el.classList.add('quieto', 'con-carne');
+  if (listo) {
+    P.idx++; P.tFase = ts;
+    if (P.idx >= fases.length) {   // fin de la parada: cruza con el rojo vehicular encendido
+      el.classList.remove('quieto', 'con-carne');
+      R.pausa = null;
+      return false;
+    }
+    const fase = fases[P.idx][0], q = P.par;
+    const lugar = q.equipo === 'lector' ? 'la estación de lector' : 'el lector del semáforo';
+    if (fase === 'llega') {
+      el.classList.add('quieto');
+      P.texto = `Cruce ${q.cruce} con semáforo inteligente (orilla ${q.desde})`;
+      hablarRecorrido(conRef('Cruce peatonal con semáforo', referenciaNodo(q.desde) || referenciaNodo(q.hasta)) + '.' +
+        (q.conCarne || P.yaRojo ? '' : ' Espere a que el semáforo cambie a rojo.'));
+    } else if (fase === 'carne') {   // la voz y el gesto del carné empiezan a la vez
+      el.classList.add('con-carne');
       P.texto = `🪪 Coloca su carné CONADIS en ${lugar} (${q.cruce}, orilla ${q.desde})`;
+      hablarRecorrido(`Coloque su carné en ${lugar}.`);
     } else if (fase === 'valido') {
       el.classList.remove('con-carne');
-      P.texto = `♪ Pip-pip · "Credencial válida. Espere verde" (verde prioritario de ${q.verde} s)`;
+      P.texto = `♪ Pip-pip · "Credencial válida. Espere a que el semáforo cambie a rojo" (paso prioritario de ${q.verde} s)`;
+      tonoValido();
+      if (sim) solicitarPaso(q.cruce);
+      hablarRecorrido(sim && puedeCruzar(q.cruce, true) ? 'Credencial válida. Tiempo de paso ampliado.' : 'Credencial válida. Espere a que el semáforo cambie a rojo.');
+    } else if (fase === 'espera') {
+      P.texto = '⏳ ' + textoCiclo(q.cruce);
     } else if (fase === 'ambar') {
       estadoSemaforo(q.cruce, 'ambar');
       P.texto = `Semáforo vehicular en ámbar: los vehículos se detienen`;
     } else if (fase === 'rojo') {
       estadoSemaforo(q.cruce, 'rojo');
-      P.texto = `Semáforo vehicular en rojo · "Puede cruzar" · cruza hacia ${q.hasta}`;
+      P.texto = `Semáforo en rojo para los vehículos · "Puede cruzar" · cruza hacia ${q.hasta}`;
+      // Ya en rojo al llegar: a la persona ciega se lo indica el sistema; quien ve el semáforo simplemente cruza
+      if (!P.yaRojo || R.perfil === 'ciega') hablarRecorrido('Semáforo en rojo. Puede cruzar.');
+      if (P.yaRojo) P.texto = `Semáforo ya en rojo al llegar: cruza sin usar el carné · hacia ${q.hasta}`;
     }
-    const R2 = R, real = P.par.m / R2.escala, seg = Math.round(real / VEL_PEATON);
-    textoEstadoRecorrido(`${R2.o} → ${R2.d}\n${P.texto}\nRecorrido: ${real.toFixed(0)} de ${R2.c.long.toFixed(0)} m · tiempo a pie ≈ ${Math.floor(seg / 60)} min ${String(seg % 60).padStart(2, '0')} s`);
+    const real = q.m / R.escala, seg = Math.round(real / PERFILES[R.perfil].vel);
+    textoEstadoRecorrido(`${R.o} → ${R.d}\n${P.texto}\nRecorrido: ${real.toFixed(0)} de ${R.c.long.toFixed(0)} m · tiempo a pie ≈ ${Math.floor(seg / 60)} min ${String(seg % 60).padStart(2, '0')} s`);
   }
   // Acercamiento suave mientras coloca el carné y espera el cambio de luces
   if (seguirPersona) { R.zoom += (ZOOM_PARADA - R.zoom) * 0.08; map.jumpTo({ center: R.marcador.getLngLat(), bearing: R.rumbo, pitch: PITCH_3D, zoom: R.zoom }); }
   return true;
 }
+
+// ----- Sonido de proximidad a los sensores (Web Audio): pulsos suaves, más seguidos e intensos al acercarse -----
+let ctxAudio = null;
+function audio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!ctxAudio) ctxAudio = new AC();
+  if (ctxAudio.state === 'suspended') ctxAudio.resume();
+  return ctxAudio;
+}
+function pip(freq, vol, dur = 0.16) {   // tono senoidal con entrada y salida suaves (sin chasquidos)
+  const a = audio(); if (!a) return;
+  const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function tonoDetectado() { if (!vozRecorrido) return; pip(784, 0.09, 0.22); setTimeout(() => pip(1047, 0.09, 0.3), 140); }   // "detectado": dos notas suaves ascendentes
+function tonoValido() { if (!vozRecorrido) return; pip(880, 0.12); setTimeout(() => pip(1175, 0.12), 170); }   // "pip-pip" del lector
+const RADIO_SONIDO = 15;   // m: alcance del sensor
+function sonidoSensores(R, p, ts) {
+  let mejor = null;
+  for (const n of R.nodosSensor) {
+    const d = Math.hypot((p[0] - n.pos[0]) * KX_C, (p[1] - n.pos[1]) * KY_C);
+    if (d <= RADIO_SONIDO && (!mejor || d < mejor.d)) mejor = { d, n };
+  }
+  R.distSensor = mejor ? mejor.d : Infinity;
+  if (!vozRecorrido || R.pausa || !mejor) return;
+  if (mejor.d < 2.5 && !R.confirmados.has(mejor.n.nodo)) { R.confirmados.add(mejor.n.nodo); tonoDetectado(); }
+  const k = 1 - mejor.d / RADIO_SONIDO;   // 0 en el borde del alcance, 1 sobre el sensor
+  if (!R.detectados.has(mejor.n.nodo)) {
+    R.detectados.add(mejor.n.nodo);
+    // La primera vez de cada tipo se explica; después basta el nombre corto. No se repite si el anterior fue hace < 25 m.
+    const real = R.mAnim / R.escala, tipo = mejor.n.sensor.charAt(0);
+    if (R.ultSensorM === undefined || real - R.ultSensorM >= 25) {
+      const largo = !R.tiposDichos.has(tipo); R.tiposDichos.add(tipo);
+      hablarRecorrido(tipo === 'A' ? (largo ? 'Beacon de borde de pista. Hay tránsito vehicular cerca.' : 'Beacon de borde de pista.')
+        : (largo ? 'Beacon de orientación. Punto de cambio de dirección.' : 'Beacon de orientación.'), true);
+    }
+    R.ultSensorM = real;
+  }
+  const intervalo = 900 - 600 * k;   // de 900 ms a 300 ms
+  if (ts - (R.ultPip || 0) >= intervalo) {
+    R.ultPip = ts;
+    const hablando = 'speechSynthesis' in window && window.speechSynthesis.speaking;
+    pip(520 + 180 * k, (0.03 + 0.09 * k) * (hablando ? 0.5 : 1));
+  }
+}
+
 // Cambia las luces del semáforo de un cruce: '' (reposo), 'ambar' o 'rojo' (luces vehiculares)
+// ===== Simulación de semáforos en funcionamiento =====
+// Cada semáforo recorre su ciclo vehicular en tiempo real: verde → ámbar → rojo (paso peatonal) → verde.
+// El rojo normal da tiempo a un peatón a 1,2 m/s; con el carné CONADIS el lector acorta el verde y alarga el rojo
+// al tiempo prioritario de la matriz (largo ÷ 0,5 m/s + 4 s). Los cruces arrancan desfasados, como en la calle.
+const CICLO_SEM = { verde: 20, ambar: 3 };   // s
+const VEL_PEATON_NORMAL = 1.2;                // m/s para el rojo vehicular sin carné
+const VERDE_MIN_RESTANTE = 3;                 // s de verde que quedan cuando se valida un carné
+let simSem = (() => { try { return localStorage.getItem('simSem') !== 'no'; } catch (e) { return true; } })();
+const cicloSem = {};   // cruce → { fase, ini, fin, prioritario }
+let relojSem = null;
+const rojoNormal = f => Math.ceil(f.largo / VEL_PEATON_NORMAL + T_REACCION);
+const filaSem = cruce => filasSemaforo.find(f => f.cruce === cruce);
+function iniciarCicloSemaforos() {
+  const ahora = performance.now();
+  filasSemaforo.forEach((f, i) => {
+    if (cicloSem[f.cruce]) return;
+    const total = CICLO_SEM.verde + CICLO_SEM.ambar + rojoNormal(f), off = (i * 7.3) % total;   // desfase entre cruces
+    let fase = 'verde', dur = CICLO_SEM.verde, t = off;
+    if (t >= dur) { t -= dur; fase = 'ambar'; dur = CICLO_SEM.ambar; if (t >= dur) { t -= dur; fase = 'rojo'; dur = rojoNormal(f); } }
+    cicloSem[f.cruce] = { fase, ini: ahora - t * 1000, fin: ahora + (dur - t) * 1000, prioritario: false };
+  });
+  if (!relojSem) relojSem = setInterval(tickSemaforos, 200);
+  tickSemaforos();
+}
+function detenerCicloSemaforos() {
+  clearInterval(relojSem); relojSem = null;
+  for (const k of Object.keys(cicloSem)) delete cicloSem[k];
+  for (const m of marcadoresSem) { m.getElement().classList.remove('estado-ambar', 'estado-rojo'); const c = m.getElement().querySelector('.cuenta'); if (c) c.textContent = ''; }
+}
+function tickSemaforos() {
+  const ahora = performance.now();
+  for (const f of filasSemaforo) {
+    const st = cicloSem[f.cruce]; if (!st) continue;
+    while (ahora >= st.fin) {
+      const sig = st.fase === 'verde' ? 'ambar' : st.fase === 'ambar' ? 'rojo' : 'verde';
+      const dur = sig === 'verde' ? CICLO_SEM.verde : sig === 'ambar' ? CICLO_SEM.ambar : (st.prioritario ? f.verde : rojoNormal(f));
+      if (sig === 'verde') st.prioritario = false;
+      st.fase = sig; st.ini = st.fin; st.fin = st.fin + dur * 1000;
+    }
+  }
+  for (const m of marcadoresSem) {
+    const st = cicloSem[m._cruce]; if (!st || m._tipo !== 'semaforo') continue;
+    const e = m.getElement();
+    e.classList.toggle('estado-ambar', st.fase === 'ambar'); e.classList.toggle('estado-rojo', st.fase === 'rojo');
+    const c = e.querySelector('.cuenta');
+    if (c) { c.textContent = Math.max(0, Math.ceil((st.fin - ahora) / 1000)); c.dataset.fase = st.fase; c.classList.toggle('prioritario', st.prioritario && st.fase !== 'verde'); }
+  }
+}
+function solicitarPaso(cruce) {   // carné validado en el lector
+  const st = cicloSem[cruce], f = filaSem(cruce); if (!st || !f) return;
+  const ahora = performance.now();
+  st.prioritario = true;
+  if (st.fase === 'verde') st.fin = Math.min(st.fin, ahora + VERDE_MIN_RESTANTE * 1000);
+  else if (st.fase === 'rojo') st.fin = Math.max(st.fin, ahora + f.verde * 1000);   // alarga el paso en curso
+  tickSemaforos();
+}
+// ¿Puede empezar a cruzar ahora? (rojo vehicular con tiempo suficiente para atravesar a su velocidad)
+function puedeCruzar(cruce, conCarne) {
+  const st = cicloSem[cruce], f = filaSem(cruce); if (!st || !f) return true;
+  if (st.fase !== 'rojo') return false;
+  const necesita = f.largo / (conCarne ? V_CRUCE : VEL_PEATON_NORMAL);
+  return (st.fin - performance.now()) / 1000 >= necesita;
+}
+function textoCiclo(cruce) {
+  const st = cicloSem[cruce]; if (!st) return '';
+  const s = Math.max(0, Math.ceil((st.fin - performance.now()) / 1000));
+  return st.fase === 'verde' ? `Semáforo vehicular en verde (los autos pasan) · cambia en ${s} s`
+    : st.fase === 'ambar' ? `Semáforo vehicular en ámbar · los autos se detienen en ${s} s`
+    : `Semáforo vehicular en rojo · quedan ${s} s de paso peatonal`;
+}
+function fijarSimSem(v) {
+  simSem = v; try { localStorage.setItem('simSem', v ? 'si' : 'no'); } catch (e) { /* sin almacenamiento */ }
+  document.body.classList.toggle('sim-sem', v);
+  if (v) iniciarCicloSemaforos(); else detenerCicloSemaforos();
+}
+
 function estadoSemaforo(cruce, estado) {
+  if (simSem && relojSem) return;   // con la simulación activa, las luces las maneja el ciclo
   for (const m of marcadoresSem) if (m._cruce === cruce && m._tipo === 'semaforo') {
     const e = m.getElement();
     e.classList.remove('estado-ambar', 'estado-rojo');
     if (estado) e.classList.add('estado-' + estado);
   }
 }
-function reiniciarSemaforos() { for (const m of marcadoresSem) m.getElement().classList.remove('estado-ambar', 'estado-rojo'); }
+function reiniciarSemaforos() { if (simSem && relojSem) return; for (const m of marcadoresSem) m.getElement().classList.remove('estado-ambar', 'estado-rojo'); }
 
 function finRecorrido() {
   const R = recorrido;
@@ -2206,11 +2797,12 @@ function finRecorrido() {
   const sensoresRuta = R.c.nodos.map(n => R.sensorDe(n)).filter(Boolean).map(s => s.sensor);
   textoEstadoRecorrido(`✓ Llegó a ${R.d}\n${R.c.long.toFixed(0)} m en ≈ ${Math.floor(seg / 60)} min ${String(seg % 60).padStart(2, '0')} s a ${VEL_PEATON} m/s` +
     (R.ideal ? ` · rodeo ${(100 * (R.c.long / R.ideal - 1)).toFixed(1)} %` : '') +
-    `\nCruces de pista: ${cruces.length}` + (cruces.length ? ` (${cruces.map(a => a.cruce).join(', ')}), ${conSensor} con sensor A` : '') +
-    `\nSensores en el camino: ${sensoresRuta.length ? sensoresRuta.join(', ') : 'ninguno'}` +
+    `\nCruces de pista: ${cruces.length}` + (cruces.length ? ` (${cruces.map(a => a.cruce).join(', ')}), ${conSensor} con beacon A` : '') +
+    `\nBeacons en el camino: ${sensoresRuta.length ? sensoresRuta.join(', ') : 'ninguno'}` +
     `\nCamino: ${R.c.nodos.join(' → ')}`, true);
   if (botonRecorrido) botonRecorrido.textContent = '↺ Limpiar';
   R.marcador.getElement().classList.add('quieto');
+  if (!R.saltado) hablarRecorrido(conRef(`Llegó a ${conArticulo(R.d)}`, '') + '.');
   R.fin = true;
 }
 
@@ -2220,6 +2812,7 @@ function detenerRecorrido() {
   cancelAnimationFrame(R.raf);
   R.marcador.remove();
   reiniciarSemaforos();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   map.easeTo({ pitch: 0, bearing: 0, duration: 800 });
   if (R.marcaPartida) R.marcaPartida.remove();
   map.getSource('recorrido').setData({ type: 'FeatureCollection', features: [] });
@@ -2231,19 +2824,33 @@ function detenerRecorrido() {
 }
 
 // Tarjeta flotante con el estado del recorrido (visible aunque el panel esté cerrado)
+let verMasRecorrido = false;
 function crearTarjetaRecorrido() {
   let tj = document.getElementById('tarjeta-recorrido');
   if (tj) tj.remove();
   tj = document.createElement('div');
   tj.id = 'tarjeta-recorrido';
   tj.setAttribute('role', 'status'); tj.setAttribute('aria-live', 'polite');
-  const txt = document.createElement('div'); txt.className = 'texto';
+  // Por defecto solo se ven los botones; los mensajes del recorrido aparecen con "Ver más"
+  const txt = document.createElement('div'); txt.className = 'texto'; txt.hidden = !verMasRecorrido;
   const fila = document.createElement('div'); fila.className = 'botones-tarjeta';
   const b = document.createElement('button'); b.type = 'button'; b.className = 'detener'; b.textContent = '■ Detener';
   b.addEventListener('click', () => detenerRecorrido());
   const sa = document.createElement('button'); sa.type = 'button'; sa.className = 'saltar'; sa.textContent = '⏭ Saltar animación';
   sa.addEventListener('click', () => saltarAnimacion());
-  fila.append(b, sa);
+  const vl = document.createElement('label'); vl.className = 'voz';
+  const vc = document.createElement('input'); vc.type = 'checkbox'; vc.checked = vozRecorrido; vc.disabled = !('speechSynthesis' in window);
+  vc.addEventListener('change', () => { vozRecorrido = vc.checked; if (!vc.checked) window.speechSynthesis.cancel(); else audio(); });
+  const vt = document.createElement('span'); vt.textContent = 'Voz y sonido';
+  vl.append(vc, vt);
+  const vm = document.createElement('button'); vm.type = 'button'; vm.className = 'ver-mas';
+  vm.setAttribute('aria-expanded', String(verMasRecorrido));
+  vm.textContent = verMasRecorrido ? '▴ Ver menos' : '▾ Ver más';
+  vm.addEventListener('click', () => {
+    verMasRecorrido = !verMasRecorrido; txt.hidden = !verMasRecorrido;
+    vm.textContent = verMasRecorrido ? '▴ Ver menos' : '▾ Ver más'; vm.setAttribute('aria-expanded', String(verMasRecorrido));
+  });
+  fila.append(b, sa, vl, vm);
   tj.append(txt, fila);
   document.body.appendChild(tj);
 }
@@ -2260,6 +2867,7 @@ function saltarAnimacion() {
   const R = recorrido;
   if (!R || R.fin) return;
   cancelAnimationFrame(R.raf);
+  R.saltado = true; if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   R.pausa = null; reiniciarSemaforos();
   R.marcador.getElement().classList.remove('con-carne');
   const fin = R.pts[R.pts.length - 1];
@@ -2284,14 +2892,29 @@ function escalarFigura() {
 }
 
 // ===== Persona arrastrada desde la esquina: se coloca sobre el grafo final y camina al destino elegido =====
-const DIST_MAX_SOLTAR = 40;   // m: más lejos del grafo final no se acepta la posición
+const DIST_MAX_SOLTAR = 40;   // m: hasta esta distancia la persona se ubica directamente sobre el grafo final
+const DIST_MAX_ACCESO = 60;   // m: más lejos que esto de cualquier camino del campus (grafo inicial) no se acepta la posición
+// Ubica un punto: primero en el grafo final; si está lejos, en el grafo inicial (tramo de acceso hasta la red final)
+function ubicarPunto(lngLat) {
+  if (!usaRedFinal()) {   // sin discapacidad: cualquier camino del campus sirve, no hay tramo de acceso
+    const sg = puntoEnGrafo(lngLat);
+    return sg && sg.d <= DIST_MAX_ACCESO ? { ...sg, acceso: false } : { error: sg ? sg.d : Infinity };
+  }
+  const sp = puntoEnRedFinal(lngLat);
+  if (sp && sp.d <= DIST_MAX_SOLTAR) return { ...sp, acceso: false };
+  const sg = puntoEnGrafo(lngLat);
+  if (sg && sg.d <= DIST_MAX_ACCESO) return { ...sg, acceso: true };
+  return { error: sg ? sg.d : Infinity };
+}
 let marcadorPartida = null;
 
-function puntoEnRedFinal(lngLat) {
-  const red = new Set(redAlfa.arcos), px = lngLat.lng * KX_C, py = lngLat.lat * KY_C;
+function puntoEnRedFinal(lngLat) { return puntoEnGrafo(lngLat, new Set(redAlfa.arcos)); }
+// Punto más cercano sobre los arcos del grafo (todos si 'solo' es null). 'enRed' indica si cayó sobre la red final.
+function puntoEnGrafo(lngLat, solo = null) {
+  const px = lngLat.lng * KX_C, py = lngLat.lat * KY_C;
   let mejor = null;
   for (const f of ARCOS.features) {
-    if (!red.has(f.properties.id)) continue;
+    if (solo && !solo.has(f.properties.id)) continue;
     const c = f.geometry.coordinates;
     for (let i = 0; i < c.length - 1; i++) {
       const s = [c[i][0] * KX_C, c[i][1] * KY_C, c[i + 1][0] * KX_C, c[i + 1][1] * KY_C];
@@ -2308,8 +2931,8 @@ function puntoEnRedFinal(lngLat) {
 function soltarPersona(lngLat) {
   if (!redAlfa) return;
   if (recorrido) detenerRecorrido();
-  const sp = puntoEnRedFinal(lngLat);
-  if (!sp || sp.d > DIST_MAX_SOLTAR) { msg('Suelta a la persona sobre el grafo final (o a menos de 40 m de él).'); return; }
+  const sp = ubicarPunto(lngLat);
+  if (sp.error !== undefined) { msg(`Suelta a la persona sobre un camino del campus (a menos de ${DIST_MAX_ACCESO} m del grafo).`); return; }
   if (marcadorPartida) marcadorPartida.remove();
   const el = document.createElement('div');
   el.className = 'persona-marcador';
@@ -2349,6 +2972,36 @@ function preguntarDestino(sp) {
 }
 
 // ===== Recorrido manual: el usuario elige el lugar de partida y el destino de una lista =====
+function crearSelectorPerfil() {
+  const barra = document.getElementById('barra');
+  const grupo = document.createElement('div');
+  grupo.id = 'selector-perfil'; grupo.setAttribute('role', 'radiogroup'); grupo.setAttribute('aria-label', 'Perfil de la persona');
+  for (const [id, p] of Object.entries(PERFILES)) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.perfil = id; b.title = p.nombre;
+    b.innerHTML = `<span class="ic" aria-hidden="true">${p.icono}</span><span class="tx">${p.corto}</span>`;
+    b.addEventListener('click', () => fijarPerfil(id));
+    grupo.appendChild(b);
+  }
+  barra.appendChild(grupo);
+  marcarPerfil();
+}
+function marcarPerfil() {
+  for (const b of document.querySelectorAll('#selector-perfil button')) {
+    const on = b.dataset.perfil === perfil; b.classList.toggle('activo', on); b.setAttribute('aria-checked', String(on));
+  }
+}
+function fijarPerfil(id) {
+  if (id === perfil) return;
+  perfil = id; try { localStorage.setItem('perfil', id); } catch (e) { /* sin almacenamiento */ }
+  marcarPerfil();
+  if (recorrido) detenerRecorrido();
+  if (nav) terminarNavegacion();
+  const P = PERFILES[id];
+  msgTemporal(id === 'ciega' ? `${P.nombre}: va por la red final siguiendo la guía podotáctil, usa el carné en el semáforo y se apoya en los beacons; el bastón va tanteando la guía.`
+    : `${P.nombre}: va por la red final accesible y usa el carné en el semáforo; los beacons no se activan para este perfil.`);
+}
+
 function crearBotonRutaManual() {
   const b = document.createElement('button');
   b.id = 'boton-ruta-manual'; b.type = 'button';
@@ -2415,8 +3068,8 @@ function dialogoRutaManual() {
 }
 
 function caminarEntre(o, d) {
-  const c = caminoEnRedFinal(o, d);
-  if (!c) { msg(`No hay camino de ${o} a ${d} en el grafo final.`); return; }
+  const c = caminoPerfil(o, d);
+  if (!c) { msg(`No hay camino de ${o} a ${d}${usaRedFinal() ? ' en el grafo final' : ''}.`); return; }
   if (marcadorPartida) { marcadorPartida.remove(); marcadorPartida = null; }
   const ideal = IDEAL && IDEAL[o] ? IDEAL[o].d[d] : dijkstraPred(o, (u, v, w) => w).d[d];
   arrancarRecorrido({ o, d, c, tramos: tramosDeNodos(c.nodos), ideal });
@@ -2424,7 +3077,7 @@ function caminarEntre(o, d) {
 
 // Ruta por el grafo final desde un punto cualquiera sobre un arco (sp = puntoEnRedFinal) hasta un destino
 function rutaDesdePunto(sp, destino) {
-  const A = arcoPorPar(), red = new Set(redAlfa.arcos);
+  const A = arcoPorPar(), red = redDePerfil();
   const pos = Object.fromEntries(PUNTOS.features.map(f => [f.properties.nombre, f.geometry.coordinates]));
   const { desde, hasta } = sp.f.properties, c = sp.f.geometry.coordinates;
   const d2 = (q, n) => (q[0] - pos[n][0]) ** 2 + (q[1] - pos[n][1]) ** 2;
@@ -2433,7 +3086,8 @@ function rutaDesdePunto(sp, destino) {
   const largo = cs => cs.slice(1).reduce((s, q, i) => s + Math.hypot((q[0] - cs[i][0]) * KX_C, (q[1] - cs[i][1]) * KY_C), 0);
   const haciaIni = [sp.p, ...c.slice(0, sp.i + 1).reverse()], haciaFin = [sp.p, ...c.slice(sp.i + 1)];
   const L1 = largo(haciaIni), L2 = largo(haciaFin);
-  const enRed = dijkstraPred(destino, (u, v, w) => (red.has(A[claveArco(u, v)].properties.id) ? w : Infinity));
+  const enRed = dijkstraPred(destino, (u, v, w) => (!red || red.has(A[claveArco(u, v)].properties.id) ? w : Infinity));
+  if (sp.acceso) return rutaConAcceso({ enRed, nIni, nFin, haciaIni, haciaFin, L1, L2, destino });
   const total1 = L1 + (enRed.d[nIni] ?? Infinity), total2 = L2 + (enRed.d[nFin] ?? Infinity);
   if (!Number.isFinite(Math.min(total1, total2))) return null;
   const [nodo, parcial, Lp] = total1 <= total2 ? [nIni, haciaIni, L1] : [nFin, haciaFin, L2];
@@ -2445,12 +3099,39 @@ function rutaDesdePunto(sp, destino) {
   return { nodo, nodos, tramos, long: Lp + enRed.d[nodo], ideal };
 }
 
+// Punto lejos de la red final: Dijkstra por el grafo inicial (todos los caminos del campus) hasta el nodo de entrada e
+// de la red final que minimiza  acceso(punto → e) + red final(e → destino). Desde e se siguen solo arcos de la red final.
+function rutaConAcceso({ enRed, nIni, nFin, haciaIni, haciaFin, L1, L2, destino }) {
+  let mejor = null;
+  for (const [n, parcial, Lp] of [[nIni, haciaIni, L1], [nFin, haciaFin, L2]]) {
+    const g = dijkstraPred(n, (u, v, w) => w);
+    for (const e in enRed.d) {
+      if (!(e in g.d)) continue;
+      const tot = Lp + g.d[e] + enRed.d[e], acc = Lp + g.d[e];
+      // Menor recorrido total; a igualdad (±1 m), la entrada más cercana: se sale antes de los caminos sin equipamiento
+      if (!mejor || tot < mejor.tot - 1 || (Math.abs(tot - mejor.tot) <= 1 && acc < mejor.acc)) mejor = { tot, acc, n, parcial, Lp, e, g };
+    }
+  }
+  if (!mejor) return null;
+  const { n, parcial, Lp, e, g } = mejor;
+  const acceso = caminoDe(g.pred, n, e);                        // n → e por el grafo inicial
+  const enFinal = caminoDe(enRed.pred, destino, e).reverse();   // e → destino por la red final
+  const tramosAcceso = [{ id: null, parcial: true, acceso: true, desde: 'punto de partida', hasta: n, long: Lp, coords: parcial },
+                        ...(acceso.length > 1 ? tramosDeNodos(acceso).map(t => ({ ...t, acceso: true })) : [])];
+  const tramos = [...tramosAcceso, ...(enFinal.length > 1 ? tramosDeNodos(enFinal) : [])];
+  const largoAcceso = tramosAcceso.reduce((s, t) => s + t.long, 0);
+  const completo = dijkstraPred(destino, (u, v, w) => w);
+  const ideal = Math.min(L1 + (completo.d[nIni] ?? Infinity), L2 + (completo.d[nFin] ?? Infinity));
+  return { nodo: n, entrada: e, largoAcceso, nodos: [...acceso, ...enFinal.slice(1)], tramos, long: mejor.tot, ideal };
+}
+
 function caminarDesdePunto(sp, destino) {
   const r = rutaDesdePunto(sp, destino);
   if (!r) { msg(`No hay camino en el grafo final hacia ${destino}.`); return; }
   if (marcadorPartida) { marcadorPartida.remove(); marcadorPartida = null; }
+  if (r.entrada) msg(`Tramo de acceso de ${Math.round(r.largoAcceso)} m por un camino del campus hasta ${r.entrada}, donde entra a la red accesible.`);
   arrancarRecorrido({ o: `Punto elegido (cerca de ${r.nodo})`, d: destino,
-    c: { nodos: r.nodos, long: r.long }, tramos: r.tramos, ideal: r.ideal });
+    c: { nodos: r.nodos, long: r.long }, tramos: r.tramos, ideal: r.ideal, entrada: r.entrada, largoAcceso: r.largoAcceso });
 }
 
 // ===== Navegación con GPS real (o simulada) por el grafo final =====
@@ -2471,6 +3152,9 @@ function prepararCapasNav() {
   map.addLayer({ id: 'nav-ruta-borde', type: 'line', source: 'nav', filter: ['==', ['get', 'parte'], 'ruta'],
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 8, 18, 14] } });
+  map.addLayer({ id: 'nav-acceso', type: 'line', source: 'nav', filter: ['==', ['get', 'parte'], 'acceso'],
+    layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': '#f59e0b', 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 4, 18, 8], 'line-dasharray': [1.2, 1] } });
   map.addLayer({ id: 'nav-ruta', type: 'line', source: 'nav', filter: ['==', ['get', 'parte'], 'ruta'],
     layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': '#2563eb', 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 5, 18, 9] } });
@@ -2487,6 +3171,21 @@ function crearBotonGPS() {
 }
 
 function gpsDisponible() { return !!(navigator.geolocation && window.isSecureContext); }
+
+// Detección de iOS y de navegadores internos de apps (WhatsApp, Instagram, Facebook…), que en iOS bloquean la ubicación
+const ES_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const EN_APP = /FBAN|FBAV|Instagram|WhatsApp|Line\/|Twitter|TikTok|Snapchat|; wv\)/i.test(navigator.userAgent);
+function mensajeErrorGPS(e) {
+  if (e.code === 1) {
+    if (ES_IOS) return 'Permiso de ubicación denegado. En iPhone revisa:\n' +
+      '1) Ajustes > Privacidad y seguridad > Localización: activada, y "Sitios web de Safari" en "Al usar la app".\n' +
+      '2) En Safari, toca "aA" en la barra de direcciones > Configuración del sitio web > Ubicación > Preguntar o Permitir.\n' +
+      '3) Si usas Chrome: Ajustes > Chrome > Localización > Al usar la app.\nLuego recarga la página.';
+    return 'Permiso de ubicación denegado. Actívalo en la configuración del sitio del navegador y recarga la página.';
+  }
+  if (e.code === 3) return 'El GPS tarda en responder. Sal a un lugar abierto e inténtalo otra vez.';
+  return 'No se pudo obtener tu ubicación. Verifica que la localización del teléfono esté activada.';
+}
 
 function dialogoGPS() {
   if (!redAlfa) return;
@@ -2521,6 +3220,7 @@ function dialogoGPS() {
   const aviso = document.createElement('div'); aviso.className = 'aviso'; aviso.setAttribute('role', 'alert');
   if (!okGPS) aviso.textContent = window.isSecureContext ? 'Este navegador no permite usar el GPS.'
     : 'El GPS real solo funciona si el sistema se abre desde https (por ejemplo, GitHub Pages). Por ahora puedes usar la simulación.';
+  else if (ES_IOS && EN_APP) aviso.textContent = 'Estás en el navegador interno de otra app, que en iPhone bloquea la ubicación. Abre este enlace en Safari (menú ⋯ > Abrir en Safari).';
   const fila = document.createElement('div'); fila.className = 'botones';
   const cancelar = document.createElement('button'); cancelar.type = 'button'; cancelar.textContent = 'Cancelar';
   const ir = document.createElement('button'); ir.type = 'button'; ir.className = 'primario'; ir.textContent = 'Iniciar';
@@ -2540,12 +3240,26 @@ function dialogoGPS() {
   });
 }
 
-function hablar(texto) {
-  if (!nav || !nav.voz || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
+// Voz común para la navegación GPS y para el recorrido animado (manual o con la persona arrastrada)
+function decir(texto, enCola = false) {
+  if (!('speechSynthesis' in window)) return;
+  if (!enCola) window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texto);
   u.lang = 'es-ES'; u.rate = 1;
   window.speechSynthesis.speak(u);
+}
+function hablar(texto) { if (nav && nav.voz) decir(texto); }
+// "En 20 metros, gire a la izquierda…" (redondeado a 5 m; si ya está encima, solo la indicación)
+function conDistancia(texto, d) {
+  const m = Math.round(d / 5) * 5;
+  return m >= 10 ? `En ${m} metros, ${texto.charAt(0).toLowerCase()}${texto.slice(1)}` : texto;
+}
+let vozRecorrido = 'speechSynthesis' in window;   // la preferencia se mantiene entre recorridos
+// Durante el recorrido ninguna indicación corta a otra: se encola y la persona avanza más lento mientras se habla
+function hablarRecorrido(texto, enCola = false) {
+  if (!recorrido || !vozRecorrido) return;
+  const ocupado = 'speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+  decir(texto, enCola || ocupado);
 }
 
 function iniciarNavegacion({ destino, simulado, partida, voz }) {
@@ -2556,12 +3270,12 @@ function iniciarNavegacion({ destino, simulado, partida, voz }) {
           marcador: new maplibregl.Marker({ element: el }).setLngLat([0, 0]), primera: true };
   document.getElementById('boton-gps').classList.add('activo');
   crearTarjetaNav();
-  for (const id of ['recorrido-pendiente', 'recorrido-borde', 'recorrido-hecho', 'nav-precision', 'nav-ruta-borde', 'nav-ruta'])
+  for (const id of ['recorrido-pendiente', 'recorrido-borde', 'recorrido-hecho', 'nav-precision', 'nav-acceso', 'nav-ruta-borde', 'nav-ruta'])
     if (map.getLayer(id)) map.moveLayer(id);
   if (simulado) {
     const pos = PUNTOS.features.find(f => f.properties.nombre === partida).geometry.coordinates;
-    const c = caminoEnRedFinal(partida, destino);
-    if (!c) { textoNav('No hay camino en el grafo final para la simulación.'); return; }
+    const c = caminoPerfil(partida, destino);
+    if (!c) { textoNav('No hay camino para la simulación.'); return; }
     const tramos = tramosDeNodos(c.nodos), pl = polilinea(tramos);
     nav.sim = { pl, m: 0, timer: null };
     textoNav('Simulación: buscando posición…');
@@ -2577,12 +3291,16 @@ function iniciarNavegacion({ destino, simulado, partida, voz }) {
     void pos;
   } else {
     textoNav('Buscando tu ubicación… acepta el permiso de ubicación del navegador.');
-    nav.watch = navigator.geolocation.watchPosition(
-      p => recibirPosicion({ lng: p.coords.longitude, lat: p.coords.latitude, precision: p.coords.accuracy }),
-      e => textoNav(e.code === 1 ? 'Permiso de ubicación denegado. Actívalo en el navegador para navegar.'
-        : e.code === 3 ? 'El GPS tarda en responder. Sal a un lugar abierto e inténtalo otra vez.'
-        : 'No se pudo obtener tu ubicación.'),
-      { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 });
+    // En iOS el permiso se pide de forma más fiable con getCurrentPosition, llamado directamente desde el toque
+    // del usuario; una vez concedido se inicia el seguimiento continuo con watchPosition.
+    const opciones = { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 };
+    const ok = p => recibirPosicion({ lng: p.coords.longitude, lat: p.coords.latitude, precision: p.coords.accuracy });
+    const error = e => { if (!nav) return; const [t, ...r] = mensajeErrorGPS(e).split('\n'); textoNav(t, r.join('\n')); };
+    navigator.geolocation.getCurrentPosition(p => {
+      if (!nav) return;
+      ok(p);
+      nav.watch = navigator.geolocation.watchPosition(ok, error, { ...opciones, maximumAge: 2000 });
+    }, error, opciones);
   }
 }
 
@@ -2631,26 +3349,37 @@ function maniobras(pl, destino) {
     const arco = sig.parcial ? null : A[claveArco(sig.desde, sig.hasta)].properties;
     if (arco && arco.tipo === 'cruce') {
       const s = ['A', 'B'].map(g => (filasMatriz[g] || []).find(f => f.sel && (f.nodo === sig.desde || f.nodo === sig.hasta))).find(Boolean);
-      out.push({ m: n.m, texto: `Cruce peatonal ${arco.cruce}: cruce con cuidado` + (s ? ` (sensor ${s.sensor} activo)` : '') });
+      const semaf = filasSemaforo.some(f => f.arco === arco.id);
+      const ref = referenciaNodo(sig.desde) || referenciaNodo(sig.hasta);
+      out.push({ m: n.m, codigo: arco.cruce, texto: semaf
+        ? conRef('Cruce peatonal con semáforo', ref) + '. Use el lector con su carné y cruce cuando el semáforo esté en rojo'
+        : conRef('Cruce peatonal sin semáforo', ref) + '. Cruce con cuidado' });
       return;
     }
     const [ax, ay] = vec(Math.max(0, n.m - 10), n.m), [bx, by] = vec(n.m, Math.min(pl.L, n.m + 10));
     const ang = Math.atan2(ax * by - ay * bx, ax * bx + ay * by) * 180 / Math.PI;   // + izquierda, − derecha
     if (Math.abs(ang) < 35) return;
     const lado = ang > 0 ? 'izquierda' : 'derecha';
-    out.push({ m: n.m, texto: (Math.abs(ang) < 60 ? `Gire ligeramente a la ${lado}` : `Gire a la ${lado}`) + ` en ${n.nodo}` });
+    out.push({ m: n.m, codigo: n.nodo, texto: conRef(Math.abs(ang) < 60 ? `Gire ligeramente a la ${lado}` : `Gire a la ${lado}`, referenciaNodo(n.nodo)) });
   });
   out.push({ m: pl.L, texto: `Llegó a ${destino}`, llegada: true });
   return out;
 }
 
 function planificar(lng, lat) {
-  const sp = puntoEnRedFinal({ lng, lat });
-  if (!sp || sp.d > DIST_MAX_SOLTAR) return { error: sp ? sp.d : Infinity };
+  const sp = ubicarPunto({ lng, lat });
+  if (sp.error !== undefined) return { error: sp.error };
   const r = rutaDesdePunto(sp, nav.destino);
   if (!r) return { error: 'sin camino' };
   const pl = polilinea(r.tramos);
-  return { pl, man: maniobras(pl, nav.destino), ideal: r.ideal };
+  const man = maniobras(pl, nav.destino);
+  if (r.entrada) {   // fin del tramo de acceso: la persona entra a la red accesible
+    pl.mEntrada = r.largoAcceso;
+    const igual = man.find(x => Math.abs(x.m - pl.mEntrada) <= 1 && !x.llegada);
+    if (igual) igual.texto = 'Entra a la red accesible: ' + igual.texto.charAt(0).toLowerCase() + igual.texto.slice(1);
+    else { man.push({ m: pl.mEntrada, codigo: r.entrada, texto: conRef('Entra a la red accesible', referenciaNodo(r.entrada)) }); man.sort((a, b) => a.m - b.m); }
+  }
+  return { pl, man, ideal: r.ideal, entrada: r.entrada, largoAcceso: r.largoAcceso };
 }
 
 function circulo(lng, lat, radio) {
@@ -2672,7 +3401,7 @@ function recibirPosicion({ lng, lat, precision }) {
       const plan = planificar(lng, lat);
       if (plan.error !== undefined) {
         textoNav(typeof plan.error === 'number' && Number.isFinite(plan.error)
-          ? `Estás a ${plan.error.toFixed(0)} m del grafo final. Acércate al campus (a menos de ${DIST_MAX_SOLTAR} m de una vereda del grafo).`
+          ? `Estás a ${plan.error.toFixed(0)} m del camino más cercano del campus. Acércate a una vereda (a menos de ${DIST_MAX_ACCESO} m).`
           : 'Estás fuera del área del grafo final. Esta navegación solo funciona dentro de la Ciudad Universitaria.');
         dibujarNav(lng, lat, precision, null);
         return;
@@ -2682,7 +3411,8 @@ function recibirPosicion({ lng, lat, precision }) {
       prog = proyectarEnPolilinea(plan.pl, lng, lat);
       if (nueva) hablar('Ruta recalculada.');
       else { map.jumpTo({ center: [lng, lat], zoom: 17.5 });
-             hablar(`Ruta hacia ${nav.destino}: ${Math.round(plan.pl.L)} metros.`); }
+             hablar(`Ruta hacia ${conArticulo(nav.destino)}: ${Math.round(plan.pl.L)} metros.` + (plan.entrada
+               ? ` Primero siga ${Math.round(plan.largoAcceso)} metros por el camino del campus hasta la red accesible.` : '')); }
     }
   } else nav.fueraDeRuta = 0;
   if (prog.d > NAV.DESVIO_MAX) {   // fuera de la ruta: se espera una lectura más antes de recalcular
@@ -2697,7 +3427,7 @@ function recibirPosicion({ lng, lat, precision }) {
   if (faltan <= NAV.LLEGADA) {
     nav.llegado = true;
     textoNav(`✓ Llegó a ${nav.destino}`, `Recorrido completado.`);
-    hablar(`Llegó a ${nav.destino}.`);
+    hablar(conRef(`Llegó a ${conArticulo(nav.destino)}`, '') + '.');
     if (nav.watch !== undefined) navigator.geolocation.clearWatch(nav.watch);
     if (nav.sim) clearTimeout(nav.sim.timer);
     document.querySelector('#tarjeta-nav button').textContent = '✕ Cerrar';
@@ -2705,9 +3435,10 @@ function recibirPosicion({ lng, lat, precision }) {
     return;
   }
   const clave = R.man.indexOf(prox);
-  if (dist <= NAV.AVISO_A && !nav.avisadas.has(clave)) { nav.avisadas.add(clave); hablar(prox.texto); }
-  const seg = Math.round(faltan / VEL_PEATON);
+  if (dist <= NAV.AVISO_A && !nav.avisadas.has(clave)) { nav.avisadas.add(clave); hablar(conDistancia(prox.texto, dist)); }
+  const seg = Math.round(faltan / PERFILES[perfil].vel);
   textoNav(dist <= 5 ? prox.texto : `En ${Math.round(dist)} m: ${prox.texto.charAt(0).toLowerCase() + prox.texto.slice(1)}`,
+    (R.pl.mEntrada && prog.m < R.pl.mEntrada ? `Tramo de acceso (camino del campus, sin beacons): ${Math.round(R.pl.mEntrada - prog.m)} m hasta la red accesible\n` : '') +
     `Faltan ${Math.round(faltan)} m · ≈ ${Math.floor(seg / 60)} min ${String(seg % 60).padStart(2, '0')} s` +
     (precision ? ` · precisión GPS ±${Math.round(precision)} m` : '') + (nav.simulado ? ' · simulación' : ''));
   dibujarNav(lng, lat, precision, R.pl, prog.m);
@@ -2718,8 +3449,15 @@ function dibujarNav(lng, lat, precision, pl, m) {
   const f = [];
   if (precision) f.push({ type: 'Feature', properties: { parte: 'precision' }, geometry: { type: 'Polygon', coordinates: [circulo(lng, lat, precision)] } });
   if (pl) {
-    const resto = [puntoAMetros(pl, m)];
-    pl.pts.forEach((q, i) => { if (pl.acum[i] > m) resto.push(q); });
+    const corte = Math.max(m, pl.mEntrada || 0);
+    if (pl.mEntrada && m < pl.mEntrada) {   // tramo de acceso por el grafo inicial
+      const acc = [puntoAMetros(pl, m)];
+      pl.pts.forEach((q, i) => { if (pl.acum[i] > m && pl.acum[i] < pl.mEntrada) acc.push(q); });
+      acc.push(puntoAMetros(pl, pl.mEntrada));
+      f.push({ type: 'Feature', properties: { parte: 'acceso' }, geometry: { type: 'LineString', coordinates: acc } });
+    }
+    const resto = [puntoAMetros(pl, corte)];
+    pl.pts.forEach((q, i) => { if (pl.acum[i] > corte) resto.push(q); });
     if (resto.length > 1) f.push({ type: 'Feature', properties: { parte: 'ruta' }, geometry: { type: 'LineString', coordinates: resto } });
   }
   map.getSource('nav').setData({ type: 'FeatureCollection', features: f });
@@ -2768,7 +3506,7 @@ const COLOR_UNICO = '#0f766e';
 const CAPAS_VISTA_OCULTAR = ['arcos-vereda', 'arcos-cruce', 'rutas', 'uso-arcos', 'rutas-servicios', 'arbol', 'conex-puertas',
   'red-alfa', 'red-variante', 'clasif-A', 'clasif-B', 'anim-lineas', 'anim-punto'];
 // Capas que la vista del grafo final muestra encima de la red: los sensores con su color de riesgo
-const CAPAS_VISTA_MOSTRAR = ['sensores', 'sensores-etiqueta', 'podotactil'];
+const CAPAS_VISTA_MOSTRAR = ['sensores', 'sensores-etiqueta', 'podotactil', 'podo-guia', 'podo-alerta', 'podo-alerta-area'];
 let vistaUnica = null;   // visibilidad previa de las capas cuando la vista está activa
 
 function agregarVistaUnica() {
@@ -2824,7 +3562,7 @@ function descargarClasificacion() {
     const C = CRITERIOS[g];
     lineas.push(`Matriz ${g}`);
     lineas.push(['puesto', 'nodo', 'motivo clasificacion', ...C.map(c => c.nombre), ...C.map(c => c.nombre + ' (puntaje 1–5)'),
-                 'S', 'sensor', 'observacion', 'lon', 'lat'].map(esc).join(','));
+                 'S', 'beacon', 'observacion', 'lon', 'lat'].map(esc).join(','));
     for (const f of filasMatriz[g]) {
       const r = filasClasif.find(q => q.nodo === f.nodo);
       lineas.push([f.rank, f.nodo, r.motivo, ...C.map(c => f.x[c.id]), ...C.map(c => f.n[c.id]),
@@ -2874,13 +3612,14 @@ function agregarClasificacion() {
   agregarVariante();
   agregarSensores();
   agregarSemaforos();
+  agregarPodotactil();
   prepararCapasAnimRed();
   prepararCapasRecorrido();
   prepararCapasNav();
   agregarVistaUnica();
   recalcularClasificacion();
   // Cada vez que el mapa termina de cargar mosaicos, se leen calles nuevas y se reclasifica
-  map.on('idle', () => { if (animRed || recorrido) return; if (leerCalles()) recalcularClasificacion(); });
+  map.on('idle', () => { leerLugares(); if (animRed || recorrido) return; if (leerCalles()) recalcularClasificacion(); });
 }
 
 // Panel para mostrar/ocultar capas
@@ -2986,9 +3725,9 @@ function crearPanelCapas() {
     filaB.append(bMat, bCsv);
 
     const tituloS = document.createElement('div');
-    tituloS.className = 'grupo'; tituloS.textContent = 'Matriz de sensores (red final)';
+    tituloS.className = 'grupo'; tituloS.textContent = 'Matriz de beacons (red final)';
     panel.appendChild(tituloS);
-    const filaS = agregarInterruptor(panel, 'Sensores (color según riesgo S)', 'punto', '#ef4444', ['sensores', 'sensores-etiqueta'], 0);
+    const filaS = agregarInterruptor(panel, 'Beacons (color según riesgo S)', 'punto', '#ef4444', ['sensores', 'sensores-etiqueta'], 0);
     const leyenda = document.createElement('div'); leyenda.className = 'leyenda-riesgo';
     const barra = document.createElement('div'); barra.className = 'barra';
     barra.style.background = `linear-gradient(to right, ${ESCALA_RIESGO.map(([, c]) => c).join(', ')})`;
@@ -3008,10 +3747,11 @@ function crearPanelCapas() {
       l.append(t, i); panel.appendChild(l);
     };
     campoNum('Umbral: S mayor que (1–5)', puntajeMinimo.toFixed(1), 1, 5, v => (puntajeMinimo = v), 0.1);
-    campoNum('Radio sensores A (m)', RADIO.A, 0, 200, v => (RADIO.A = v));
-    campoNum('Radio sensores B (m)', RADIO.B, 0, 200, v => (RADIO.B = v));
+    campoNum('Radio beacons A (m)', RADIO.A, 0, 200, v => (RADIO.A = v));
+    campoNum('Radio beacons B (m)', RADIO.B, 0, 200, v => (RADIO.B = v));
     panel.appendChild(filaB);
     panelSemaforos(panel);
+    panelPodotactil(panel);
     panelIndicadores(panel);
 
     const tituloRS = document.createElement('div');
@@ -3154,6 +3894,26 @@ function agregarSelectorModo(panel) {
   }
   const nota = document.createElement('div'); nota.className = 'info modo-nota';
   caja.appendChild(nota);
+  // Opción siempre disponible (en ambos modos)
+  {   // Nombres de los nodos intermedios (I1, I2… y sensores A20, B8…): se ocultan sin quitar los puntos
+    const l = document.createElement('label'); l.className = 'opcion-vista';
+    const c = document.createElement('input'); c.type = 'checkbox';
+    let ver = true; try { ver = localStorage.getItem('nombresIntermedios') !== 'no'; } catch (e) { /* sin almacenamiento */ }
+    c.checked = ver;
+    const t = document.createElement('span'); t.textContent = 'Mostrar el nombre de los nodos intermedios (I1, A20, B8…)';
+    l.append(c, t); caja.appendChild(l);
+    const aplicar = () => { for (const id of ['etiqueta-interseccion', 'sensores-etiqueta']) if (map.getLayer(id)) map.setPaintProperty(id, 'text-opacity', c.checked ? 1 : 0); };
+    c.addEventListener('change', () => { aplicar(); try { localStorage.setItem('nombresIntermedios', c.checked ? 'si' : 'no'); } catch (e) { /* sin almacenamiento */ } });
+    aplicar();
+  }
+  {   // Semáforos en funcionamiento (ciclo vehicular en tiempo real con cuenta regresiva)
+    const l = document.createElement('label'); l.className = 'opcion-vista sin-linea';
+    const c = document.createElement('input'); c.type = 'checkbox'; c.checked = simSem;
+    const t = document.createElement('span'); t.textContent = 'Simular semáforos en funcionamiento';
+    l.append(c, t); caja.appendChild(l);
+    c.addEventListener('change', () => fijarSimSem(c.checked));
+    document.body.classList.toggle('sim-sem', simSem);
+  }
   panel.prepend(caja);
   fijarModo('predeterminado');
 }
@@ -3183,7 +3943,7 @@ function fijarModo(modo) {
     if (chkFondoCampus) chkFondoCampus.checked = true;
   }
   caja.querySelector('.modo-nota').textContent = pred
-    ? 'Muestra el grafo final con sus nodos, los sensores coloreados por nivel de riesgo y los semáforos según la matriz de cruces, con el campus sin fondo rojo. Cambia a Manual para editar las capas.'
+    ? 'Muestra el grafo final con sus nodos, los beacons coloreados por nivel de riesgo y los semáforos según la matriz de cruces, con el campus sin fondo rojo. Cambia a Manual para editar las capas.'
     : 'Edición libre: activa o desactiva cualquier capa y configuración.';
 }
 
@@ -3201,7 +3961,7 @@ function quitarSecciones(panel, titulos, capas) {
 }
 
 // Orden del panel = orden de la metodología: rutas → red interna → red final → sensores sobre la red final
-const ORDEN_SECCIONES = ['Campus', 'Grafo inicial', 'Grafo actual', 'Árbol de expansión interno', 'Conexión de puertas', 'Red final con rodeo máximo', 'Clasificación de nodos', 'Matriz de sensores', 'Semáforos inteligentes', 'Indicadores y sensibilidad', 'Recorrido de una persona'];
+const ORDEN_SECCIONES = ['Campus', 'Grafo inicial', 'Grafo actual', 'Árbol de expansión interno', 'Conexión de puertas', 'Red final con rodeo máximo', 'Clasificación de nodos', 'Matriz de beacons', 'Semáforos inteligentes', 'Guías podotáctiles', 'Indicadores y sensibilidad', 'Recorrido de una persona'];
 function ordenarSecciones(panel, orden) {
   const hijos = [...panel.children], secciones = [];
   let actual = null;
@@ -3333,6 +4093,7 @@ function ocultarPOIs() {
 map.on('zoom', () => escalarFigura());
 map.on('load', async () => {
   crearBotonPersona();
+  crearSelectorPerfil();
   crearBotonRutaManual();
   crearBotonGPS();
   ocultarPOIs();
